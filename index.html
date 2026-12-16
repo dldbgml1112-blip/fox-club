@@ -76,13 +76,13 @@ input[readonly]{opacity:.8;cursor:default}#user{max-width:28vw;overflow:hidden;t
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업하세요.
 begin;
 alter table public.reviews add column if not exists owner_id uuid;
-alter table public.reviews add column if not exists audience text not null default 'original',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
+alter table public.reviews add column if not exists audience text not null default 'all',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
 alter table public.board_posts add column if not exists owner_id uuid;
-alter table public.board_posts add column if not exists audience text not null default 'original',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
+alter table public.board_posts add column if not exists audience text not null default 'all',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
 alter table public.comments add column if not exists owner_id uuid;
 alter table public.comments add column if not exists legacy boolean not null default true;
 alter table public.chat_messages add column if not exists owner_id uuid;
-alter table public.chat_messages add column if not exists audience text not null default 'original',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
+alter table public.chat_messages add column if not exists audience text not null default 'all',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
 create schema if not exists fox_inv;
 revoke all on schema fox_inv from public,anon,authenticated;
 create table if not exists fox_inv.invites(
@@ -140,9 +140,9 @@ begin
  insert into fox_inv.people(uid,login,nickname,norm,address,role_name,invite) values(new.id,user_login,nick,normname,lower(new.email),who,inv.code);
  update fox_inv.invites set used=used+1 where code=inv.code;
  if inv.reserved is not null then
-  update public.reviews set owner_id=new.id where owner_id is null and nickname=nick and audience='original';
-  update public.board_posts set owner_id=new.id where owner_id is null and nickname=nick and audience='original';
-  update public.chat_messages set owner_id=new.id where owner_id is null and nickname=nick and audience='original';
+  update public.reviews set owner_id=new.id where owner_id is null and nickname=nick and audience in ('original','all');
+  update public.board_posts set owner_id=new.id where owner_id is null and nickname=nick and audience in ('original','all');
+  update public.chat_messages set owner_id=new.id where owner_id is null and nickname=nick and audience in ('original','all');
   update public.comments set owner_id=new.id where owner_id is null and nickname=nick and legacy;
  end if;
  return new;
@@ -172,7 +172,7 @@ begin
 end $$;
 create or replace function public.fox_can(a text, u uuid, recipients uuid[]) returns boolean language sql stable security definer set search_path='' as $$
  select exists(select 1 from fox_inv.people p where p.uid=auth.uid() and p.state='active' and
- (p.uid=u or a='all' or (a='original' and p.role_name in ('master','original')) or (a='selected' and p.uid=any(recipients))))
+ (p.uid=u or a='all' or a='original' or (a='selected' and p.uid=any(recipients))))
 $$;
 create or replace function public.fox_parent(t text,i bigint) returns boolean language sql stable security definer set search_path='' as $$
  select case when t='review' then exists(select from public.reviews where id=i and public.fox_can(audience,owner_id,recipients))
@@ -198,7 +198,7 @@ grant select on public.comments to authenticated;
 drop policy if exists fox_inv_base on public.comments;
 create policy fox_inv_base on public.comments for select to authenticated using ((select public.fox_me()) is not null);
 drop policy if exists fox_inv_read on public.comments;
-create policy fox_inv_read on public.comments as restrictive for select to authenticated using (public.fox_parent(target_type,target_id) and (not legacy or public.fox_can('original',null,'{}')));
+create policy fox_inv_read on public.comments as restrictive for select to authenticated using (public.fox_parent(target_type,target_id));
 alter table public.chat_messages enable row level security;
 revoke all on public.chat_messages from public,anon,authenticated;
 grant select on public.chat_messages to authenticated;
@@ -212,7 +212,7 @@ revoke execute on function public.fox_write_v1(text,text,bigint,jsonb,text),publ
 create or replace function public.fox_media(b text,p text) returns boolean language sql stable security definer set search_path='' as $$
  select public.fox_me() is not null and (
  split_part(p,'/',1)=auth.uid()::text or
- (public.fox_can('original',null,'{}') and exists(select from fox_inv.old_files where bucket=b and path=p)) or
+ (public.fox_me() is not null and exists(select from fox_inv.old_files where bucket=b and path=p)) or
  exists(select from public.reviews where p=any(media_paths) and public.fox_can(audience,owner_id,recipients)) or
  exists(select from public.board_posts where p=any(media_paths) and public.fox_can(audience,owner_id,recipients)) or
  exists(select from public.chat_messages where p=any(media_paths) and public.fox_can(audience,owner_id,recipients)))
@@ -237,7 +237,7 @@ declare
  answer jsonb;
 begin
  if me is null or member_uid is null then raise exception '멤버 전용입니다.'; end if;
- if aud not in ('all','selected','self','original') or (aud='original' and me->>'role'='member') or (aud='selected' and cardinality(peers)=0) then raise exception '공개 범위를 확인하세요.';end if;
+ if aud not in ('all','selected','self') or (aud='selected' and cardinality(peers)=0) then raise exception '공개 범위를 확인하세요.';end if;
  if cardinality(files)>10 or exists(select from unnest(files) f where split_part(f,'/',1)<>member_uid::text) then
   files:=array(select f from unnest(files) f where split_part(f,'/',1)=member_uid::text limit 10);
  end if;
@@ -247,7 +247,7 @@ begin
    insert into public.reviews as x (book_title,book_author,nickname,source,work_url,rating,spoiler,content,sealed,owner_id,audience,recipients,media_paths)
    values ((body->>'book_title'),(body->>'book_author'),(member_name),(body->>'source'),(body->>'work_url'),(body->>'rating')::integer,(body->>'spoiler')::boolean,(body->>'content'),(body->>'sealed'),member_uid,aud,peers,files) returning to_jsonb(x) into answer;
   elsif action='PATCH' then
-   update public.reviews as x set audience=case when x.audience='original' then 'original' else aud end,recipients=peers,media_paths=files, sealed=(body->>'sealed'), book_title=(body->>'book_title'), book_author=(body->>'book_author'), source=(body->>'source'), work_url=(body->>'work_url'), rating=(body->>'rating')::integer, spoiler=(body->>'spoiler')::boolean, content=(body->>'content')
+   update public.reviews as x set audience=aud,recipients=peers,media_paths=files, sealed=(body->>'sealed'), book_title=(body->>'book_title'), book_author=(body->>'book_author'), source=(body->>'source'), work_url=(body->>'work_url'), rating=(body->>'rating')::integer, spoiler=(body->>'spoiler')::boolean, content=(body->>'content')
    where x.id=item_id and x.owner_id=member_uid returning to_jsonb(x) into answer;
   elsif action='DELETE' then
    delete from public.reviews as x where x.id=item_id and (x.owner_id=member_uid or (me->>'role'='master' and public.fox_can(x.audience,x.owner_id,x.recipients))) returning to_jsonb(x) into answer;
@@ -258,7 +258,7 @@ begin
    insert into public.board_posts as x (title,nickname,content,images,sealed,owner_id,audience,recipients,media_paths)
    values ((body->>'title'),(member_name),(body->>'content'),body->'images',(body->>'sealed'),member_uid,aud,peers,files) returning to_jsonb(x) into answer;
   elsif action='PATCH' then
-   update public.board_posts as x set audience=case when x.audience='original' then 'original' else aud end,recipients=peers,media_paths=files, sealed=(body->>'sealed'), title=(body->>'title'), content=(body->>'content'), images=body->'images'
+   update public.board_posts as x set audience=aud,recipients=peers,media_paths=files, sealed=(body->>'sealed'), title=(body->>'title'), content=(body->>'content'), images=body->'images'
    where x.id=item_id and x.owner_id=member_uid returning to_jsonb(x) into answer;
   elsif action='DELETE' then
    delete from public.board_posts as x where x.id=item_id and (x.owner_id=member_uid or (me->>'role'='master' and public.fox_can(x.audience,x.owner_id,x.recipients))) returning to_jsonb(x) into answer;
@@ -612,12 +612,12 @@ async function admin(op='list',args={}){
 }
 $('#user').onclick=()=>{if(role!=='master')return alert(member+' · '+accountID+' 계정으로 로그인 중입니다.');$('#control').showModal();admin()};
 $('#issueForm').onsubmit=async e=>{e.preventDefault();$('#issue').disabled=true;await admin('issue',{days:Number($('#days').value),limit:Number($('#capacity').value)});$('#issue').disabled=false};
-const scopes={all:'전체 회원',selected:'지정 회원',self:'나만 보기',original:'기존 두 멤버'};
+const scopes={all:'전체 회원',selected:'지정 회원',self:'나만 보기'};
 function audienceForm(kind,r){
  const field=$('#'+kind+'Audience'),list=$('#'+kind+'People');
  field.replaceChildren();list.replaceChildren();
- for(const [k,label] of Object.entries(scopes)){if(k==='original'&&role==='member')continue;field.add(new Option(label,k))}
- field.value=r?.audience||'all';field.disabled=r?.audience==='original';
+ for(const [k,label] of Object.entries(scopes)){field.add(new Option(label,k))}
+ field.value=r?.audience==='original'?'all':(r?.audience||'all');field.disabled=false;
  function fill(){
  list.replaceChildren();
  for(const p of roster)if(p.uid!==memberUID){
@@ -726,7 +726,7 @@ function showReader(r,isPost,node){if(r.sealed&&!r._lock)return lockedReader(r,i
  const main=$('#readArea'),body=el('div','body'),tools=el('div','card-foot'),name=isPost?r.title:r.book_title;
  main.replaceChildren(el('h2','',name),el('p','meta',(isPost?'':r.book_author+' · ')+r.nickname+' · '+new Date(r.created_at).toLocaleDateString('ko-KR')));
  $('#readKind').textContent=isPost?'게시판':r.source+'　'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
- $('#readKind').textContent+='  ·  '+(scopes[r.audience]||'기존 두 멤버');
+ $('#readKind').textContent+='  ·  '+(scopes[r.audience]||'전체 회원');
  if(isPost){
  postView(body,r);
  main.append(body)
