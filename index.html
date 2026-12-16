@@ -241,11 +241,12 @@ body:has(#app:not(.hidden)) > .foot{display:none}
 </style>
 <style id="mobile-home-card-match">
 @media(max-width:750px){
-#home .deck b{font-size:7.92cqw;letter-spacing:-.38cqw}
-#home .deck i{right:7%;top:3%;font-size:36.98cqw;letter-spacing:-3.4cqw;line-height:normal}
-#home .deck small{font-size:3.4cqw;letter-spacing:.38cqw;white-space:nowrap;line-height:normal;right:auto;width:auto}
-#home .deck{container-type:inline-size;border-radius:5.28% / 8.4%}
+#home .home-banner .deck{container-type:normal;box-sizing:border-box;width:265px;max-width:none;aspect-ratio:1.59;height:auto;zoom:.42;border-radius:14px;transform:rotate(9deg);box-shadow:-13px 12px #383838,-14px 13px #777;background:linear-gradient(125deg,#969899,#f9fafb 33%,#bdbec0 65%,#f0f0f0);margin:0;justify-self:center;overflow:hidden}
+#home .home-banner .deck b{font:900 21px Arial;letter-spacing:-1px;left:8%;top:10%}
+#home .home-banner .deck i{font:900 98px Arial;letter-spacing:-9px;right:7%;top:3%;left:auto}
+#home .home-banner .deck small{font:700 9px Arial;letter-spacing:1px;left:8%;top:auto;bottom:11%;white-space:nowrap;right:auto;width:auto}
 }
+@media(max-width:360px){#home .home-banner .deck i{font-size:78px}#home .home-banner .deck b{font-size:17px}}
 </style>
 <style id="mobile-screen-chat-compact">
 @media(max-width:750px){
@@ -265,7 +266,39 @@ body:has(#app:not(.hidden)) > .foot{display:none}
 #cmtOverlay .cmt-head>button.cmt-btn:hover{color:#eee;background:transparent}
 #cmtOverlay .cmt-head>button.cmt-btn:focus-visible{outline:1px solid #aaa;outline-offset:2px}
 </style>
-<style id="fox-replies">#cmtReplyBar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#252525;border-left:2px solid #777;padding:8px 10px;margin-bottom:10px;color:#bbb;font-size:12px}#cmtReplyBar button,.cmt-reply-actions button,.cmt-toggle{background:none;border:0;color:#aaa;font-size:12px;font-weight:400;padding:5px 0}.cmt-replies{margin-left:16px;padding-left:10px;border-left:1px solid #444;display:grid;gap:8px;min-width:0}.cmt-reply-actions{margin-top:5px}.cmt-toggle{margin-top:3px}.cmt-replies .cmt{min-width:0;overflow-wrap:anywhere}</style></head><body>
+<style id="fox-replies">#cmtReplyBar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#252525;border-left:2px solid #777;padding:8px 10px;margin-bottom:10px;color:#bbb;font-size:12px}#cmtReplyBar button,.cmt-reply-actions button,.cmt-toggle{background:none;border:0;color:#aaa;font-size:12px;font-weight:400;padding:5px 0}.cmt-replies{margin-left:16px;padding-left:10px;border-left:1px solid #444;display:grid;gap:8px;min-width:0}.cmt-reply-actions{margin-top:5px}.cmt-toggle{margin-top:3px}.cmt-replies .cmt{min-width:0;overflow-wrap:anywhere}</style><style id="white-editorial-theme">
+/* Signed-in surfaces only. Login and all membership deck rules remain intact. */
+body:has(#app:not(.hidden)):not(:has(#screen:not(.hidden))){background:#fff;color:#161616}
+body:has(#app:not(.hidden)):not(:has(#screen:not(.hidden))) .top{background:#fff;border-color:#e5e5e5;color:#111}
+body:has(#app:not(.hidden)):not(:has(#screen:not(.hidden))) .top :is(.logo,.logo span,.user,.logout){color:#222}
+#app>:is(#home,#reviews,#board,#chat){--paper:#fff;--ink:#171717;--muted:#666;--line:#dedede;--soft:#f2f2f2;--deep:#111;--pink:#777;color:#171717;background:#fff}
+#app :is(#reviews,#board,#chat) :is(.section-head h2,.card h3,.board-item h3,.stars){color:#111}
+#app :is(#reviews,#board,#chat) :is(.eyebrow,.sub,.meta,.card-foot){color:#666}
+#home .home-banner{background:#111;border-color:#111;box-shadow:none}
+#home .home-copy :is(h2,.welcome-lead,.welcome-brand){color:#fff}
+#home .home-copy :is(p,.eyebrow){color:#bbb}
+#home .home-heading h3{color:#111}#home .home-heading button{color:#555;background:transparent;border-color:transparent}
+#home .home-entry{background:#f5f5f5;color:#111;border-color:#e5e5e5;box-shadow:none;border-radius:7px}
+#home .home-entry :is(b,strong,h3,h4,.stars){color:#111}#home .home-entry :is(small,span,p){color:#555}
+#home #homePosts .home-entry{background:#fff;border:0;border-bottom:1px solid #ddd;border-radius:0}
+#app :is(#reviews,#board) :is(.card,.board-item,.empty){background:#f7f7f7;color:#111;border-color:#e0e0e0;box-shadow:none;border-radius:8px}
+#app :is(#reviews,#board) :is(.body,.card-foot a,.pill){color:#333}#app :is(#reviews,#board) .pill{background:#e9e9e9}#app :is(#reviews,#board) .card-foot{border-color:#ddd}
+#app :is(#reviews,#board,#chat) :is(.search,select,input,textarea){background:#f5f5f5;color:#111;border-color:#ddd}
+#app #reviews .tabs{background:transparent}#app #reviews .tab{background:#fff;color:#555;border-color:#ddd}#app #reviews .tab.active{background:#111;color:#fff;border-color:#111}
+#app :is(#reviews,#board,#chat) .btn{background:#111;color:#fff;border-color:#111;box-shadow:none}
+#app #chat :is(.chat-box,.chat-log){background:#f7f7f7;color:#111;border-color:#ddd}#app #chat .chat-bubble{background:#e9e9e9;color:#111;border-color:#ddd}#app #chat .chat-row.mine .chat-bubble{background:#111;color:#fff}
+#app #chat :is(.chat-form,#addChatPhoto){background:#fff;color:#111;border-color:#ddd}
+body:has(#app:not(.hidden)):not(:has(#screen:not(.hidden))) .foot{background:#fff;color:#666;border-color:#ddd}
+#app .section-switch{background:#111;color:#fff;border-color:#292929}#app .section-switch .switch{color:#aaa}#app .section-switch .switch.active{background:#292929;color:#fff}
+body:has(#app:not(.hidden)) :is(#reader,#overlay,#boardOverlay,#cmtOverlay) .modal{--paper:#fff;--ink:#111;--muted:#666;--line:#ddd;--soft:#eee;--deep:#111;background:#fff;color:#111;border-color:#ddd}
+body:has(#app:not(.hidden)) :is(#reader,#overlay,#boardOverlay,#cmtOverlay) :is(h2,h3,label,.body,.eyebrow){color:#222}
+body:has(#app:not(.hidden)) :is(#reader,#overlay,#boardOverlay,#cmtOverlay) :is(input,textarea,select,[contenteditable=true],.editor-tools){background:#f5f5f5;color:#111;border-color:#ddd}
+body:has(#app:not(.hidden)) :is(#reader,#overlay,#boardOverlay,#cmtOverlay) .btn{background:#111;color:#fff;box-shadow:none}
+#reader :is(.modal-head,.reader-actions){background:#fff;border-color:#ddd}#reader .reader-actions :is(button,a){background:#f2f2f2;color:#222;border-color:#ddd}
+#cmtOverlay :is(.cmt,.cmt-item,#cmtReplyBar){background:#f5f5f5;color:#111;border-color:#ddd}#cmtOverlay .cmt-head :is(b,strong){color:#111}#cmtOverlay .cmt-head>button.cmt-btn{color:#666}#cmtOverlay .cmt-head>button.cmt-btn:hover{color:#111}
+#cmtOverlay .cmt-quick button{background:#f2f2f2;border-color:#ddd;color:#111}
+</style>
+</head><body>
 <script id="setup" type="text/plain">
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업해 주세요.
 begin;
