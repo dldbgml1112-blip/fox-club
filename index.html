@@ -53,6 +53,12 @@ body{background:radial-gradient(circle at 78% 8%,#1f1f1f 0,#0e0e0e 34%,#0e0e0e 1
 @media(max-width:750px){.hero-inner{display:block}.hero .deck{display:none}.hero{padding:32px 0 10px}.section-switch{justify-content:space-between}.switch{margin:0;font-size:clamp(12px,3.6vw,15px);padding:13px 1px}.chat-form{padding:8px;gap:5px}.chat-form .btn{padding:10px}.login{padding:12px}.deck i{font-size:100px}.section-head{flex-wrap:wrap}.chat-form input{padding:0 7px}}
 .deck i{right:7%;top:3%;font-size:98px;letter-spacing:-9px}.deck b{letter-spacing:-1px}.card-foot a{color:#ccc}
 @media(max-width:360px){.deck i{font-size:78px}.deck b{font-size:17px}}
+.msgTools{display:flex;justify-content:flex-end;gap:12px}.msgTools button{background:none;color:#555;border:0;font-size:12px;padding:7px 0}.msgTools button:last-child{color:#982121}
+#localBox{margin-top:24px;max-width:360px}#localBox video{width:100%;border-radius:12px;background:black}.screenLabel{font-size:14px;margin:12px 0;font-weight:700}
+#chooseNick{background:#191919;color:white;padding:28px;border:1px solid #444;border-radius:16px;width:min(390px,92vw)}#chooseNick::backdrop{background:#080808ef}#chooseNick h2{margin:12px 0;font-size:26px}#chooseNick p{font-size:14px;line-height:1.7;color:#ccc}#chooseNick input{width:100%;border-radius:7px;background:#282828;color:white;border:1px solid #777;padding:14px;font-size:16px;margin:8px 0 15px}#chooseNick .btn{width:100%}input[readonly]{opacity:.8;cursor:default}#user{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}.scHint{color:#bbb;font-size:14px;line-height:1.6;margin:0 0 16px}
+#reviewParts textarea{display:block;width:100%;min-height:94px;resize:vertical;line-height:1.65}#reviewParts .photoBlock{position:relative;margin:12px 0;background:#111;border-radius:10px}.inlinePhoto{display:block;max-width:100%;max-height:65vh;object-fit:contain;border-radius:8px;margin:12px auto}.photoBlock button{position:absolute;right:8px;top:8px;background:#111e;color:white;padding:8px 13px;border:1px solid #777;border-radius:20px;font-size:13px}#pickInline{border:0;background:white;color:black;border-radius:7px;padding:8px 12px;font-weight:700;font-size:13px}#picCount{font-size:12px;margin:8px 0}#form .editor-tools{flex-wrap:wrap;position:sticky;top:0;background:#191919;z-index:3;padding:6px 0}#inlineFiles{display:none}
+#grid .card{min-height:0;padding:25px;min-width:0}#grid .card h3{margin:20px 0 4px;overflow-wrap:anywhere}#grid .meta{margin:0;overflow-wrap:anywhere}
+#reader .modal{width:min(100%,680px);overflow-wrap:anywhere}#reader .modal-head{position:sticky;top:-2px;background:#1b1b1b;z-index:1}#readArea h2{margin:14px 0 6px}#readArea .body{font-size:16px;line-height:1.85;margin-top:25px}#readArea .card-foot{margin-top:22px}#readArea .cmt-btn,#readArea a{font-size:14px;color:white}#cmtOverlay{z-index:12}#user{background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:#ddd}#profile{background:#1a1a1a;color:white;border:1px solid #444;border-radius:16px;width:min(92vw,470px);line-height:1.6}#profile::backdrop{background:#000a}#profile details{margin-top:18px}#legacy{width:100%;height:180px}#profile summary{cursor:pointer}
 </style></head><body>
 <script id="setup" type="text/plain">
 begin;
@@ -102,15 +108,97 @@ create policy "Club screen write" on realtime.messages for insert to authenticat
 do $$ begin
  alter publication supabase_realtime add table public.comments;
 exception when duplicate_object then null; end $$;
+grant delete on public.comments to authenticated;
+drop policy if exists "WSMH remove comment" on public.comments;
+grant update(content), delete on public.chat_messages to authenticated;
+drop policy if exists "WSMH edit" on public.chat_messages;
+drop policy if exists "WSMH remove" on public.chat_messages;
+do $$
+declare member_id uuid;
+begin
+ select id into strict member_id from auth.users where lower(email)=lower('dldbgml1112@gmail.com');
+ execute format('create policy "WSMH remove comment" on public.comments for delete to authenticated using (auth.uid() = %L::uuid)',member_id);
+ execute format('create policy "WSMH edit" on public.chat_messages for update to authenticated using (auth.uid() = %L::uuid) with check (auth.uid() = %L::uuid)',member_id,member_id);
+ execute format('create policy "WSMH remove" on public.chat_messages for delete to authenticated using (auth.uid() = %L::uuid)',member_id);
+end $$;
+alter table public.reviews add column if not exists author_hash text;
+revoke insert, update, delete, truncate on public.reviews from public, anon, authenticated;
+alter table public.board_posts add column if not exists author_hash text;
+revoke insert, update, delete, truncate on public.board_posts from public, anon, authenticated;
+alter table public.comments add column if not exists author_hash text;
+revoke insert, update, delete, truncate on public.comments from public, anon, authenticated;
+alter table public.chat_messages add column if not exists author_hash text;
+revoke insert, update, delete, truncate on public.chat_messages from public, anon, authenticated;
+revoke update(content) on public.chat_messages from public, anon, authenticated;
+create or replace function public.fox_write_v1(kind text, action text, item_id bigint, body jsonb, device_key text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+ fingerprint text;
+ answer jsonb;
+begin
+ if auth.uid() is null or coalesce(auth.role(),'') <> 'authenticated' or
+    coalesce(device_key,'') !~ '^[0-9a-f]{64}$' then raise exception '인증이 필요해요.'; end if;
+ fingerprint:=encode(sha256(convert_to(device_key,'UTF8')),'hex');
+ if kind='reviews' then
+  if action='POST' then
+   insert into public.reviews as x (book_title,book_author,nickname,source,work_url,rating,spoiler,content,author_hash)
+   values ((body->>'book_title'),(body->>'book_author'),(body->>'nickname'),(body->>'source'),(body->>'work_url'),(body->>'rating')::integer,(body->>'spoiler')::boolean,(body->>'content'),fingerprint) returning to_jsonb(x) into answer;
+  elsif action='PATCH' then
+   update public.reviews as x set book_title=(body->>'book_title'), book_author=(body->>'book_author'), source=(body->>'source'), work_url=(body->>'work_url'), rating=(body->>'rating')::integer, spoiler=(body->>'spoiler')::boolean, content=(body->>'content')
+   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  elsif action='DELETE' then
+   delete from public.reviews as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  end if;
+ end if;
+ if kind='board_posts' then
+  if action='POST' then
+   insert into public.board_posts as x (title,nickname,content,images,author_hash)
+   values ((body->>'title'),(body->>'nickname'),(body->>'content'),body->'images',fingerprint) returning to_jsonb(x) into answer;
+  elsif action='PATCH' then
+   update public.board_posts as x set title=(body->>'title'), content=(body->>'content'), images=body->'images'
+   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  elsif action='DELETE' then
+   delete from public.board_posts as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  end if;
+ end if;
+ if kind='comments' then
+  if action='POST' then
+   insert into public.comments as x (target_type,target_id,nickname,content,author_hash)
+   values ((body->>'target_type'),(body->>'target_id')::bigint,(body->>'nickname'),(body->>'content'),fingerprint) returning to_jsonb(x) into answer;
+  elsif action='PATCH' then
+   update public.comments as x set content=(body->>'content')
+   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  elsif action='DELETE' then
+   delete from public.comments as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  end if;
+ end if;
+ if kind='chat_messages' then
+  if action='POST' then
+   insert into public.chat_messages as x (nickname,content,author_hash)
+   values ((body->>'nickname'),(body->>'content'),fingerprint) returning to_jsonb(x) into answer;
+  elsif action='PATCH' then
+   update public.chat_messages as x set content=(body->>'content')
+   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  elsif action='DELETE' then
+   delete from public.chat_messages as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+  end if;
+ end if;
+ if answer is null then raise exception '작성자 키를 확인할 수 없거나 이미 삭제된 글이에요.'; end if;
+ return jsonb_build_array(answer);
+end $$;
+revoke all on function public.fox_write_v1(text,text,bigint,jsonb,text) from public,anon;
+grant execute on function public.fox_write_v1(text,text,bigint,jsonb,text) to authenticated;
+notify pgrst,'reload schema';
 commit;
 </script>
 <script>const SUPABASE_URL='https://sltphnnwjjwbrwrxnwss.supabase.co';const SUPABASE_ANON_KEY='sb_publishable__TYUCW010h9xmNNJUepSnQ_CCy2aOHx';const LOGIN_EMAIL='dldbgml1112@gmail.com';const LOGIN_ID='94';</script>
-<header class="top"><div class="wrap"><div class="logo">WSMH <span>여우회</span></div><div class="top-right"><span id="user" class="user"></span><button id="logout" class="logout hidden">로그아웃</button></div></div></header>
+<dialog id="chooseNick" aria-labelledby="nickTitle"><form id="nickForm"><div class="eyebrow">WSMH　 /　 PROFILE</div><h2 id="nickTitle">별명을 정해 주세요</h2><p>감상글, 게시판, 댓글, 채팅에 함께 표시돼요. 이 브라우저에서는 저장 후 바꿀 수 없어요.</p><input id="firstNick" placeholder="별명 입력" maxlength="30" required aria-label="별명" autocomplete="off"><button class="btn">이 별명으로 시작하기</button><div role="status" id="nickError"></div></form></dialog><header class="top"><div class="wrap"><div class="logo">WSMH <span>여우회</span></div><div class="top-right"><button type="button" id="user" class="user" title="작성자 설정"></button><button id="logout" class="logout hidden">로그아웃</button></div></div></header>
 <section id="login" class="login hidden"><div class="login-card"><div class="deck" aria-hidden="true"><b>WSMH</b><i>94</i><small>FOX CLUB　 /　 MEMBER</small></div><h1>WSMH 여우회</h1><p>멤버 로그인</p><form id="loginForm"><input id="loginId" inputmode="numeric" autocapitalize="none" spellcheck="false" required placeholder="아이디" autocomplete="username"><input id="password" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" required placeholder="비밀번호" autocomplete="current-password"><label style="display:flex;gap:7px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" style="width:16px;height:16px" onchange="document.getElementById('password').type=this.checked?'text':'password'">비밀번호 표시</label><button id="loginBtn" class="btn">입장하기</button><p id="loginNotice" class="notice" role="status"></p></form></div></section>
-<div id="app" class="hidden"><section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">FOX CLUB　 /　 PRIVATE SPACE</div><h1>WSMH 여우회</h1><button class="btn" data-open>감상 쓰기　↗</button></div><div class="deck" aria-hidden="true"><b>WSMH</b><i>94</i><small>FOX CLUB　 /　 MEMBER</small></div></div></section><div class="wrap"><div class="section-switch" role="tablist"><button id="reviewTab" class="switch active" type="button">감상 기록</button><button id="boardTab" class="switch" type="button">게시판</button><button id="chatTab" class="switch" type="button">실시간 채팅</button><button id="scTab" class="switch" type="button">화면 공유</button></div></div><section class="section" id="reviews"><div class="wrap"><div class="section-head"><div><div class="eyebrow">OUR MEMORIES</div><h2>우리의 감상 기록</h2><div class="sub" id="count"></div></div></div><div class="filters"><input class="search" id="search" placeholder="작품명, 작가, 감상 검색" aria-label="감상 검색"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="rating">별점순</option></select></div><div class="tabs" id="tabs"></div><div class="grid" id="grid" aria-live="polite"></div></div></section><section class="section hidden" id="board"><div class="wrap"><div class="section-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2>게시판</h2><div class="sub" id="boardCount">멤버 전용</div></div><button class="btn" id="newPost">+ 새 글 쓰기</button></div><div class="board-list" id="boardList" aria-live="polite"></div></div></section><section class="section hidden" id="chat"><div class="wrap"><div class="section-head"><div><div class="eyebrow">LIVE TALK</div><h2>실시간 채팅</h2><div class="sub" id="chatStatus">연결 중...</div></div></div><div class="chat-box"><div class="chat-log" id="chatLog" aria-live="polite"></div><form class="chat-form" id="chatForm"><input id="chatNick" maxlength="30" required placeholder="별명" aria-label="별명"><input id="chatInput" maxlength="1000" required autocomplete="off" placeholder="지금 하고 싶은 말!" aria-label="메시지"><button class="btn">보내기</button></form></div></div></section><section class="section hidden" id="screen"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SCREEN SHARE</div><h2>화면 공유</h2><div class="sub" id="scStatus">연결 중...</div></div></div><div class="sc-bar"><button class="btn" id="scStart" type="button">내 화면 공유하기</button><button class="btn hidden" id="scStopBtn" type="button">⏹ 공유 끝내기</button><button class="tab" id="scMute" type="button">🔊 소리 켜기</button><button class="tab" id="scFull" type="button">⛶ 전체화면</button></div><div class="sc-stage"><video id="scVideo" autoplay playsinline muted></video><div class="sc-empty" id="scEmpty">아직 공유 중인 화면이 없어</div></div></div></section></div><footer class="foot">WSMH 여우회 · PRIVATE ARCHIVE</footer>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">NEW READING LOG</div><h2 id="modalTitle">새 감상 기록</h2></div><button class="close" id="close" aria-label="닫기">×</button></div><form id="form"><div class="row"><div class="field"><label for="title">작품명 *</label><input id="title" maxlength="150" required placeholder="읽은 작품 제목"></div><div class="field"><label for="author">작가 / 필명 *</label><input id="author" maxlength="100" required placeholder="작가님 이름"></div></div><div class="row"><div class="field"><label for="nickname">작성자 이름 *</label><input id="nickname" maxlength="30" required placeholder="내 별명"></div><div class="field"><label for="source">어디서 읽었어? *</label><select id="source" required><option value="">선택해 줘</option><option>포타</option><option>회지</option><option>기타</option></select></div></div><div class="row"><div class="field"><label for="url">작품 링크 (선택)</label><input id="url" type="url" maxlength="500" placeholder="https://..."></div><div class="field"><label for="rating">내 별점 *</label><select id="rating" required><option value="">선택해 줘</option><option value="5">★★★★★ 최고예요</option><option value="4">★★★★☆ 좋았어</option><option value="3">★★★☆☆ 괜찮아</option><option value="2">★★☆☆☆ 살짝 아쉬워</option><option value="1">★☆☆☆☆ 내 취향은 아냐</option></select></div></div><div class="field"><label for="content">감상평 * (10~2000자)</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="content" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="content" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><span>글씨를 선택하고 B를 눌러 줘</span></div><textarea id="content" minlength="10" maxlength="2000" required placeholder="기억에 남는 장면이나 감상을 적어 주세요."></textarea></div><label class="check"><input id="spoiler" type="checkbox"> 스포일러 포함 · 감상을 가려서 보여줄게</label><button id="submit" class="btn full">기록 저장하기</button><p id="notice" class="notice" role="status"></p></form></div></div>
-<div class="overlay" id="boardOverlay" role="dialog" aria-modal="true" aria-labelledby="boardModalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2 id="boardModalTitle">새 글 쓰기</h2></div><button class="close" id="boardClose" aria-label="닫기">×</button></div><form id="boardForm"><div class="field"><label for="postTitle">제목 *</label><input id="postTitle" required maxlength="120" placeholder="하고 싶은 말 제목"></div><div class="field"><label for="postNickname">작성자 *</label><input id="postNickname" required maxlength="30" placeholder="내 별명"></div><div class="field"><label for="postContent">내용 *</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="postContent" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="postContent" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><span>글씨를 선택하고 B를 눌러 줘</span></div><textarea id="postContent" required maxlength="3000" style="height:220px" placeholder="자유롭게 이야기를 남겨 주세요."></textarea></div><div class="field"><label for="postImages">사진 첨부 (최대 10장, 한 장당 8MB) · 사진마다 설명을 적어 줘</label><input id="postImages" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><div class="image-picks" id="imagePicks"></div></div><button class="btn full" id="postSubmit">글 올리기</button><p class="notice" id="boardNotice" role="status"></p></form></div></div>
-<div class="overlay" id="cmtOverlay" role="dialog" aria-modal="true" aria-labelledby="cmtTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">COMMENTS</div><h2 id="cmtTitle"></h2></div><button class="close" id="cmtClose" aria-label="닫기">×</button></div><div class="cmt-list" id="cmtList"></div><form id="cmtForm"><div class="cmt-quick"><button type="button" data-emo="🦊">🦊</button><button type="button" data-emo="💥">💥</button><button type="button" data-emo="😭">😭</button><button type="button" data-emo="🔥">🔥</button><button type="button" data-emo="🫠">🫠</button></div><div class="field"><input id="cmtNick" maxlength="30" required placeholder="별명" aria-label="별명"></div><div class="field"><textarea id="cmtInput" maxlength="500" required style="height:84px" placeholder="이 글에 한마디" aria-label="댓글"></textarea></div><button class="btn full" id="cmtSend">댓글 달기</button><p class="notice" id="cmtNotice" role="status"></p></form></div></div><script>/*
+<div id="app" class="hidden"><section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">FOX CLUB　 /　 PRIVATE SPACE</div><h1>WSMH 여우회</h1><button class="btn" data-open>감상 쓰기　↗</button></div><div class="deck" aria-hidden="true"><b>WSMH</b><i>94</i><small>FOX CLUB　 /　 MEMBER</small></div></div></section><div class="wrap"><div class="section-switch" role="tablist"><button id="reviewTab" class="switch active" type="button">감상 기록</button><button id="boardTab" class="switch" type="button">게시판</button><button id="chatTab" class="switch" type="button">실시간 채팅</button><button id="scTab" class="switch" type="button">화면 공유</button></div></div><section class="section" id="reviews"><div class="wrap"><div class="section-head"><div><div class="eyebrow">OUR MEMORIES</div><h2>우리의 감상 기록</h2><div class="sub" id="count"></div></div></div><div class="filters"><input class="search" id="search" placeholder="작품명, 작가, 감상 검색" aria-label="감상 검색"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="rating">별점순</option></select></div><div class="tabs" id="tabs"></div><div class="grid" id="grid" aria-live="polite"></div></div></section><section class="section hidden" id="board"><div class="wrap"><div class="section-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2>게시판</h2><div class="sub" id="boardCount">멤버 전용</div></div><button class="btn" id="newPost">+ 새 글 쓰기</button></div><div class="board-list" id="boardList" aria-live="polite"></div></div></section><section class="section hidden" id="chat"><div class="wrap"><div class="section-head"><div><div class="eyebrow">LIVE TALK</div><h2>실시간 채팅</h2><div class="sub" id="chatStatus">연결 중...</div></div></div><div class="chat-box"><div class="chat-log" id="chatLog" aria-live="polite"></div><form class="chat-form" id="chatForm"><input id="chatNick" readonly maxlength="30" required placeholder="별명" aria-label="별명"><input id="chatInput" maxlength="1000" required autocomplete="off" placeholder="지금 하고 싶은 말!" aria-label="메시지"><button class="btn">보내기</button></form></div></div></section><section class="section hidden" id="screen"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SCREEN SHARE</div><h2>화면 공유</h2><div class="sub" id="scStatus">연결 중...</div></div></div><p class="scHint">공유할 다른 탭이나 창을 선택해 주세요. 이 창이 포함된 화면을 공유하면 영상이 반복될 수 있어요.</p><div class="sc-bar"><button class="btn" id="scStart" type="button">내 화면 공유하기</button><button class="btn hidden" id="scStopBtn" type="button">⏹ 공유 끝내기</button><button id="previewBtn" class="tab hidden" type="button">내 미리보기 열기</button><button class="tab" id="scMute" type="button">🔊 소리 켜기</button><button class="tab" id="scFull" type="button">⛶ 전체화면</button></div><button class="tab" id="watchAgain">다시 연결</button><div class="screenLabel">상대방 화면</div><div class="sc-stage"><video id="scVideo" autoplay playsinline muted></video><div class="sc-empty" id="scEmpty">상대방이 공유를 시작하면 여기에 표시돼요</div></div><div class="hidden" id="localBox"><div class="screenLabel">내 화면 · 미리보기</div><video id="localVideo" autoplay muted playsinline></video></div></div></section></div><footer class="foot">WSMH 여우회 · PRIVATE ARCHIVE</footer>
+<dialog id="profile"><button class="close" style="float:right" onclick="this.closest('dialog').close()">×</button><h3 id="profileName"></h3><p>다른 기기에서도 같은 키를 사용하면 내 글을 관리할 수 있어요. 키는 본인만 보관하세요.</p><button id="backupKey" class="tab">내 키 백업</button> <button id="restoreKey" class="tab">내 키 가져오기</button><details><summary>이전 글 연결용 SQL</summary><p>관리자가 별명과 작성자를 확인한 뒤 Supabase에서 한 번 실행하세요. 같은 별명으로 작성된 미연결 글이 모두 연결됩니다. 별명이 겹치면 실행하지 마세요.</p><textarea id="legacy" readonly></textarea></details></dialog>
+<div class="overlay" id="reader" role="dialog" aria-modal="true" aria-label="전문 보기"><div class="modal"><div class="modal-head"><div id="readKind" class="eyebrow"></div><button class="close" id="readerX" aria-label="닫기">×</button></div><div id="readArea"></div></div></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">NEW READING LOG</div><h2 id="modalTitle">새 감상 기록</h2></div><button class="close" id="close" aria-label="닫기">×</button></div><form id="form"><div class="row"><div class="field"><label for="title">작품명 *</label><input id="title" maxlength="150" required placeholder="읽은 작품 제목"></div><div class="field"><label for="author">작가 / 필명 *</label><input id="author" maxlength="100" required placeholder="작가님 이름"></div></div><div class="row"><div class="field"><label for="nickname">작성자 이름 *</label><input id="nickname" readonly maxlength="30" required placeholder="내 별명"></div><div class="field"><label for="source">어디서 읽었어? *</label><select id="source" required><option value="">선택해 줘</option><option>포타</option><option>회지</option><option>기타</option></select></div></div><div class="row"><div class="field"><label for="url">작품 링크 (선택)</label><input id="url" type="url" maxlength="500" placeholder="https://..."></div><div class="field"><label for="rating">내 별점 *</label><select id="rating" required><option value="">선택해 줘</option><option value="5">★★★★★ 최고예요</option><option value="4">★★★★☆ 좋았어</option><option value="3">★★★☆☆ 괜찮아</option><option value="2">★★☆☆☆ 살짝 아쉬워</option><option value="1">★☆☆☆☆ 내 취향은 아냐</option></select></div></div><div class="field"><label for="content">감상평 * (10~2000자)</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="content" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="content" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><button id="pickInline" type="button">＋ 사진 삽입</button><input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" id="inlineFiles"></div><div id="reviewParts"><textarea id="content" placeholder="기억에 남는 장면이나 감상을 적어 주세요."></textarea></div><div id="picCount" aria-live="polite"></div></div><label class="check"><input id="spoiler" type="checkbox"> 스포일러 포함 · 감상을 가려서 보여줄게</label><button id="submit" class="btn full">기록 저장하기</button><p id="notice" class="notice" role="status"></p></form></div></div>
+<div class="overlay" id="boardOverlay" role="dialog" aria-modal="true" aria-labelledby="boardModalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2 id="boardModalTitle">새 글 쓰기</h2></div><button class="close" id="boardClose" aria-label="닫기">×</button></div><form id="boardForm"><div class="field"><label for="postTitle">제목 *</label><input id="postTitle" required maxlength="120" placeholder="하고 싶은 말 제목"></div><div class="field"><label for="postNickname">작성자 *</label><input id="postNickname" readonly required maxlength="30" placeholder="내 별명"></div><div class="field"><label for="postContent">내용 *</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="postContent" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="postContent" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><span>글씨를 선택하고 B를 눌러 줘</span></div><textarea id="postContent" required maxlength="3000" style="height:220px" placeholder="자유롭게 이야기를 남겨 주세요."></textarea></div><div class="field"><label for="postImages">사진 첨부 (최대 10장, 한 장당 8MB) · 사진마다 설명을 적어 줘</label><input id="postImages" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><div class="image-picks" id="imagePicks"></div></div><button class="btn full" id="postSubmit">글 올리기</button><p class="notice" id="boardNotice" role="status"></p></form></div></div>
+<div class="overlay" id="cmtOverlay" role="dialog" aria-modal="true" aria-labelledby="cmtTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">COMMENTS</div><h2 id="cmtTitle"></h2></div><button class="close" id="cmtClose" aria-label="닫기">×</button></div><div class="cmt-list" id="cmtList"></div><form id="cmtForm"><div class="cmt-quick"><button type="button" data-emo="🦊">🦊</button><button type="button" data-emo="💥">💥</button><button type="button" data-emo="😭">😭</button><button type="button" data-emo="🔥">🔥</button><button type="button" data-emo="🫠">🫠</button></div><div class="field"><input id="cmtNick" readonly maxlength="30" required placeholder="별명" aria-label="별명"></div><div class="field"><textarea id="cmtInput" maxlength="500" required style="height:84px" placeholder="이 글에 한마디" aria-label="댓글"></textarea></div><button class="btn full" id="cmtSend">댓글 달기</button><p class="notice" id="cmtNotice" role="status"></p></form></div></div><script>/*
 MIT License
 
 Copyright (c) 2020 Supabase
@@ -346,17 +434,101 @@ SOFTWARE.
 </script>
 <script>
 const configured=!!(SUPABASE_URL.trim()&&SUPABASE_ANON_KEY.trim()&&LOGIN_EMAIL.trim());const $=s=>document.querySelector(s),categories=['전체','포타','회지','기타'];let token='',reviews=[],active='전체',editingId=null,posts=[],editingPostId=null,keptImages=[],newImages=[],previewUrls=[];function el(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!=null)e.textContent=value;return e}
-function showApp(email){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#logout').classList.toggle('hidden',!configured);$('#user').textContent=email}function showLogin(){$('#app').classList.add('hidden');$('#logout').classList.add('hidden');$('#user').textContent='';$('#login').classList.remove('hidden')}
-async function request(path,opt={}){if(token&&!path.startsWith('/auth/v1/')&&JSON.parse(localStorage.getItem('readingSession')||'null')?.expiresAt<Date.now()+60000)await refreshSession();const headers={apikey:SUPABASE_ANON_KEY.trim(),...(token&&!path.startsWith('/auth/v1/token')?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})};const res=await fetch(SUPABASE_URL.trim().replace(/\/$/,'')+path,{...opt,headers});let data=null;try{data=await res.json()}catch{}if(!res.ok){const err=Error(data?.message||data?.msg||data?.error_description||data?.error||'요청에 실패했어요');err.status=res.status;err.code=data?.error_code||data?.code;throw err}return data}
+async function showApp(email){await identify();$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#logout').classList.toggle('hidden',!configured);ensureNick()}
+function fixedNick(){return localStorage.getItem('wsmh.fixedNick.v1')||''}
+function ensureNick(){
+ const n=fixedNick(),d=$('#chooseNick');
+ if(!n){$('#firstNick').value=localStorage.foxNick||'';if(!d.open)d.showModal();return}
+ d.close();$('#user').textContent=n;
+ for(const id of ['chatNick','cmtNick','nickname','postNickname'])$('#'+id).value=n;
+ $('#chatLog').replaceChildren(...chatMsgs.map(chatEl))
+}
+$('#chooseNick').oncancel=e=>e.preventDefault();
+$('#nickForm').onsubmit=e=>{
+ e.preventDefault();const n=$('#firstNick').value.trim();
+ if(!n){$('#nickError').textContent='별명을 입력해 주세요.';return}
+ if(!fixedNick()&&!confirm('“'+n+'”으로 고정할까요? 저장 후 변경할 수 없어요.'))return;
+ try{if(!fixedNick())localStorage.setItem('wsmh.fixedNick.v1',n);ensureNick()}catch{$('#nickError').textContent='브라우저의 사이트 데이터 저장을 허용해 주세요.'}
+};
+window.addEventListener('storage',e=>{if(e.key==='wsmh.fixedNick.v1'&&token)ensureNick()});
+function showLogin(){$('#app').classList.add('hidden');$('#logout').classList.add('hidden');$('#user').textContent='';$('#login').classList.remove('hidden')}
+async function request(path,opt={}){
+ const dest=path.match(/^\/rest\/v1\/(reviews|board_posts|comments|chat_messages)(?:\?id=eq\.(\d+))?$/);
+ if(dest&&['PATCH','POST','DELETE'].includes(opt.method)){
+ if(!deviceKey)throw Error('작성자 설정을 확인해 주세요.');
+ return request('/rest/v1/rpc/fox_write_v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:dest[1],action:opt.method,item_id:dest[2]||null,body:JSON.parse(opt.body||'{}'),device_key:deviceKey})})
+ }
+ if(token&&!path.startsWith('/auth/v1/')&&JSON.parse(localStorage.getItem('readingSession')||'null')?.expiresAt<Date.now()+60000)await refreshSession();const headers={apikey:SUPABASE_ANON_KEY.trim(),...(token&&!path.startsWith('/auth/v1/token')?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})};const res=await fetch(SUPABASE_URL.trim().replace(/\/$/,'')+path,{...opt,headers});let data=null;try{data=await res.json()}catch{}if(!res.ok){const err=Error(data?.message||data?.msg||data?.error_description||data?.error||'요청에 실패했어요');err.status=res.status;err.code=data?.error_code||data?.code;throw err}return data}
 let renewing;function refreshSession(){return renewing??=renew().finally(()=>renewing=null)}async function renew(){const old=JSON.parse(localStorage.getItem('readingSession')||'null');if(!old?.refresh)throw Error('다시 로그인해 줘.');const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:old.refresh})});const next={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(next));token=next.access;if(sb)await sb.realtime.setAuth(token)}
-function render(){const q=$('#search').value.trim().toLocaleLowerCase('ko');const rows=reviews.filter(r=>(active==='전체'||r.source===active)&&[r.book_title,r.book_author,r.nickname,r.content].some(v=>String(v||'').toLocaleLowerCase('ko').includes(q)));rows.sort((a,b)=>$('#sort').value==='rating'?b.rating-a.rating||new Date(b.created_at)-new Date(a.created_at):new Date(b.created_at)-new Date(a.created_at));$('#count').textContent=`${rows.length}개의 기록`;const grid=$('#grid');grid.replaceChildren();if(!rows.length){grid.append(el('div','empty',reviews.length?'조건에 맞는 감상이 없어.':'아직 기록이 없어. 첫 감상을 남겨 줘'));return}rows.forEach(r=>{const card=el('article','card'),head=el('div','card-head');head.append(el('span','pill',r.source||'기타'),el('span','stars','★'.repeat(r.rating)+'☆'.repeat(5-r.rating)));card.append(head,el('h3','',r.book_title),el('p','meta',r.book_author+' · '+r.nickname));const body=el('p','body');appendBold(body,r.content);if(r.spoiler){const cover=el('button','spoiler','⚠️ 스포일러가 있어! 눌러서 감상 보기');cover.type='button';cover.onclick=e=>{e.stopPropagation();cover.replaceWith(body)};card.append(cover)}else card.append(body);const foot=el('div','card-foot');foot.append(el('span','',new Date(r.created_at).toLocaleDateString('ko-KR')));if(r.work_url&&/^https:\/\//i.test(r.work_url)){const a=el('a','', '작품 링크 ↗');a.href=r.work_url;a.target='_blank';a.rel='noopener noreferrer';a.onclick=e=>e.stopPropagation();foot.append(a)}foot.append(cmtBtn('review',r),shareBtn('review',r,card));card.append(foot);card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',r.book_title+' 감상 열어서 수정하기');card.onclick=()=>openEdit(r);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEdit(r)}};grid.append(card)})}
+let deviceKey='',fingerprint='',lastCard=null;
+async function identify(){
+ const slot='fox.author.v1';
+ if(!localStorage.getItem(slot))localStorage.setItem(slot,hex(crypto.getRandomValues(new Uint8Array(32))));
+ deviceKey=localStorage.getItem(slot);
+ fingerprint=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(deviceKey))))
+}
+function hex(bytes){return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')}
+function own(r){return !!fingerprint&&r.author_hash===fingerprint}
+function hideReader(){
+ $('#reader').classList.remove('open');$('#readArea').replaceChildren();document.body.style.overflow='';
+ if(lastCard?.isConnected)lastCard.focus({preventScroll:true})
+}
+$('#reader').onclick=e=>{if(e.target===$('#reader'))hideReader()};
+$('#readerX').onclick=hideReader;
+window.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||!$('#reader').classList.contains('open'))return;
+ e.stopImmediatePropagation();if(cmtTarget)closeCmt();else hideReader()
+},true);
+function showReader(r,isPost,node){
+ lastCard=node;
+ const main=$('#readArea'),body=el('div','body'),tools=el('div','card-foot'),name=isPost?r.title:r.book_title;
+ main.replaceChildren(el('h2','',name),el('p','meta',(isPost?'':r.book_author+' · ')+r.nickname+' · '+new Date(r.created_at).toLocaleDateString('ko-KR')));
+ $('#readKind').textContent=isPost?'게시판':r.source+'　'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+ if(isPost){
+ appendBold(body,r.content);
+ for(const raw of r.images||[]){const photo=imageEntry(raw);if(!photo.path)continue;
+ const img=el('img','inlinePhoto');img.alt=photo.caption||'게시판 사진';setImageSrc(img,photo.path);body.append(img);if(photo.caption)body.append(el('p','meta',photo.caption))}
+ main.append(body)
+ }else if(r.spoiler){
+ const cover=el('button','spoiler','스포일러 포함 · 전문 보기');cover.onclick=()=>{renderReview(body,r.content);cover.replaceWith(body)};main.append(cover)
+ }else{renderReview(body,r.content);main.append(body)}
+ if(!isPost&&/^https:\/\//i.test(r.work_url||'')){const a=el('a','','작품 링크 ↗');a.href=r.work_url;a.target='_blank';a.rel='noopener noreferrer';tools.append(a)}
+ const type=isPost?'post':'review';
+ tools.append(cmtBtn(type,r),shareBtn(type,r,node));
+ if(own(r)){
+ const edit=el('button','cmt-btn','수정'),del=el('button','cmt-btn','삭제');
+ edit.onclick=()=>{hideReader();isPost?openBoard(r):openEdit(r)};
+ del.onclick=async()=>{
+ if(!confirm('이 글을 삭제할까요? 복구할 수 없어요.'))return;
+ del.disabled=true;try{await request('/rest/v1/'+(isPost?'board_posts':'reviews')+'?id=eq.'+r.id,{method:'DELETE'});hideReader();await (isPost?loadBoard():load())}
+ catch(e){alert(e.message);del.disabled=false}
+ };tools.append(edit,del)
+ }
+ main.append(tools);$('#reader').classList.add('open');document.body.style.overflow='hidden';$('#reader .modal').scrollTop=0;$('#readerX').focus({preventScroll:true})
+}
+$('#user').onclick=()=>{
+ if(!fingerprint)return;
+ const nick=hex(new TextEncoder().encode(fixedNick()));
+ $('#legacy').value=['begin;',...['reviews','board_posts','comments','chat_messages'].map(t=>"update public."+t+" set author_hash='"+fingerprint+"' where author_hash is null and nickname=convert_from(decode('"+nick+"','hex'),'UTF8');"),'commit;'].join('\n');
+ $('#profileName').textContent=fixedNick()+' · 작성자 설정';$('#profile').showModal()
+};
+$('#legacy').onclick=e=>e.target.select();
+$('#backupKey').onclick=()=>{if(confirm('이 키로 내 글을 수정하고 삭제할 수 있어요. 본인 기기에서만 사용하고 다른 사람에게 보내지 마세요.'))prompt('개인 작성자 키 · 안전한 곳에 보관하세요.',deviceKey)};
+$('#restoreKey').onclick=async()=>{
+ const k=prompt('다른 기기에서 복사한 내 작성자 키를 입력해 주세요.')?.trim();
+ if(!k)return;if(!/^[0-9a-f]{64}$/.test(k))return alert('잘못된 키 형식이에요.');
+ if(!confirm('현재 키를 교체하면 이 기기의 기존 키로 작성한 글은 수정할 수 없어요. 기존 키를 백업했나요?'))return;
+ localStorage.setItem('fox.author.v1',k);location.reload()
+};
+
+function render(){const q=$('#search').value.trim().toLocaleLowerCase('ko');const rows=reviews.filter(r=>(active==='전체'||r.source===active)&&[r.book_title,r.book_author,r.nickname,r.content].some(v=>String(v||'').toLocaleLowerCase('ko').includes(q)));rows.sort((a,b)=>$('#sort').value==='rating'?b.rating-a.rating||new Date(b.created_at)-new Date(a.created_at):new Date(b.created_at)-new Date(a.created_at));$('#count').textContent=`${rows.length}개의 기록`;const grid=$('#grid');grid.replaceChildren();if(!rows.length){grid.append(el('div','empty',reviews.length?'조건에 맞는 감상이 없어.':'아직 기록이 없어. 첫 감상을 남겨 줘'));return}rows.forEach(r=>{const card=el('article','card'),head=el('div','card-head');head.append(el('span','pill',r.source||'기타'),el('span','stars','★'.repeat(r.rating)+'☆'.repeat(5-r.rating)));card.append(head,el('h3','',r.book_title),el('p','meta',r.book_author+' · '+r.nickname));card.dataset.link=ckey('review',r.id);card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',r.book_title+' 감상 전문 보기');card.onclick=()=>showReader(r,false,card);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};grid.append(card)})}
 function tabs(){categories.forEach(c=>{const b=el('button','tab'+(c===active?' active':''),c);b.onclick=()=>{active=c;[...$('#tabs').children].forEach(t=>t.classList.toggle('active',t.textContent===c));render()};$('#tabs').append(b)})}
-async function load(){try{reviews=await request('/rest/v1/reviews?select=id,book_title,book_author,nickname,source,work_url,rating,spoiler,content,created_at&order=created_at.desc&limit=500');render()}catch(e){reviews=[];render();$('#grid').replaceChildren(el('div','empty','기록을 불러오지 못했어. 이메일 허용 목록·테이블·정책을 확인해 줘. '+e.message))}}
-async function init(){if(!configured){showLogin();$('#loginNotice').textContent='Supabase 연결값을 설정한 뒤 이용할 수 있어.';$('#loginBtn').disabled=true;return}const hash=new URLSearchParams(location.hash.slice(1));if(hash.get('access_token')){const access=hash.get('access_token'),refresh=hash.get('refresh_token'),expires=Number(hash.get('expires_in')||3600);localStorage.setItem('readingSession',JSON.stringify({access,refresh,expiresAt:Date.now()+expires*1000}));history.replaceState(null,'',location.pathname+location.search)}let session;try{session=JSON.parse(localStorage.getItem('readingSession')||'null')}catch{}if(session?.expiresAt<Date.now()+60000&&session.refresh){try{const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh})});session={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(session))}catch{session=null;localStorage.removeItem('readingSession')}}if(!session?.access){showLogin();return}token=session.access;try{const user=await request('/auth/v1/user');showApp('ID '+LOGIN_ID);await load();await loadBoard();if(token)boot()}catch{localStorage.removeItem('readingSession');scLeave();stopChat();closeCmt();token='';showLogin()}}
+async function load(){try{reviews=await request('/rest/v1/reviews?select=id,author_hash,book_title,book_author,nickname,source,work_url,rating,spoiler,content,created_at&order=created_at.desc&limit=500');render()}catch(e){reviews=[];render();$('#grid').replaceChildren(el('div','empty','기록을 불러오지 못했어. 이메일 허용 목록·테이블·정책을 확인해 줘. '+e.message))}}
+async function init(){if(!configured){showLogin();$('#loginNotice').textContent='Supabase 연결값을 설정한 뒤 이용할 수 있어.';$('#loginBtn').disabled=true;return}const hash=new URLSearchParams(location.hash.slice(1));if(hash.get('access_token')){const access=hash.get('access_token'),refresh=hash.get('refresh_token'),expires=Number(hash.get('expires_in')||3600);localStorage.setItem('readingSession',JSON.stringify({access,refresh,expiresAt:Date.now()+expires*1000}));history.replaceState(null,'',location.pathname+location.search)}let session;try{session=JSON.parse(localStorage.getItem('readingSession')||'null')}catch{}if(session?.expiresAt<Date.now()+60000&&session.refresh){try{const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh})});session={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(session))}catch{session=null;localStorage.removeItem('readingSession')}}if(!session?.access){showLogin();return}token=session.access;try{const user=await request('/auth/v1/user');await showApp('ID '+LOGIN_ID);await load();await loadBoard();if(token)boot()}catch{localStorage.removeItem('readingSession');scLeave();stopChat();closeCmt();token='';showLogin()}}
 $('#loginForm').onsubmit=async e=>{e.preventDefault();const btn=$('#loginBtn');$('#loginNotice').textContent='';if($('#loginId').value.normalize('NFKC').replace(/[\s\u200B-\u200D\uFEFF]/g,'')!==LOGIN_ID){$('#loginNotice').textContent='아이디가 달라. 숫자 두 자리를 확인해 줘.';return}
 const pw=$('#password').value;
 if(pw!==pw.trim()){$('#loginNotice').textContent='비밀번호 앞뒤에 공백이 있어. 공백을 지우고 다시 입력해 줘.';return}
-let stage='인증';btn.disabled=true;try{const d=await request('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:LOGIN_EMAIL.trim(),password:$('#password').value})});stage='세션 저장';const session={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(session));token=d.access_token;stage='화면 로딩';$('#password').value='';$('#password').type='password';$('#loginForm input[type=checkbox]').checked=false;showApp('ID '+LOGIN_ID);await load();await loadBoard();if(token)boot()}catch(err){
+let stage='인증';btn.disabled=true;try{const d=await request('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:LOGIN_EMAIL.trim(),password:$('#password').value})});stage='세션 저장';const session={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(session));token=d.access_token;stage='화면 로딩';$('#password').value='';$('#password').type='password';$('#loginForm input[type=checkbox]').checked=false;await showApp('ID '+LOGIN_ID);await load();await loadBoard();if(token)boot()}catch(err){
  const c=err.code||'',h=err.status;
  const msg=stage==='세션 저장'?'인증 성공 · 브라우저의 사이트 데이터 저장을 허용해 줘.':
  stage==='화면 로딩'?'인증 성공 · 화면을 불러오지 못했어. 새로고침해 줘.':
@@ -370,28 +542,89 @@ let stage='인증';btn.disabled=true;try{const d=await request('/auth/v1/token?g
  if(stage==='화면 로딩')alert(note);else $('#loginNotice').textContent=note
 }finally{btn.disabled=false}};$('#logout').onclick=async()=>{try{await request('/auth/v1/logout',{method:'POST'})}catch{}localStorage.removeItem('readingSession');scLeave();stopChat();closeCmt();token='';showLogin()};
 
-function switchSection(which){const map={reviews:'reviewTab',board:'boardTab',chat:'chatTab',screen:'scTab'};Object.keys(map).forEach(n=>{$('#'+n).classList.toggle('hidden',n!==which);$('#'+map[n]).classList.toggle('active',n===which)});if(which!=='reviews')$('#'+which).scrollIntoView({behavior:'smooth',block:'start'});if(which==='chat')pollTalk();if(which==='chat')setTimeout(()=>{$('#chatLog').scrollTop=$('#chatLog').scrollHeight},50)}
+function switchSection(which){const map={reviews:'reviewTab',board:'boardTab',chat:'chatTab',screen:'scTab'};Object.keys(map).forEach(n=>{$('#'+n).classList.toggle('hidden',n!==which);$('#'+map[n]).classList.toggle('active',n===which)});if(which!=='reviews')$('#'+which).scrollIntoView({behavior:'smooth',block:'start'});if(which==='screen'&&!$('#scVideo').srcObject&&scCh?.state==='joined')scSend({type:'watch'});if(which==='chat')pollTalk();if(which==='chat')setTimeout(()=>{$('#chatLog').scrollTop=$('#chatLog').scrollHeight},50)}
 $('#reviewTab').onclick=()=>switchSection('reviews');$('#boardTab').onclick=()=>switchSection('board');
 function imageEntry(value){return typeof value==='string'?{path:value,caption:''}:{path:String(value?.path||''),caption:String(value?.caption||'')}}
-function renderBoard(){const list=$('#boardList');list.replaceChildren();$('#boardCount').textContent=`${posts.length}개의 이야기`;if(!posts.length){list.append(el('div','empty','아직 글이 없어. 첫 수다를 시작해 줘'));return}posts.forEach(post=>{const item=el('article','board-item'),heading=el('h3','',post.title),body=el('p','board-preview'),meta=el('div','board-meta',`${post.nickname} · ${new Date(post.created_at).toLocaleDateString('ko-KR')}`);appendBold(body,post.content);item.append(heading,body);if(post.images?.length){const gallery=el('div','board-gallery');post.images.slice(0,10).map(imageEntry).forEach((photo,i)=>{if(!photo.path)return;const figure=el('figure','board-figure'),img=el('img');img.alt=photo.caption||post.title+' 사진 '+(i+1);img.loading='lazy';setImageSrc(img,photo.path);figure.append(img);if(photo.caption)figure.append(el('figcaption','',photo.caption));gallery.append(figure)});item.append(gallery)}meta.append(cmtBtn('post',post),shareBtn('post',post,item));item.append(meta);item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',post.title+' 열어서 수정하기');item.onclick=()=>openBoard(post);item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBoard(post)}};list.append(item)})}
-async function loadBoard(){try{posts=await request('/rest/v1/board_posts?select=id,title,nickname,content,images,created_at&order=created_at.desc&limit=500');renderBoard()}catch(e){posts=[];renderBoard();$('#boardList').replaceChildren(el('div','empty','게시판을 불러오지 못했어. HTML 주석의 board_posts SQL을 실행했는지 확인해 줘. '+e.message))}}
-function openBoard(post=null){editingPostId=post?.id??null;$('#boardForm').reset();$('#postTitle').value=post?.title||'';$('#postNickname').value=post?.nickname||localStorage.foxNick||'';$('#postContent').value=post?.content||'';keptImages=(post?.images||[]).map(imageEntry);newImages=[];clearPreviews();$('#postImages').value='';renderPicks();$('#boardModalTitle').textContent=post?'글 수정하기':'새 글 쓰기';$('#postSubmit').textContent=post?'수정 내용 저장하기':'글 올리기';$('#boardNotice').textContent='';$('#boardOverlay').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#postTitle').focus(),30)}
+function renderBoard(){const list=$('#boardList');list.replaceChildren();$('#boardCount').textContent=`${posts.length}개의 이야기`;if(!posts.length){list.append(el('div','empty','아직 글이 없어. 첫 수다를 시작해 줘'));return}posts.forEach(post=>{const item=el('article','board-item'),heading=el('h3','',post.title),body=el('p','board-preview'),meta=el('div','board-meta',`${post.nickname} · ${new Date(post.created_at).toLocaleDateString('ko-KR')}`);appendBold(body,post.content);item.append(heading,body);if(post.images?.length){const gallery=el('div','board-gallery');post.images.slice(0,10).map(imageEntry).forEach((photo,i)=>{if(!photo.path)return;const figure=el('figure','board-figure'),img=el('img');img.alt=photo.caption||post.title+' 사진 '+(i+1);img.loading='lazy';setImageSrc(img,photo.path);figure.append(img);if(photo.caption)figure.append(el('figcaption','',photo.caption));gallery.append(figure)});item.append(gallery)}meta.append(cmtBtn('post',post),shareBtn('post',post,item));item.append(meta);item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',post.title+' 전문 보기');item.onclick=()=>showReader(post,true,item);item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}};list.append(item)})}
+async function loadBoard(){try{posts=await request('/rest/v1/board_posts?select=id,author_hash,title,nickname,content,images,created_at&order=created_at.desc&limit=500');renderBoard()}catch(e){posts=[];renderBoard();$('#boardList').replaceChildren(el('div','empty','게시판을 불러오지 못했어. HTML 주석의 board_posts SQL을 실행했는지 확인해 줘. '+e.message))}}
+function openBoard(post=null){editingPostId=post?.id??null;$('#boardForm').reset();$('#postTitle').value=post?.title||'';$('#postNickname').value=post?.nickname||fixedNick();$('#postContent').value=post?.content||'';keptImages=(post?.images||[]).map(imageEntry);newImages=[];clearPreviews();$('#postImages').value='';renderPicks();$('#boardModalTitle').textContent=post?'글 수정하기':'새 글 쓰기';$('#postSubmit').textContent=post?'수정 내용 저장하기':'글 올리기';$('#boardNotice').textContent='';$('#boardOverlay').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#postTitle').focus(),30)}
 function closeBoard(){$('#boardOverlay').classList.remove('open');clearPreviews();document.body.style.overflow=''}
 $('#newPost').onclick=()=>openBoard();$('#boardClose').onclick=closeBoard;$('#boardOverlay').onclick=e=>{if(e.target===$('#boardOverlay'))closeBoard()};
-$('#boardForm').onsubmit=async e=>{e.preventDefault();const payload={title:$('#postTitle').value.trim(),nickname:$('#postNickname').value.trim(),content:$('#postContent').value.trim(),images:keptImages.map(x=>({path:x.path,caption:x.caption.trim()}))};if(!payload.title||!payload.nickname||!payload.content){$('#boardNotice').textContent='빈칸을 채워 줘.';return}const b=$('#postSubmit');b.disabled=true;try{for(const photo of newImages){const path=await uploadImage(await compressImage(photo.file).catch(()=>photo.file));payload.images.push({path,caption:photo.caption.trim()})}await request('/rest/v1/board_posts'+(editingPostId!=null?'?id=eq.'+encodeURIComponent(editingPostId):''),{method:editingPostId!=null?'PATCH':'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});localStorage.foxNick=payload.nickname;closeBoard();await loadBoard()}catch(err){$('#boardNotice').textContent='저장 실패: '+err.message}finally{b.disabled=false}};
+$('#boardForm').onsubmit=async e=>{e.preventDefault();const payload={title:$('#postTitle').value.trim(),nickname:$('#postNickname').value.trim(),content:$('#postContent').value.trim(),images:keptImages.map(x=>({path:x.path,caption:x.caption.trim()}))};if(!payload.title||!payload.nickname||!payload.content){$('#boardNotice').textContent='빈칸을 채워 줘.';return}const b=$('#postSubmit');b.disabled=true;try{for(const photo of newImages){const path=await uploadImage(await compressImage(photo.file).catch(()=>photo.file));payload.images.push({path,caption:photo.caption.trim()})}await request('/rest/v1/board_posts'+(editingPostId!=null?'?id=eq.'+encodeURIComponent(editingPostId):''),{method:editingPostId!=null?'PATCH':'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});closeBoard();await loadBoard()}catch(err){$('#boardNotice').textContent='저장 실패: '+err.message}finally{b.disabled=false}};
 
 function appendBold(parent,value){const source=String(value||''),pattern=/(\[size=(14|18|24)\]([\s\S]*?)\[\/size\]|\*\*([^*\n]+)\*\*)/g;let last=0,match;while((match=pattern.exec(source))){if(match.index>last)parent.append(document.createTextNode(source.slice(last,match.index)));const node=match[2]?el('span','text-size-'+match[2]):el('strong');appendBold(node,match[2]?match[3]:match[4]);parent.append(node);last=pattern.lastIndex}if(last<source.length)parent.append(document.createTextNode(source.slice(last)))}
-function wrapSelection(area,before,after){const start=area.selectionStart,end=area.selectionEnd,selection=area.value.slice(start,end);area.setRangeText(before+(selection||'여기에 입력')+after,start,end,'select');area.focus()}
-document.querySelectorAll('[data-bold]').forEach(button=>button.onclick=()=>wrapSelection(document.getElementById(button.dataset.bold),'**','**'));
-document.querySelectorAll('[data-size]').forEach(select=>select.onchange=()=>{if(!select.value)return;wrapSelection(document.getElementById(select.dataset.size),'[size='+select.value+']','[/size]');select.value=''})
+function wrapSelection(area,before,after){const start=area.selectionStart,end=area.selectionEnd,selection=area.value.slice(start,end);area.setRangeText(before+(selection||'여기에 입력')+after,start,end,'select');area.focus();area.dispatchEvent(new Event('input'))}
+document.querySelectorAll('[data-bold]').forEach(button=>button.onclick=()=>wrapSelection(formatArea(button.dataset.bold),'**','**'));
+document.querySelectorAll('[data-size]').forEach(select=>select.onchange=()=>{if(!select.value)return;wrapSelection(formatArea(select.dataset.size),'[size='+select.value+']','[/size]');select.value=''})
 async function imageUrl(path){if(path.startsWith('blob:'))return path;const d=await request('/storage/v1/object/sign/fox-board/'+encodeURIComponent(path).replace(/%2F/g,'/'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})});return SUPABASE_URL.trim().replace(/\/$/,'')+'/storage/v1'+d.signedURL}
 async function setImageSrc(img,path){try{img.src=await imageUrl(path)}catch{img.alt='사진을 불러오지 못했어'}}
 async function uploadImage(file){if(JSON.parse(localStorage.getItem('readingSession')||'null')?.expiresAt<Date.now()+60000)await refreshSession();const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif' })[file.type];if(!ext||file.size>8388608)throw Error('JPG·PNG·WEBP·GIF 사진만 장당 8MB까지 올릴 수 있어.');const payload=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))),path=payload.sub+'/'+crypto.randomUUID()+'.'+ext;const res=await fetch(SUPABASE_URL.trim().replace(/\/$/,'')+'/storage/v1/object/fox-board/'+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY.trim(),Authorization:'Bearer '+token,'Content-Type':file.type,'x-upsert':'false'},body:file});if(!res.ok){let d={};try{d=await res.json()}catch{}throw Error(d.message||d.error||'사진 업로드에 실패했어')}return path}
 function clearPreviews(){previewUrls.forEach(URL.revokeObjectURL);previewUrls=[]}
 function renderPicks(){clearPreviews();const box=$('#imagePicks');box.replaceChildren();function tileFor(photo,i,isNew){const tile=el('div','image-pick'),frame=el('div','image-frame'),img=el('img');img.alt=(isNew?'새':'기존')+' 사진 '+(i+1);if(isNew){const url=URL.createObjectURL(photo.file);previewUrls.push(url);img.src=url}else setImageSrc(img,photo.path);const remove=el('button','remove-image','×');remove.type='button';remove.setAttribute('aria-label','사진 제거');remove.onclick=()=>{(isNew?newImages:keptImages).splice(i,1);renderPicks()};frame.append(img,remove);const caption=el('input','image-caption');caption.type='text';caption.maxLength=300;caption.placeholder='이 사진 바로 아래 들어갈 설명';caption.setAttribute('aria-label',(i+1)+'번째 사진 설명');caption.value=photo.caption||'';caption.oninput=()=>photo.caption=caption.value;tile.append(frame,caption);box.append(tile)}keptImages.forEach((photo,i)=>tileFor(photo,i,false));newImages.forEach((photo,i)=>tileFor(photo,i,true));$('#postImages').disabled=keptImages.length+newImages.length>=10}
 $('#postImages').onchange=e=>{const files=[...e.target.files],types=['image/jpeg','image/png','image/webp','image/gif'];if(keptImages.length+newImages.length+files.length>10){$('#boardNotice').textContent='사진은 총 10장까지 올릴 수 있어.';e.target.value='';return}if(files.some(f=>!types.includes(f.type)||f.size>8388608)){ $('#boardNotice').textContent='JPG·PNG·WEBP·GIF 사진만 장당 8MB까지 가능해.';e.target.value='';return}newImages.push(...files.map(file=>({file,caption:''})));e.target.value='';$('#boardNotice').textContent='';renderPicks()};
-const overlay=$('#overlay');function openModal(){editingId=null;$('#form').reset();$('#nickname').value=localStorage.foxNick||'';$('#modalTitle').textContent='새 감상 기록';$('#submit').textContent='기록 저장하기';overlay.classList.add('open');document.body.style.overflow='hidden';$('#notice').textContent='';setTimeout(()=>$('#title').focus(),30)}function openEdit(r){editingId=r.id;$('#title').value=r.book_title;$('#author').value=r.book_author;$('#nickname').value=r.nickname;$('#source').value=r.source;$('#url').value=r.work_url||'';$('#rating').value=String(r.rating);$('#content').value=r.content;$('#spoiler').checked=!!r.spoiler;$('#modalTitle').textContent='감상 수정하기';$('#submit').textContent='수정 내용 저장하기';$('#notice').textContent='';overlay.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#title').focus(),30)}function closeModal(){overlay.classList.remove('open');document.body.style.overflow=''}document.querySelectorAll('[data-open]').forEach(b=>b.onclick=openModal);$('#close').onclick=closeModal;overlay.onclick=e=>{if(e.target===overlay)closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeBoard()}});$('#search').oninput=render;$('#sort').onchange=render;
-$('#form').onsubmit=async e=>{e.preventDefault();const payload={book_title:$('#title').value.trim(),book_author:$('#author').value.trim(),nickname:$('#nickname').value.trim(),source:$('#source').value,work_url:$('#url').value.trim()||null,rating:Number($('#rating').value),spoiler:$('#spoiler').checked,content:$('#content').value.trim()};if(payload.content.length<10||payload.content.length>2000){$('#notice').textContent='감상평은 10~2000자로 적어 줘.';return}const b=$('#submit');b.disabled=true;b.textContent='저장 중...';try{await request('/rest/v1/reviews'+(editingId!=null?'?id=eq.'+encodeURIComponent(editingId):''),{method:editingId!=null?'PATCH':'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});$('#form').reset();$('#nickname').value=localStorage.foxNick||'';closeModal();localStorage.foxNick=payload.nickname;active='전체';[...$('#tabs').children].forEach(t=>t.classList.toggle('active',t.textContent==='전체'));$('#search').value='';await load();$('#reviews').scrollIntoView({behavior:'smooth'})}catch(err){$('#notice').textContent='저장 실패: '+err.message}finally{b.disabled=false;b.textContent='기록 저장하기'}};
+const picPattern=/\[pic:([a-f0-9-]{36}\/[a-f0-9-]{36}\.(?:jpg|png|gif|webp))\]/ig;
+const parts=$('#reviewParts'),baseText=$('#content');
+let currentText=baseText;
+function renderReview(root,src){
+ src.split(picPattern).forEach((s,i)=>{
+ if(i%2===0){appendBold(root,s);return}
+ const img=el('img','inlinePhoto');img.alt='감상 사진 '+((i+1)/2);img.loading='lazy';setImageSrc(img,s);root.append(img)
+ })
+}
+function track(area){
+ area.onfocus=()=>currentText=area;area.oninput=()=>{resizeArea(area);countPics()};
+ area.onpaste=e=>{const files=[...e.clipboardData.files].filter(x=>x.type.startsWith('image/'));if(files.length){e.preventDefault();insertPics(files)}};
+}
+function resizeArea(a){a.style.height='auto';a.style.height=Math.min(360,Math.max(94,a.scrollHeight+5))+'px'}
+function clearPics(){
+ for(const f of parts.querySelectorAll('figure'))if(f.url)URL.revokeObjectURL(f.url);
+ parts.replaceChildren(baseText);baseText.value='';currentText=baseText;track(baseText)
+}
+function addPhoto(after,source,right){
+ const box=el('figure','photoBlock'),img=el('img','inlinePhoto'),remove=el('button','','사진 빼기'),next=el('textarea','moreText');
+ next.placeholder='사진 아래에 이어서 쓰기';next.setAttribute('aria-label','사진 아래 감상평');next.value=right;track(next);
+ img.alt='감상 사진';remove.type='button';box.append(img,remove);
+ if(typeof source==='string'){box.path=source;setImageSrc(img,source)}
+ else{box.file=source;box.url=URL.createObjectURL(source);img.src=box.url}
+ after.after(box,next);
+ remove.onclick=()=>{
+ const prev=box.previousElementSibling,pos=prev.value.length;
+ prev.value+=next.value;if(box.url)URL.revokeObjectURL(box.url);
+ box.remove();next.remove();prev.focus();prev.setSelectionRange(pos,pos);resizeArea(prev);countPics()
+ };
+ return next
+}
+function reviewDraft(text){
+ clearPics();const chunks=text.split(picPattern);baseText.value=chunks[0];
+ let last=baseText;for(let i=1;i<chunks.length;i+=2)last=addPhoto(last,chunks[i],chunks[i+1]);
+ countPics();requestAnimationFrame(()=>parts.querySelectorAll('textarea').forEach(resizeArea))
+}
+function insertPics(files){
+ if(!files.length)return;
+ if(parts.querySelectorAll('figure').length+files.length>10)return alert('사진은 10장까지 넣을 수 있어요.');
+ if(files.some(f=>!['image/jpeg','image/png','image/webp','image/gif'].includes(f.type)||f.size>8388608))return alert('JPG, PNG, WEBP, GIF 파일을 한 장당 8MB 이하로 선택해 주세요.');
+ let a=currentText;const pos=a.selectionStart,tail=a.value.slice(pos);a.value=a.value.slice(0,pos);resizeArea(a);
+ for(const f of files)a=addPhoto(a,f,'');
+ a.value=tail;resizeArea(a);a.focus();a.setSelectionRange(0,0);countPics()
+}
+function serialPics(){return [...parts.children].map(n=>n.tagName==='TEXTAREA'?n.value:'[pic:'+(n.path||'x'.repeat(78))+']').join('').trim()}
+function countPics(){
+ const n=parts.querySelectorAll('figure').length,left=2000-[...serialPics()].length;
+ $('#picCount').textContent='사진 '+n+'/10  ·  '+(left>=0?left+'자 남음':-left+'자 초과')+(n?' (사진 경로 포함)':'');
+ $('#picCount').style.color=left<0?'#ff9266':'#ccc'
+}
+$('#pickInline').onclick=()=>$('#inlineFiles').click();
+$('#inlineFiles').onchange=e=>{insertPics([...e.target.files]);e.target.value=''};
+function formatArea(id){return id==='content'?currentText:document.getElementById(id)}
+
+const overlay=$('#overlay');function openModal(){editingId=null;$('#form').reset();reviewDraft('');$('#nickname').value=fixedNick();$('#modalTitle').textContent='새 감상 기록';$('#submit').textContent='기록 저장하기';overlay.classList.add('open');document.body.style.overflow='hidden';$('#notice').textContent='';setTimeout(()=>$('#title').focus(),30)}function openEdit(r){editingId=r.id;$('#title').value=r.book_title;$('#author').value=r.book_author;$('#nickname').value=r.nickname;$('#source').value=r.source;$('#url').value=r.work_url||'';$('#rating').value=String(r.rating);reviewDraft(r.content);$('#spoiler').checked=!!r.spoiler;$('#modalTitle').textContent='감상 수정하기';$('#submit').textContent='수정 내용 저장하기';$('#notice').textContent='';overlay.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#title').focus(),30)}function closeModal(){if($('#submit').disabled)return;clearPics();overlay.classList.remove('open');document.body.style.overflow=''}document.querySelectorAll('[data-open]').forEach(b=>b.onclick=openModal);$('#close').onclick=closeModal;overlay.onclick=e=>{if(e.target===overlay)closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeBoard()}});$('#search').oninput=render;$('#sort').onchange=render;
+$('#form').onsubmit=async e=>{e.preventDefault();const payload={book_title:$('#title').value.trim(),book_author:$('#author').value.trim(),nickname:$('#nickname').value.trim(),source:$('#source').value,work_url:$('#url').value.trim()||null,rating:Number($('#rating').value),spoiler:$('#spoiler').checked,content:serialPics()};const words=[...parts.querySelectorAll('textarea')].map(a=>a.value).join('').trim();
+if([...words].length<10||[...payload.content].length>2000){$('#notice').textContent='본문은 10자 이상, 사진 경로 포함 2,000자까지 저장돼요.';return}const b=$('#submit');b.disabled=true;b.textContent='저장 중...';try{
+ $('#form').inert=true;
+ for(const box of parts.querySelectorAll('figure'))if(!box.path){
+ const f=await compressImage(box.file).catch(()=>box.file);box.path=await uploadImage(f)
+ }
+ payload.content=serialPics();await request('/rest/v1/reviews'+(editingId!=null?'?id=eq.'+encodeURIComponent(editingId):''),{method:editingId!=null?'PATCH':'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(payload)});$('#form').reset();$('#nickname').value=fixedNick();b.disabled=false;closeModal();active='전체';[...$('#tabs').children].forEach(t=>t.classList.toggle('active',t.textContent==='전체'));$('#search').value='';await load();$('#reviews').scrollIntoView({behavior:'smooth'})}catch(err){$('#notice').textContent='저장 실패: '+err.message}finally{$('#form').inert=false;b.disabled=false;b.textContent='기록 저장하기'}};
 async function compressImage(file,max=1920,quality=.82){
   if(file.type==='image/gif')return file;
   const bmp=await createImageBitmap(file);
@@ -403,27 +636,69 @@ async function compressImage(file,max=1920,quality=.82){
   return blob&&blob.size<file.size?new File([blob],'photo.webp',{type:'image/webp'}):file;
 }
 let sb=null,chatCh=null,chatMsgs=[],chatLive=false;
-function chatEl(m){const mine=m.nickname===$('#chatNick').value.trim(),row=el('div','chat-row'+(mine?' mine':'')),b=el('div','chat-bubble');if(!mine)b.append(el('div','chat-name',m.nickname));b.append(el('div','chat-text',m.content),el('div','chat-time',new Date(m.created_at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})));row.append(b);return row}
+function chatEl(m){const mine=m.nickname===$('#chatNick').value.trim(),row=el('div','chat-row'+(mine?' mine':'')),b=el('div','chat-bubble');if(!mine)b.append(el('div','chat-name',m.nickname));b.append(el('div','chat-text',m.content),el('div','chat-time',new Date(m.created_at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})));row.dataset.mid=m.id;
+if(own(m)){
+ const tools=el('div','msgTools');
+ for(const label of ['수정','삭제']){
+ const btn=el('button','',label);btn.type='button';btn.onclick=()=>manageMsg(m,label==='삭제');tools.append(btn)}
+ b.append(tools)}
+ row.append(b);return row}
+function dropMsg(id){
+ chatMsgs=chatMsgs.filter(m=>String(m.id)!==String(id));document.querySelector('#chatLog [data-mid="'+CSS.escape(String(id))+'"]')?.remove()
+}
+function updateMsg(m){
+ const i=chatMsgs.findIndex(x=>String(x.id)===String(m.id));if(i<0)return;
+ chatMsgs[i]=m;document.querySelector('#chatLog [data-mid="'+m.id+'"]')?.replaceWith(chatEl(m))
+}
+async function manageMsg(m,del){
+ const content=del?'':prompt('메시지 수정 · 최대 1,000자',m.content)?.trim();
+ if(del&&!confirm('두 사람의 채팅에서 이 메시지를 삭제할까요? 복구할 수 없어요.'))return;
+ if(!del&&(!content||content===m.content))return;
+ if(content.length>1000)return alert('1,000자 이내로 입력해 줘.');
+ try{
+ const rows=await request('/rest/v1/chat_messages?id=eq.'+encodeURIComponent(m.id),{method:del?'DELETE':'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:del?undefined:JSON.stringify({content})});
+ if(!rows?.length)throw Error('메시지가 없거나 권한이 없어요.');
+ if(del)dropMsg(m.id);else updateMsg(rows[0])
+ }catch(e){alert('처리 실패 · 최신 #setup SQL 적용 여부를 확인해 줘. '+e.message)}
+}
 function pushChat(m,fresh){if(chatMsgs.some(x=>x.id===m.id))return;chatMsgs.push(m);const log=$('#chatLog'),near=log.scrollHeight-log.scrollTop-log.clientHeight<120;log.append(chatEl(m));if(near||(fresh&&m.nickname===$('#chatNick').value.trim()))log.scrollTop=log.scrollHeight}
-async function loadChat(){const rows=await request('/rest/v1/chat_messages?select=id,nickname,content,created_at&order=created_at.desc&limit=100');chatMsgs=[];$('#chatLog').replaceChildren();rows.reverse().forEach(m=>pushChat(m));$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
+async function loadChat(){const rows=await request('/rest/v1/chat_messages?select=id,author_hash,nickname,content,created_at&order=created_at.desc&limit=100');chatMsgs=[];$('#chatLog').replaceChildren();rows.reverse().forEach(m=>pushChat(m));$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
 function stopChat(){chatMsgs=[];$("#chatLog").replaceChildren();if(sb&&chatCh)sb.removeChannel(chatCh);chatCh=null;sb=null;chatLive=false}
-async function startChat(){stopChat();$('#chatNick').value=localStorage.getItem('foxNick')||'';try{await loadChat()}catch(e){$('#chatStatus').textContent='불러오기 실패: '+e.message}
+async function startChat(){stopChat();$('#chatNick').value=fixedNick();try{await loadChat()}catch(e){$('#chatStatus').textContent='불러오기 실패: '+e.message}
 if(!window.supabase){$('#chatStatus').textContent='실시간 연결 라이브러리를 불러오지 못했어. 새로고침 해줘.';return}
 sb=supabase.createClient(SUPABASE_URL.trim(),SUPABASE_ANON_KEY.trim(),{accessToken:async()=>token||null,auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});await sb.realtime.setAuth(token);
-chatCh=sb.channel('fox-chat',{config:{private:true}}).on('postgres_changes',{event:'INSERT',schema:'public',table:'comments'},()=>{loadCmtCounts();if(cmtTarget)loadCmts()}).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},p=>pushChat(p.new,true)).subscribe(async s=>{if(!token||!sb)return;if(s==='SUBSCRIBED'){$('#chatStatus').textContent='🟢 실시간 연결됨';try{await loadChat()}catch{}chatLive=true;loadCmtCounts()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED'){chatLive=false;$('#chatStatus').textContent='실시간 연결 재시도 중 · 새 메시지 확인 중';pollTalk()}})}
-$('#chatForm').onsubmit=async e=>{e.preventDefault();const nickname=$('#chatNick').value.trim(),content=$('#chatInput').value.trim();if(!nickname||!content)return;localStorage.setItem('foxNick',nickname);$('#chatInput').value='';try{const r=await request('/rest/v1/chat_messages',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({nickname,content})});(r||[]).forEach(m=>pushChat(m,true))}catch(err){$('#chatInput').value=content;$('#chatStatus').textContent='전송 실패: '+err.message}};
+chatCh=sb.channel('fox-chat',{config:{private:true}}).on('postgres_changes',{event:'*',schema:'public',table:'comments'},()=>{loadCmtCounts();if(cmtTarget)loadCmts()}).on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},p=>{if(p.eventType==='DELETE')dropMsg(p.old.id);else if(p.eventType==='UPDATE')updateMsg(p.new);else pushChat(p.new,true)}).subscribe(async s=>{if(!token||!sb)return;if(s==='SUBSCRIBED'){$('#chatStatus').textContent='🟢 실시간 연결됨';try{await loadChat()}catch{}chatLive=true;loadCmtCounts()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED'){chatLive=false;$('#chatStatus').textContent='실시간 연결 재시도 중 · 새 메시지 확인 중';pollTalk()}})}
+
+$('#chatForm').onsubmit=async e=>{e.preventDefault();const nickname=$('#chatNick').value.trim(),content=$('#chatInput').value.trim();if(!nickname||!content)return;$('#chatInput').value='';try{const r=await request('/rest/v1/chat_messages',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({nickname,content})});(r||[]).forEach(m=>pushChat(m,true))}catch(err){$('#chatInput').value=content;$('#chatStatus').textContent='전송 실패: '+err.message}};
 $('#chatTab').onclick=()=>switchSection('chat');
 setInterval(async()=>{if(!token)return;if(JSON.parse(localStorage.getItem('readingSession')||'null')?.expiresAt<Date.now()+120000){try{await refreshSession()}catch{}}},60000);
 /* ===== 댓글 ===== */
 let cmtCounts={},cmtTarget=null;const ckey=(t,id)=>t+':'+id;
 function cmtBtn(type,row){const n=cmtCounts[ckey(type,row.id)]||0,b=el('button','cmt-btn','댓글'+(n?' '+n:''));b.dataset.key=ckey(type,row.id);b.type='button';b.onclick=e=>{e.stopPropagation();openCmt(type,row)};b.onkeydown=e=>e.stopPropagation();return b}
 async function loadCmtCounts(){try{const rows=await request('/rest/v1/comments?select=target_type,target_id&limit=5000');cmtCounts={};rows.forEach(r=>{const k=ckey(r.target_type,r.target_id);cmtCounts[k]=(cmtCounts[k]||0)+1});syncCounts()}catch{}}
-async function openCmt(type,row){$('#cmtInput').value='';cmtTarget={type,id:row.id};$('#cmtTitle').textContent=type==='review'?row.book_title:row.title;$('#cmtNick').value=localStorage.getItem('foxNick')||'';$('#cmtNotice').textContent='';$('#cmtList').replaceChildren(el('div','sub','불러오는 중...'));$('#cmtOverlay').classList.add('open');document.body.style.overflow='hidden';await loadCmts()}
-async function loadCmts(){const t=cmtTarget;if(!t)return;try{const rows=await request('/rest/v1/comments?select=id,nickname,content,created_at&target_type=eq.'+t.type+'&target_id=eq.'+t.id+'&order=created_at.asc&limit=500');if(cmtTarget!==t)return;const list=$('#cmtList');list.replaceChildren();if(!rows.length)list.append(el('div','sub','아직 댓글이 없어. 첫 반응을 남겨 줘'));rows.forEach(c=>{const it=el('div','cmt'),h=el('div','cmt-head');h.append(el('b','',c.nickname),el('span','',new Date(c.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})));it.append(h,el('div','cmt-body',c.content));list.append(it)});list.scrollTop=list.scrollHeight}catch(e){$('#cmtList').replaceChildren(el('div','sub','댓글을 불러오지 못했어. comments SQL을 실행했는지 확인해 줘. '+e.message))}}
-function closeCmt(){$('#cmtOverlay').classList.remove('open');document.body.style.overflow='';cmtTarget=null}
+async function openCmt(type,row){$('#cmtInput').value='';cmtTarget={type,id:row.id};$('#cmtTitle').textContent=type==='review'?row.book_title:row.title;$('#cmtNick').value=fixedNick();$('#cmtNotice').textContent='';$('#cmtList').replaceChildren(el('div','sub','불러오는 중...'));$('#cmtOverlay').classList.add('open');document.body.style.overflow='hidden';await loadCmts()}
+async function loadCmts(){const t=cmtTarget;if(!t)return;try{const rows=await request('/rest/v1/comments?select=id,author_hash,nickname,content,created_at&target_type=eq.'+t.type+'&target_id=eq.'+t.id+'&order=created_at.asc&limit=500');if(cmtTarget!==t)return;const list=$('#cmtList');list.replaceChildren();if(!rows.length)list.append(el('div','sub','아직 댓글이 없어. 첫 반응을 남겨 줘'));rows.forEach(c=>{const it=el('div','cmt'),h=el('div','cmt-head');h.append(el('b','',c.nickname),el('span','',new Date(c.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})));if(own(c)){
+ const edit=el('button','cmt-btn','수정');edit.type='button';edit.onclick=async()=>{
+ const content=prompt('댓글 수정',c.content)?.trim();if(!content||content===c.content)return;
+ if([...content].length>500)return alert('500자 이내로 입력해 주세요.');
+ try{await request('/rest/v1/comments?id=eq.'+c.id,{method:'PATCH',body:JSON.stringify({content})});await loadCmts()}catch(e){alert(e.message)}
+ };h.append(edit);
+ const btn=el('button','cmt-btn','삭제');btn.type='button';
+ btn.onclick=async()=>{
+ if(!confirm('이 댓글을 삭제할까요? 복구할 수 없어요.'))return;
+ btn.disabled=true;
+ try{
+ const rows=await request('/rest/v1/comments?id=eq.'+encodeURIComponent(c.id),{method:'DELETE',headers:{Prefer:'return=representation'}});
+ if(!rows?.length)throw Error('댓글이 없거나 권한이 없어요.');
+ if(cmtTarget===t)await loadCmts();await loadCmtCounts()
+ }catch(e){btn.disabled=false;$('#cmtNotice').textContent='삭제 실패 · 최신 #setup SQL 적용 여부를 확인해 줘. '+e.message}
+ };h.append(btn)
+}
+it.append(h,el('div','cmt-body',c.content));list.append(it)});list.scrollTop=list.scrollHeight}catch(e){$('#cmtList').replaceChildren(el('div','sub','댓글을 불러오지 못했어. comments SQL을 실행했는지 확인해 줘. '+e.message))}}
+function closeCmt(){$('#cmtOverlay').classList.remove('open');document.body.style.overflow=$('#reader').classList.contains('open')?'hidden':'';cmtTarget=null}
 $('#cmtClose').onclick=closeCmt;$('#cmtOverlay').onclick=e=>{if(e.target===$('#cmtOverlay'))closeCmt()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCmt()});
 document.querySelectorAll('[data-emo]').forEach(b=>b.onclick=()=>{const t=$('#cmtInput');t.setRangeText(b.dataset.emo,t.selectionStart,t.selectionEnd,'end');t.focus()});
-$('#cmtForm').onsubmit=async e=>{e.preventDefault();const nickname=$('#cmtNick').value.trim(),content=$('#cmtInput').value.trim();if(!nickname||!content||!cmtTarget)return;const b=$('#cmtSend');b.disabled=true;try{localStorage.setItem('foxNick',nickname);await request('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({target_type:cmtTarget.type,target_id:cmtTarget.id,nickname,content})});$('#cmtInput').value='';const k=ckey(cmtTarget.type,cmtTarget.id);cmtCounts[k]=(cmtCounts[k]||0)+1;await loadCmts();await loadCmtCounts()}catch(err){$('#cmtNotice').textContent='저장 실패: '+err.message}finally{b.disabled=false}};
+$('#cmtForm').onsubmit=async e=>{e.preventDefault();const nickname=$('#cmtNick').value.trim(),content=$('#cmtInput').value.trim();if(!nickname||!content||!cmtTarget)return;const b=$('#cmtSend');b.disabled=true;try{await request('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({target_type:cmtTarget.type,target_id:cmtTarget.id,nickname,content})});$('#cmtInput').value='';const k=ckey(cmtTarget.type,cmtTarget.id);cmtCounts[k]=(cmtCounts[k]||0)+1;await loadCmts();await loadCmtCounts()}catch(err){$('#cmtNotice').textContent='저장 실패: '+err.message}finally{b.disabled=false}};
 
 /* ===== 화면 공유 (WebRTC, 영상은 P2P) ===== */
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]; // TURN을 쓰게 되면 여기에 추가
@@ -433,36 +708,58 @@ function scBadge(on){$('#scTab').textContent='화면 공유'+(on?' 🔴':'')}
 function scSend(m){if(scCh)scCh.send({type:'broadcast',event:'sig',payload:{...m,from:scMe}})}
 function scClose(id){const p=scPeers[id];if(p){try{p.pc.close()}catch{}delete scPeers[id]}}
 function scPeer(id){const pc=new RTCPeerConnection({iceServers:ICE}),p={pc,queue:[],out:[],ready:false,hold:true};scPeers[id]=p;
- pc.onicecandidate=e=>{if(!e.candidate)return;if(p.hold)p.out.push(e.candidate);else scSend({type:'ice',to:id,candidate:e.candidate})};
- pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==='connected')scStatus(scSharing?'🟢 상대가 보고 있어':'🟢 연결됨');else if(s==='failed')scStatus('🔴 직접 연결에 실패했어. 네트워크 환경 때문에 TURN 서버가 필요할 수 있어.');else if(s==='disconnected')scStatus('연결이 불안정해...')};
+ pc.onicecandidate=e=>{if(!e.candidate)return;if(p.hold)p.out.push(e.candidate);else scSend({type:'ice',to:id.slice(id.indexOf(':')+1),sid:p.sid,candidate:e.candidate})};
+ pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==='connected')scStatus(id.startsWith('out:')?'내 화면 전송 중':'상대방 화면 수신 중');else if(s==='failed')scStatus('🔴 직접 연결에 실패했어. 네트워크 환경 때문에 TURN 서버가 필요할 수 있어.');else if(s==='disconnected')scStatus('연결이 불안정해...')};
  return p}
-function scRelease(id){const p=scPeers[id];if(!p)return;p.hold=false;p.out.forEach(c=>scSend({type:'ice',to:id,candidate:c}));p.out=[]}
+function scRelease(id){const p=scPeers[id];if(!p)return;p.hold=false;p.out.forEach(c=>scSend({type:'ice',to:id.slice(id.indexOf(':')+1),sid:p.sid,candidate:c}));p.out=[]}
 async function scFlush(p){p.ready=true;for(const c of p.queue){try{await p.pc.addIceCandidate(c)}catch{}}p.queue=[]}
+function clearRemote(){
+ Object.keys(scPeers).filter(k=>k.startsWith('in:')).forEach(scClose);
+ $('#scVideo').srcObject=null;$('#scEmpty').classList.remove('hidden');scBadge(false)
+}
 async function scOnSig({payload:m}){
  if(!m||m.from===scMe||(m.to&&m.to!==scMe))return;
+ const incoming='in:'+m.from,outgoing='out:'+m.from;
  try{
-  if(m.type==='watch'){if(!scSharing)return;scClose(m.from);const p=scPeer(m.from);scStream.getTracks().forEach(t=>p.pc.addTrack(t,scStream));await p.pc.setLocalDescription(await p.pc.createOffer());scSend({type:'offer',to:m.from,sdp:p.pc.localDescription});scRelease(m.from)}
-  else if(m.type==='offer'){if(scSharing)return;scBadge(true);scClose(m.from);const p=scPeer(m.from);p.pc.ontrack=e=>{const v=$('#scVideo');v.srcObject=e.streams[0];$('#scEmpty').classList.add('hidden');v.play().catch(()=>{})};await p.pc.setRemoteDescription(m.sdp);await scFlush(p);await p.pc.setLocalDescription(await p.pc.createAnswer());scSend({type:'answer',to:m.from,sdp:p.pc.localDescription});scRelease(m.from)}
-  else if(m.type==='answer'){const p=scPeers[m.from];if(p){await p.pc.setRemoteDescription(m.sdp);await scFlush(p)}}
-  else if(m.type==='ice'){const p=scPeers[m.from];if(!p)return;if(p.ready)await p.pc.addIceCandidate(m.candidate).catch(()=>{});else p.queue.push(m.candidate)}
-  else if(m.type==='live'){if(!scSharing){scBadge(true);scSend({type:'watch'})}}
-  else if(m.type==='stop'){scBadge(false);if(!scSharing){scClose(m.from);const v=$('#scVideo');v.srcObject=null;$('#scEmpty').classList.remove('hidden');scStatus('공유가 끝났어')}}
- }catch(e){scStatus('연결 오류: '+e.message)}}
-async function scStart(){if(scCh?.state!=="joined")return scStatus("화면 공유 연결 상태를 확인해 줘.");if($("#scVideo").srcObject)return scStatus("현재 다른 멤버가 공유 중이야.");
+ if(m.type==='live'){scBadge(true);scSend({type:'watch',to:m.from})}
+ if(m.type==='stop'){if(scPeers[incoming])clearRemote();scStatus('상대방이 공유를 종료했어')}
+ if(m.type==='watch'&&scSharing){
+ scClose(outgoing);const p=scPeer(outgoing);p.sid=crypto.randomUUID();
+ for(const track of scStream.getTracks())p.pc.addTrack(track,scStream);
+ await p.pc.setLocalDescription(await p.pc.createOffer());
+ scSend({type:'offer',to:m.from,sdp:p.pc.localDescription,sid:p.sid});scRelease(outgoing)}
+ if(m.type==='offer'){
+ clearRemote();scBadge(true);const p=scPeer(incoming);p.sid=m.sid;
+ p.pc.ontrack=e=>{if(scPeers[incoming]!==p)return;const v=$('#scVideo');v.srcObject=e.streams[0];$('#scEmpty').classList.add('hidden');v.play().catch(()=>scStatus('소리 버튼을 눌러 재생해 줘'))};
+ await p.pc.setRemoteDescription(m.sdp);await scFlush(p);await p.pc.setLocalDescription(await p.pc.createAnswer());
+ scSend({type:'answer',to:m.from,sdp:p.pc.localDescription,sid:p.sid});scRelease(incoming)}
+ if(m.type==='answer'){const p=scPeers[outgoing];if(p&&p.sid===m.sid){await p.pc.setRemoteDescription(m.sdp);await scFlush(p)}}
+ if(m.type==='ice'){const p=[scPeers[incoming],scPeers[outgoing]].find(p=>p&&p.sid===m.sid);
+ if(p){if(p.ready)await p.pc.addIceCandidate(m.candidate);else p.queue.push(m.candidate)}}
+ }catch(e){scStatus('연결 오류 · 다시 연결을 눌러 줘. '+e.message)}
+}
+$('#watchAgain').onclick=()=>{if(scCh?.state==='joined'){scStatus('상대방 화면 확인 중');scSend({type:'watch'})}else{scStatus('신호 연결 재시도 중');const ch=scCh;scCh=null;sbS=null;if(ch)sb?.removeChannel(ch).finally(scJoin);else if(sb)scJoin()}};
+function preview(on){
+ $('#localVideo').srcObject=on?scStream:null;
+ $('#localBox').classList.toggle('hidden',!on);
+ $('#previewBtn').textContent=on?'내 미리보기 닫기':'내 미리보기 열기'
+}
+$('#previewBtn').onclick=()=>{if(scSharing)preview($('#localBox').classList.contains('hidden'))};
+async function scStart(){if(scCh?.state!=="joined")return scStatus("화면 공유 연결 상태를 확인해 줘.");
  if(!navigator.mediaDevices?.getDisplayMedia){scStatus('이 기기/브라우저는 화면 공유를 시작할 수 없어. PC의 크롬·엣지·사파리에서 해줘. (보는 건 휴대폰도 돼)');return}
- try{scStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true})}catch{return}
+ try{scStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,displaySurface:'browser'},audio:true,selfBrowserSurface:'exclude',preferCurrentTab:false})}catch{return}
  if(!token){scStream.getTracks().forEach(t=>t.stop());return}const vt=scStream.getVideoTracks()[0];vt.contentHint='detail';vt.onended=scStop;
- scSharing=true;const v=$('#scVideo');v.srcObject=scStream;v.muted=true;$('#scEmpty').classList.add('hidden');
+ scSharing=true;preview(false);$('#previewBtn').classList.remove('hidden');
  $('#scStart').classList.add('hidden');$('#scStopBtn').classList.remove('hidden');
- scStatus('🔴 내 화면을 공유 중이야 · 상대가 이 탭을 열면 자동으로 보여');scSend({type:'live'})}
-function scStop(){if(!scSharing)return;scSharing=false;scStream&&scStream.getTracks().forEach(t=>t.stop());scStream=null;Object.keys(scPeers).forEach(scClose);scSend({type:'stop'});const v=$('#scVideo');v.srcObject=null;$('#scEmpty').classList.remove('hidden');$('#scStart').classList.remove('hidden');$('#scStopBtn').classList.add('hidden');scStatus('공유를 끝냈어')}
+ scStatus('내 화면 공유 중 · 미리보기는 기본으로 꺼져 있어요');scSend({type:'live'})}
+function scStop(){if(!scSharing)return;scSharing=false;scStream&&scStream.getTracks().forEach(t=>t.stop());scStream=null;Object.keys(scPeers).filter(k=>k.startsWith('out:')).forEach(scClose);scSend({type:'stop'});preview(false);$('#previewBtn').classList.add('hidden');$('#scStart').classList.remove('hidden');$('#scStopBtn').classList.add('hidden');scStatus('공유를 끝냈어')}
 async function scJoin(){
  if(sbS)return;if(!window.supabase||!window.RTCPeerConnection){scStatus('화면 공유를 쓸 수 없어. 새로고침 해줘.');return}
  sbS=sb;
- scCh=sbS.channel('fox-screen',{config:{private:true,broadcast:{self:false}}}).on('broadcast',{event:'sig'},scOnSig).subscribe(s=>{if(s==='SUBSCRIBED'){if(!scSharing)scStatus('상대가 공유 중이면 자동으로 보여');scSend(scSharing?{type:'live'}:{type:'watch'})}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')scStatus('🔴 연결 오류 · 새로고침 해줘')})}
+ scCh=sbS.channel('fox-screen',{config:{private:true,broadcast:{self:false}}}).on('broadcast',{event:'sig'},scOnSig).subscribe(s=>{if(s==='SUBSCRIBED'){if(!scSharing)scStatus('상대가 공유 중이면 자동으로 보여');if(scSharing)scSend({type:'live'});scSend({type:'watch'})}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')scStatus('🔴 연결 오류 · 새로고침 해줘')})}
 function scLeave(){Object.keys(scPeers).forEach(scClose);$("#scVideo").srcObject=null;$("#scEmpty").classList.remove("hidden");scStop();if(sbS&&scCh)sbS.removeChannel(scCh);scCh=null;sbS=null;scBadge(false)}
 $('#scTab').onclick=()=>switchSection('screen');$('#scStart').onclick=scStart;$('#scStopBtn').onclick=scStop;
-$('#scMute').onclick=()=>{const v=$('#scVideo');if(scSharing)return;v.muted=!v.muted;$('#scMute').textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기'};
+$('#scMute').onclick=()=>{const v=$('#scVideo');v.muted=!v.muted;v.play().catch(()=>{});$('#scMute').textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기'};
 $('#scFull').onclick=()=>{const v=$('#scVideo');(v.requestFullscreen||v.webkitEnterFullscreen)?.call(v)};
 let polling=false;
 async function pollTalk(){
@@ -472,14 +769,19 @@ async function pollTalk(){
  polling=true;
  try{
  if(chatOpen){
- const rows=await request('/rest/v1/chat_messages?select=id,nickname,content,created_at&order=id.desc&limit=100');
+ const rows=await request('/rest/v1/chat_messages?select=id,author_hash,nickname,content,created_at&order=id.desc&limit=100');
  if(!token||chatLive)return;
+ const current=new Map(rows.map(x=>[String(x.id),x]));
+ for(const old of [...chatMsgs]){
+ const next=current.get(String(old.id));
+ if(!next)dropMsg(old.id);else if(next.content!==old.content)updateMsg(next)
+ }
  rows.reverse().forEach(m=>pushChat(m,true));
  $('#chatStatus').textContent='3초마다 자동 갱신 중 · 실시간 연결 재시도 중'
  }
  if(thread&&thread===cmtTarget){
- const latest=await request('/rest/v1/comments?select=id&target_type=eq.'+thread.type+'&target_id=eq.'+thread.id+'&order=id.desc&limit=1');
- if(thread===cmtTarget&&latest.length&&thread.latest!==latest[0].id){thread.latest=latest[0].id;await loadCmts();await loadCmtCounts()}
+ const latest=await request('/rest/v1/comments?select=id,content&target_type=eq.'+thread.type+'&target_id=eq.'+thread.id+'&order=id.desc&limit=500');
+ if(thread===cmtTarget&&thread.latest!==JSON.stringify(latest)){thread.latest=JSON.stringify(latest);await loadCmts();await loadCmtCounts()}
  }
  }catch{if(!chatLive&&chatOpen)$('#chatStatus').textContent='새 메시지를 불러오지 못했어. 다시 시도 중'}finally{polling=false}
 }
@@ -494,7 +796,7 @@ function shareBtn(type,row,node){
 function followLink(){
  const a=location.hash.match(/^#(post|review):([0-9]+)$/);if(!a||!token)return;
  active='전체';$('#search').value='';render();switchSection(a[1]==='post'?'board':'reviews');
- const n=document.querySelector('[data-link="'+a[0].slice(1)+'"]');if(n){n.scrollIntoView({block:'center'});n.focus({preventScroll:true});n.animate([{outline:'2px solid white'},{outline:'2px solid transparent'}],3000)}
+ const n=document.querySelector('[data-link="'+a[0].slice(1)+'"]');if(n){n.scrollIntoView({block:'center'});n.focus({preventScroll:true});n.click();n.animate([{outline:'2px solid white'},{outline:'2px solid transparent'}],3000)}
 }
 window.addEventListener('hashchange',followLink)
 function boot(){
