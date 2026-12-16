@@ -235,6 +235,10 @@ body:has(#app:not(.hidden)) > .foot{display:none}
 </style>
 <style id="chat-icon-fix">#app #chatTab .mobile-nav-icon{flex-shrink:0;overflow:visible;aspect-ratio:1}</style>
 <style id="chat-icon-safe-area">#app #chatTab svg.mobile-nav-icon{display:block;flex:0 0 auto;overflow:visible;box-sizing:border-box;vertical-align:middle}@media(max-width:750px){#app #chatTab svg.mobile-nav-icon{width:22px;height:22px;padding:1px}}</style>
+<style id="spoiler-natural-text">
+#readArea .partialSpoiler[aria-expanded="true"]{display:inline;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;text-align:inherit;white-space:inherit;vertical-align:baseline;appearance:none;-webkit-appearance:none;box-shadow:none;min-height:0;min-width:0}
+#readArea .body{text-align:left}
+</style>
 </head><body>
 <script id="setup" type="text/plain">
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업해 주세요.
