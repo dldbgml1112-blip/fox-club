@@ -197,7 +197,43 @@ body:has(#app:not(.hidden)) .top>.wrap{max-width:none;padding:0 34px;height:66px
 #reviews .section-head>.btn,#board .section-head>.btn{border-radius:8px;background:#292929;color:#eee;border:1px solid #444;min-height:36px;padding:7px 10px;font-size:12px}#app .section-head h2{font-size:21px}#reviews .filters{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:7px;margin-bottom:12px}#reviews .search{min-width:0;width:100%;font-size:13px;height:38px}#reviews #sort{width:100%;height:38px;font-size:12px;padding:0 7px}#reviews .tabs{margin-bottom:14px}#app #grid .card{padding:16px;min-height:0}#grid .card h3{margin:12px 0 4px}#reader{padding:8px}#reader .modal{max-height:calc(100dvh - 16px)}#reader .modal-head,#reader .reader-actions{padding:8px 14px}#readArea{padding:0 14px 12px}#readArea .body{font-size:15px;line-height:1.75}
 #app #screen .section-head h2{font-size:20px}#screen .sc-bar{display:flex;gap:5px;margin:5px 0;flex-wrap:nowrap}#screen .sc-bar button,#screen #watchAgain{font-size:11px;padding:6px 8px;min-height:32px;white-space:nowrap}#screen #modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}#screen #modes button{min-width:0;font-size:11px;padding:6px 3px;min-height:32px}#screen #scChatToggle{grid-column:auto}#screen #pairStage,#app #screen #pairStage,#screen #scWorkspace.with-chat #pairStage{height:auto;aspect-ratio:16/9}#screen #stageWrap[data-view=both] #pairStage{aspect-ratio:8/9}#screen #stageWrap.expanded #pairStage{aspect-ratio:auto;height:100%}#screen #scWorkspace{gap:8px}#screen #scChatDock .chat-log{height:180px;flex:auto}#screen .sc-chat-head{padding:0 2px}#screen .sc-chat-head .tab{padding:5px 10px;min-height:30px}#screen .sc-empty{font-size:12px}#screen .screen-secondary{display:flex;gap:5px;align-items:center;margin:4px 0}#screen .screen-secondary button{flex:1;min-height:30px;font-size:11px;padding:5px 8px}#screen .screen-secondary #scChatToggle{background:#292929;color:#eee;border:1px solid #444;border-radius:7px}#screen #stageWrap.expanded .screen-secondary{flex:none}
 }
-</style><style>.screen-secondary{display:flex;gap:6px;margin:4px 0 8px}.screen-secondary button{background:#262626;color:#eee;border:1px solid #444;border-radius:7px;padding:7px 12px;font-size:12px}.screen-secondary #scChatToggle{margin-left:auto}</style><style id="mobile-fixed-video">@media(max-width:760px){#app #screen #stageWrap:not(.expanded) #scWorkspace #pairStage{height:auto!important;aspect-ratio:auto!important;grid-auto-rows:auto;align-self:start;width:100%;min-height:0}#app #screen #stageWrap:not(.expanded) #pairStage .sc-stage{height:auto!important;aspect-ratio:16/9!important;width:100%;min-height:0}#app #screen #stageWrap:not(.expanded)[data-view=both] #pairStage{grid-template-columns:minmax(0,1fr)}#app #screen #stageWrap.expanded{height:100svh;bottom:auto;box-sizing:border-box}}</style></head><body>
+</style><style>.screen-secondary{display:flex;gap:6px;margin:4px 0 8px}.screen-secondary button{background:#262626;color:#eee;border:1px solid #444;border-radius:7px;padding:7px 12px;font-size:12px}.screen-secondary #scChatToggle{margin-left:auto}</style><style id="mobile-fixed-video">@media(max-width:760px){#app #screen #stageWrap:not(.expanded) #scWorkspace #pairStage{height:auto!important;aspect-ratio:auto!important;grid-auto-rows:auto;align-self:start;width:100%;min-height:0}#app #screen #stageWrap:not(.expanded) #pairStage .sc-stage{height:auto!important;aspect-ratio:16/9!important;width:100%;min-height:0}#app #screen #stageWrap:not(.expanded)[data-view=both] #pairStage{grid-template-columns:minmax(0,1fr)}#app #screen #stageWrap.expanded{height:100svh;bottom:auto;box-sizing:border-box}}</style><style id="screen-heading-alignment">
+@media(max-width:750px){
+#app>#screen.section{padding:20px 0 12px}
+#app>#screen.section>.wrap{padding-left:16px;padding-right:16px}
+#app>#screen.section .section-head{margin-bottom:16px;gap:10px;align-items:center}
+#app>#screen.section .section-head h2{font-size:21px;line-height:1.2;margin:0 0 5px;letter-spacing:-.045em}
+#app>#screen.section .section-head .sub{font-size:12px}
+}
+@media(min-width:751px){
+#app>#screen.section{padding:34px 0 18px}
+#app>#screen.section>.wrap{padding-left:36px;padding-right:36px}
+#app>#screen.section .section-head{margin-bottom:26px;gap:18px;align-items:center}
+#app>#screen.section .section-head h2{font-size:32px;margin:6px 0 8px;letter-spacing:-1.4px}
+}
+</style><style id="mobile-reconnect-subtle">
+@media(max-width:750px){#app #screen #watchAgain{background:transparent;color:#999;border-color:transparent;box-shadow:none;font-weight:400;font-size:11px;padding:6px 8px;min-height:32px}#app #screen #watchAgain:hover,#app #screen #watchAgain:active{background:#222;color:#ddd}}
+</style>
+<style id="mobile-bottom-spacing">
+@media(max-width:750px){
+body:has(#app:not(.hidden)) > .foot{display:none}
+#app:not(.hidden){min-height:0;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#app>.section,#app>#screen.section{min-height:0;padding-bottom:8px}
+#home .home-entry:last-child{margin-bottom:0}
+}
+</style>
+<style id="screen-three-rows">
+#app #screen .sc-bar,#app #screen #modes,#app #screen .screen-secondary{display:grid;gap:8px;margin:0 0 14px;align-items:stretch;width:100%;max-width:none}
+#app #screen .sc-bar,#app #screen #modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app #screen .screen-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app #screen .sc-bar button,#app #screen #modes button,#app #screen .screen-secondary button,#app #screen #watchAgain,#app #screen .screen-secondary #scChatToggle{width:100%;min-width:0;min-height:40px;margin:0;padding:8px 4px;border:1px solid #444;border-radius:8px;background:#262626;color:#eee;font-size:12px;font-weight:600;line-height:1.3;box-shadow:none;white-space:normal}
+#app #screen #modes button[aria-pressed=true],#app #screen .screen-secondary button[aria-pressed=true]{background:#393939;border-color:#777;color:#fff}
+#app #screen .sc-bar button:hover,#app #screen #modes button:hover,#app #screen .screen-secondary button:hover,#app #screen #watchAgain:hover{background:#353535;color:#fff;border-color:#666}
+#app #screen #exitStage:not([hidden]){grid-column:1/-1}
+#app #screen #stageWrap.expanded #modes,#app #screen #stageWrap.expanded .screen-secondary{flex:none;margin-bottom:10px}
+@media(max-width:750px){#app #screen .sc-bar,#app #screen #modes,#app #screen .screen-secondary{gap:7px;margin-bottom:12px}#app #screen .sc-bar button,#app #screen #modes button,#app #screen .screen-secondary button,#app #screen #watchAgain{font-size:11px;min-height:40px}}
+</style>
+</head><body>
 <script id="setup" type="text/plain">
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업해 주세요.
 begin;
