@@ -55,229 +55,263 @@ body{background:radial-gradient(circle at 78% 8%,#1f1f1f 0,#0e0e0e 34%,#0e0e0e 1
 @media(max-width:360px){.deck i{font-size:78px}.deck b{font-size:17px}}
 .msgTools{display:flex;justify-content:flex-end;gap:12px}.msgTools button{background:none;color:#555;border:0;font-size:12px;padding:7px 0}.msgTools button:last-child{color:#982121}
 #localBox{margin-top:24px;max-width:360px}#localBox video{width:100%;border-radius:12px;background:black}.screenLabel{font-size:14px;margin:12px 0;font-weight:700}
-#chooseNick{background:#191919;color:white;padding:28px;border:1px solid #444;border-radius:16px;width:min(390px,92vw)}#chooseNick::backdrop{background:#080808ef}#chooseNick h2{margin:12px 0;font-size:26px}#chooseNick p{font-size:14px;line-height:1.7;color:#ccc}#chooseNick input{width:100%;border-radius:7px;background:#282828;color:white;border:1px solid #777;padding:14px;font-size:16px;margin:8px 0 15px}#chooseNick .btn{width:100%}input[readonly]{opacity:.8;cursor:default}#user{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
+input[readonly]{opacity:.8;cursor:default}#user{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
 #reviewParts textarea{display:block;width:100%;min-height:94px;resize:vertical;line-height:1.65}#reviewParts .photoBlock{position:relative;margin:12px 0;background:#111;border-radius:10px}.inlinePhoto{display:block;max-width:100%;max-height:65vh;object-fit:contain;border-radius:8px;margin:12px auto}.photoBlock button{position:absolute;right:8px;top:8px;background:#111e;color:white;padding:8px 13px;border:1px solid #777;border-radius:20px;font-size:13px}#pickInline{border:0;background:white;color:black;border-radius:7px;padding:8px 12px;font-weight:700;font-size:13px}#picCount{font-size:12px;margin:8px 0}#form .editor-tools{flex-wrap:wrap;position:sticky;top:0;background:#191919;z-index:3;padding:6px 0}#inlineFiles{display:none}
 #grid .card{min-height:0;padding:25px;min-width:0}#grid .card h3{margin:20px 0 4px;overflow-wrap:anywhere}#grid .meta{margin:0;overflow-wrap:anywhere}
-#reader .modal{width:min(100%,680px);overflow-wrap:anywhere}#reader .modal-head{position:static}#readArea h2{margin:14px 0 6px}#readArea .body{font-size:16px;line-height:1.85;margin-top:25px}#readArea .card-foot{margin-top:22px}#readArea .cmt-btn,#readArea a{font-size:14px;color:white}#cmtOverlay{z-index:12}#user{background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:#ddd}#profile{background:#1a1a1a;color:white;border:1px solid #444;border-radius:16px;width:min(92vw,470px);line-height:1.6}#profile::backdrop{background:#000a}#profile details{margin-top:18px}#legacy{width:100%;height:180px}#profile summary{cursor:pointer}
+#reader .modal{width:min(100%,680px);overflow-wrap:anywhere}#reader .modal-head{position:static}#readArea h2{margin:14px 0 6px}#readArea .body{font-size:16px;line-height:1.85;margin-top:25px}#readArea .card-foot{margin-top:22px}#readArea .cmt-btn,#readArea a{font-size:14px;color:white}#cmtOverlay{z-index:12}#user{background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:#ddd}
 [hidden]{display:none!important}.lockOptions{margin:16px 0;border-top:1px solid #444;padding-top:8px}.lockOptions p,#gateMsg{font-size:13px;line-height:1.65;color:#ccc}.lockOptions input[type=password],#gatePw{display:block;background:#222;border:1px solid #555;border-radius:8px;width:100%;padding:13px;color:#fff;margin:8px 0;font-size:16px}
 #passwordGate{width:min(92vw,410px);padding:26px;background:#181818;color:white;border:1px solid #444;border-radius:14px}#passwordGate::backdrop{background:#000c}#gateTitle{overflow-wrap:anywhere}#gateMsg{min-height:22px}#gateForm footer{display:flex;justify-content:flex-end;gap:10px}
-#relink{background:#191919;color:white;border-radius:14px;border:1px solid #555;padding:24px;width:min(92vw,490px);line-height:1.65;overflow-wrap:anywhere}#relink::backdrop{background:#000b}#relink p{font-size:14px;color:#ccc}#relink summary{cursor:pointer;margin-top:14px}#singleSql{width:100%;height:128px;font:12px monospace}#checkSingle{margin-top:18px}.recoverLink{background:none;color:#ccc;font-size:14px;min-height:44px;border:none;text-decoration:underline;text-underline-offset:4px}#recovery{color:white;background:#1b1b1b;border:1px solid #555;padding:24px;width:min(92vw,420px);border-radius:16px}#recovery::backdrop{background:#000d}#recovery p{line-height:1.65;color:#ccc;font-size:14px}#recovery input{color:white;background:#222;font-size:16px;padding:14px;border:1px solid #555;border-radius:8px;margin:6px 0;width:100%}
+.recoverLink{background:none;color:#ccc;font-size:14px;min-height:44px;border:none;text-decoration:underline;text-underline-offset:4px}#recovery{color:white;background:#1b1b1b;border:1px solid #555;padding:24px;width:min(92vw,420px);border-radius:16px}#recovery::backdrop{background:#000d}#recovery p{line-height:1.65;color:#ccc;font-size:14px}#recovery input{color:white;background:#222;font-size:16px;padding:14px;border:1px solid #555;border-radius:8px;margin:6px 0;width:100%}
 #chatTray{display:flex;gap:10px;overflow:auto;padding:15px 14px 6px}.previewTile{position:relative;flex:none}.previewTile img{width:76px;height:76px;object-fit:cover;border-radius:9px}.previewTile button{position:absolute;right:-4px;top:-6px;border:1px solid #777;background:#111;color:white;font-size:18px;width:26px;height:26px;border-radius:50%}#trayInfo{padding:0 14px 10px;color:#ccc;font-size:12px}#addChatPhoto{width:42px;height:44px;display:grid;place-items:center;background:#282828;border-radius:8px;border:1px solid #555;color:white;flex:none}
 .photoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(56vw,340px);max-width:100%;margin:4px 0 7px}.photoGrid button{padding:0;overflow:hidden;border:0;border-radius:7px;background:#161616;aspect-ratio:1;color:white}.photoGrid img{display:block;width:100%;height:100%;object-fit:cover}.photoGrid.single{grid-template-columns:1fr}.photoGrid.single button{aspect-ratio:4/3}.photoGrid.single img{object-fit:contain}
 #viewer{background:#0d0d0d;color:white;border:0;padding:0;width:100vw;height:100dvh;max-height:none;max-width:none}#viewer::backdrop{background:black}#viewer header{display:flex;align-items:center;gap:12px;padding:6px 12px}#viewer button{color:white;background:#222;border:0;border-radius:50%;font-size:24px;width:44px;height:44px}#viewer button:disabled{opacity:.3}#exitPic{margin-left:auto}#photoStage{height:calc(100% - 56px);overflow:auto}#bigPhoto{width:100%;height:100%;object-fit:contain;cursor:zoom-in}#bigPhoto.zoom{width:auto;min-width:100%;height:auto;max-width:none;cursor:zoom-out}#chatLog{overflow-anchor:none}.chat-bubble{min-width:0}@media(max-width:620px){#chatNick{display:none}#chatInput{width:0}}
 #insertPost{background:white;color:#111;border:0;padding:8px 12px;font-weight:bold;border-radius:7px;font-size:13px}#boardForm .editor-tools{flex-wrap:wrap}#postBlocks textarea{display:block;width:100%;min-height:94px;line-height:1.65}#postBlocks .postTile{position:relative;background:#111;padding:6px 10px 12px;margin:12px 0;border-radius:10px}#postBlocks .remove-image{position:absolute;right:8px;top:8px;background:#141414;border-radius:50%;width:36px;height:36px;color:white;border:1px solid #777;font-size:22px}.insidePhoto{margin:18px 0}.insidePhoto figcaption{text-align:center;color:#bbb;font-size:14px}.postBottom{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:12px;margin:10px 0}#boardForm #postImages{display:none}
 .sizeBar{display:flex!important;align-items:center;gap:12px;min-height:46px;color:#eee;margin:0!important;padding:4px 12px;font-size:13px!important}.sizeBar output{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}.field .sizeBar input[type=range]{accent-color:#eee;min-width:0;flex:1;width:0;height:34px;background:transparent;padding:0;border:0;cursor:pointer}.sizeBar span{white-space:nowrap}#readArea img.inlinePhoto{display:block;margin:14px auto}
 #deleteGate{background:#1b1b1b;border:1px solid #454545;color:#fff;border-radius:18px;width:min(90vw,380px);padding:25px}#deleteGate::backdrop{background:#000b}#deleteGate h3{margin:0;font-size:21px}#deleteTitle{overflow-wrap:anywhere;max-height:105px;overflow:auto;color:#fff;font-weight:bold;margin:20px 0 6px}#deleteGate p{font-size:14px;color:#bdbdbd;margin:0 0 24px}#deleteGate footer{display:flex;gap:10px}#deleteGate button{flex:1;padding:13px;border-radius:8px;border:none;background:#373737;color:white;font-weight:700}#deleteGate #finalDelete{background:#bd343a}
+ .members,#modes{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}.members button,#modes button{flex:1;background:#252525;color:#ccc;border:1px solid #484848;border-radius:8px;padding:12px 5px;font-size:14px;font-weight:700}.members button[aria-pressed=true],#modes button[aria-pressed=true]{background:white;color:black}#pairStage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}#stageWrap[data-view=remote] #mineStage,#stageWrap[data-view=local] #otherStage{display:none}#stageWrap[data-view=both] #pairStage{grid-template-columns:repeat(2,minmax(0,1fr))}#pairStage .sc-stage{width:100%;min-width:0}#pairStage span{position:absolute;left:10px;bottom:8px;font-size:12px;color:white;padding:5px 10px;background:#000b;border-radius:6px}#stageWrap.expanded{position:fixed;inset:0;z-index:100;background:#111;padding:10px;display:flex;flex-direction:column}#stageWrap.expanded #pairStage{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}#stageWrap.expanded .sc-stage{height:100%;aspect-ratio:auto;min-height:0}#stageWrap.expanded #modes{margin:0 0 8px}#pairStage .sc-empty{text-align:center;padding:10px}#screen .sc-bar{margin-top:10px}
+@media(max-width:680px) and (orientation:portrait){#stageWrap[data-view=both] #pairStage{grid-template-columns:minmax(0,1fr)}#modes button{font-size:12px;min-width:26%}}
+ .hub{background:#191919;color:white;border:1px solid #444;width:min(94vw,500px);max-height:91dvh;padding:24px;border-radius:18px;overflow:auto}.hub::backdrop{background:#000d}.hub h2{margin:10px 0}.hub p{color:#bbb;font-size:14px;line-height:1.65}.hub label{display:block;margin:12px 0;font-size:14px}.hub input,.hub select{display:block;background:#282828;color:white;padding:12px;margin-top:5px;width:100%;border:1px solid #444;border-radius:8px;font-size:16px}.hub .close{float:right}.adminRow{padding:16px 0;border-top:1px solid #444;overflow-wrap:anywhere}.adminRow button{margin:3px}.choice label{display:inline-flex;align-items:center;gap:4px;padding:9px 12px;margin:4px;background:#303030;border-radius:8px}.field .choice input{width:18px;height:18px;accent-color:#fff}.scope{margin-top:18px}#goJoin{display:block;margin:6px auto 0;font-weight:bold;color:white}#mailReset{font-size:12px;color:#aaa}#joinNote{color:#ffb29d}#user{max-width:38vw}
 </style></head><body>
 <script id="setup" type="text/plain">
+-- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업하세요.
 begin;
-create table if not exists public.chat_messages (
- id bigint generated always as identity primary key,
- nickname text not null check (char_length(nickname) between 1 and 30),
- content text not null check (char_length(content) between 1 and 1000),
- created_at timestamptz not null default now()
-);
-create index if not exists chat_messages_created_at_idx on public.chat_messages (created_at desc);
-alter table public.chat_messages enable row level security;
-revoke all on public.chat_messages from anon, authenticated;
-grant select, insert on public.chat_messages to authenticated;
-grant usage, select on sequence public.chat_messages_id_seq to authenticated;
-drop policy if exists "Club can read chat" on public.chat_messages;
-drop policy if exists "Club can send chat" on public.chat_messages;
-create policy "Club can read chat" on public.chat_messages for select to authenticated using (true);
-create policy "Club can send chat" on public.chat_messages for insert to authenticated with check (true);
-do $$ begin
- alter publication supabase_realtime add table public.chat_messages;
-exception when duplicate_object then null; end $$;
-create table if not exists public.comments (
- id bigint generated always as identity primary key,
- target_type text not null check (target_type in ('review','post')),
- target_id bigint not null,
- nickname text not null check (char_length(nickname) between 1 and 30),
- content text not null check (char_length(content) between 1 and 500),
- created_at timestamptz not null default now()
-);
-create index if not exists comments_target_idx on public.comments (target_type, target_id, created_at);
+alter table public.reviews add column if not exists owner_id uuid;
+alter table public.reviews add column if not exists audience text not null default 'original',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
+alter table public.board_posts add column if not exists owner_id uuid;
+alter table public.board_posts add column if not exists audience text not null default 'original',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
+alter table public.comments add column if not exists owner_id uuid;
+alter table public.comments add column if not exists legacy boolean not null default true;
+alter table public.chat_messages add column if not exists owner_id uuid;
+alter table public.chat_messages add column if not exists audience text not null default 'original',add column if not exists recipients uuid[] not null default '{}',add column if not exists media_paths text[] not null default '{}';
+create schema if not exists fox_inv;
+revoke all on schema fox_inv from public,anon,authenticated;
+create table if not exists fox_inv.invites(
+ code text primary key default replace(gen_random_uuid()::text,'-',''),
+ reserved text unique, capacity integer not null check(capacity>0), used integer not null default 0,
+ expires timestamptz, disabled boolean default false, created_at timestamptz default now());
+create table if not exists fox_inv.people(
+ uid uuid primary key, login text unique not null, nickname text unique not null, norm text unique not null,
+ address text unique not null, role_name text not null, invite text not null references fox_inv.invites,
+ state text not null default 'active', joined timestamptz default now());
+create table if not exists fox_inv.old_names(norm text primary key);
+create table if not exists fox_inv.old_files(bucket text, path text,primary key(bucket,path));
+create table if not exists fox_inv.version(id integer primary key);
+revoke all on all tables in schema fox_inv from public,anon,authenticated;
+alter table fox_inv.invites enable row level security;
+alter table fox_inv.people enable row level security;
+alter table fox_inv.old_names enable row level security;
+alter table fox_inv.old_files enable row level security;
+alter table fox_inv.version enable row level security;
+insert into fox_inv.invites(reserved,capacity) values ('똥개',1),('831',1) on conflict do nothing;
+create or replace function fox_inv.norm(n text) returns text language sql immutable set search_path='' as $$
+ select lower(regexp_replace(pg_catalog.normalize(n,'NFKC'),'[[:space:]]','','g'))
+$$;
+insert into fox_inv.old_names select distinct fox_inv.norm(nickname) from (
+select nickname from public.reviews union select nickname from public.board_posts union select nickname from public.comments union select nickname from public.chat_messages
+) x where not exists(select from fox_inv.version) on conflict do nothing;
+insert into fox_inv.old_files select bucket_id,name from storage.objects where bucket_id in ('fox-board','fox-private') and not exists(select from fox_inv.version) on conflict do nothing;
+insert into fox_inv.version values(1) on conflict do nothing;
+create or replace function public.fox_me() returns jsonb language sql stable security definer set search_path='' as $$
+ select jsonb_build_object('uid',uid,'nickname',nickname,'role',role_name,'login',login) from fox_inv.people where uid=auth.uid() and state='active'
+$$;
+create or replace function public.fox_list() returns jsonb language sql stable security definer set search_path='' as $$
+ select coalesce(jsonb_agg(jsonb_build_object('uid',uid,'nickname',nickname) order by joined),'[]'::jsonb) from fox_inv.people where state='active' and public.fox_me() is not null
+$$;
+create or replace function fox_inv.register() returns trigger language plpgsql security definer set search_path='' as $$
+declare
+ meta jsonb := new.raw_user_meta_data;
+ user_login text := lower(btrim(meta->>'club_id'));
+ nick text := btrim(meta->>'club_nick');
+ normname text := fox_inv.norm(nick);
+ inv fox_inv.invites%rowtype;
+ who text;
+begin
+ if coalesce(user_login,'') !~ '^[a-z0-9_]{2,20}$' or coalesce(nick,'') !~ '^[가-힣a-zA-Z0-9_]{1,16}$'
+ or lower(coalesce(new.email,'')) <> ('dldbgml1112+wsmh.'||user_login||'@gmail.com') then raise exception 'invalid membership';end if;
+ select * into inv from fox_inv.invites where code=lower(btrim(meta->>'club_invite')) for update;
+ if not found or inv.disabled or inv.used>=inv.capacity or inv.expires<=now() then raise exception 'invalid invitation';end if;
+ if inv.reserved is not null then
+  if nick<>inv.reserved then raise exception 'reserved member';end if;
+  who:=case nick when '똥개' then 'master' else 'original' end;
+ else
+  if normname in ('831','똥개') or exists(select from fox_inv.old_names where norm=normname) then raise exception 'name reserved';end if;
+  who:='member';
+ end if;
+ insert into fox_inv.people(uid,login,nickname,norm,address,role_name,invite) values(new.id,user_login,nick,normname,lower(new.email),who,inv.code);
+ update fox_inv.invites set used=used+1 where code=inv.code;
+ if inv.reserved is not null then
+  update public.reviews set owner_id=new.id where owner_id is null and nickname=nick and audience='original';
+  update public.board_posts set owner_id=new.id where owner_id is null and nickname=nick and audience='original';
+  update public.chat_messages set owner_id=new.id where owner_id is null and nickname=nick and audience='original';
+  update public.comments set owner_id=new.id where owner_id is null and nickname=nick and legacy;
+ end if;
+ return new;
+end $$;
+create or replace function fox_inv.guard_email() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if new.email is distinct from old.email and exists(select from fox_inv.people where uid=old.id) then raise exception 'fixed recovery mailbox';end if;
+ return new;
+end $$;
+create or replace function public.fox_admin(op text, args jsonb default '{}'::jsonb) returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+ days integer; lim integer; newcode text;
+begin
+ if (public.fox_me()->>'role') is distinct from 'master' then raise exception '마스터 전용입니다.';end if;
+ if op='issue' then
+  days:=(args->>'days')::int;lim:=(args->>'limit')::int;
+  if days not in (0,1,7,30) or lim not between 1 and 100 then raise exception '발급 조건 오류';end if;
+  insert into fox_inv.invites(capacity,expires) values(lim,case when days>0 then now()+days*interval '1 day' end) returning code into newcode;
+ elsif op='revoke' then
+  update fox_inv.invites set disabled=true where code=args->>'code' and reserved is null;
+ elsif op in ('suspend','restore','remove') then
+  update fox_inv.people set state=case op when 'restore' then 'active' when 'remove' then 'removed' else 'suspended' end
+   where uid=(args->>'uid')::uuid and role_name='member' and state<>'removed';
+ elsif op<>'list' then raise exception '잘못된 요청';end if;
+ return jsonb_build_object('code',newcode,'people',(select jsonb_agg(jsonb_build_object('uid',uid,'nickname',nickname,'login',login,'role',role_name,'joined',joined,'state',state,'via',right(invite,6)) order by joined) from fox_inv.people),
+ 'codes',(select coalesce(jsonb_agg(to_jsonb(i) order by created_at desc),'[]'::jsonb) from fox_inv.invites i where reserved is null));
+end $$;
+create or replace function public.fox_can(a text, u uuid, recipients uuid[]) returns boolean language sql stable security definer set search_path='' as $$
+ select exists(select 1 from fox_inv.people p where p.uid=auth.uid() and p.state='active' and
+ (p.uid=u or a='all' or (a='original' and p.role_name in ('master','original')) or (a='selected' and p.uid=any(recipients))))
+$$;
+create or replace function public.fox_parent(t text,i bigint) returns boolean language sql stable security definer set search_path='' as $$
+ select case when t='review' then exists(select from public.reviews where id=i and public.fox_can(audience,owner_id,recipients))
+ when t='post' then exists(select from public.board_posts where id=i and public.fox_can(audience,owner_id,recipients)) else false end
+$$;
+alter table public.reviews enable row level security;
+revoke all on public.reviews from public,anon,authenticated;
+grant select on public.reviews to authenticated;
+drop policy if exists fox_inv_base on public.reviews;
+create policy fox_inv_base on public.reviews for select to authenticated using ((select public.fox_me()) is not null);
+drop policy if exists fox_inv_read on public.reviews;
+create policy fox_inv_read on public.reviews as restrictive for select to authenticated using (public.fox_can(audience,owner_id,recipients));
+alter table public.board_posts enable row level security;
+revoke all on public.board_posts from public,anon,authenticated;
+grant select on public.board_posts to authenticated;
+drop policy if exists fox_inv_base on public.board_posts;
+create policy fox_inv_base on public.board_posts for select to authenticated using ((select public.fox_me()) is not null);
+drop policy if exists fox_inv_read on public.board_posts;
+create policy fox_inv_read on public.board_posts as restrictive for select to authenticated using (public.fox_can(audience,owner_id,recipients));
 alter table public.comments enable row level security;
-revoke all on public.comments from anon, authenticated;
-grant select, insert on public.comments to authenticated;
-grant usage, select on sequence public.comments_id_seq to authenticated;
-drop policy if exists "Club can read comments" on public.comments;
-drop policy if exists "Club can write comments" on public.comments;
-create policy "Club can read comments" on public.comments for select to authenticated using (true);
-create policy "Club can write comments" on public.comments for insert to authenticated with check (true);
+revoke all on public.comments from public,anon,authenticated;
+grant select on public.comments to authenticated;
+drop policy if exists fox_inv_base on public.comments;
+create policy fox_inv_base on public.comments for select to authenticated using ((select public.fox_me()) is not null);
+drop policy if exists fox_inv_read on public.comments;
+create policy fox_inv_read on public.comments as restrictive for select to authenticated using (public.fox_parent(target_type,target_id) and (not legacy or public.fox_can('original',null,'{}')));
+alter table public.chat_messages enable row level security;
+revoke all on public.chat_messages from public,anon,authenticated;
+grant select on public.chat_messages to authenticated;
+drop policy if exists fox_inv_base on public.chat_messages;
+create policy fox_inv_base on public.chat_messages for select to authenticated using ((select public.fox_me()) is not null);
+drop policy if exists fox_inv_read on public.chat_messages;
+create policy fox_inv_read on public.chat_messages as restrictive for select to authenticated using (public.fox_can(audience,owner_id,recipients));
 
--- 화면 공유 신호 채널: 로그인한 계정만 사용
-drop policy if exists "Club screen read" on realtime.messages;
-drop policy if exists "Club screen write" on realtime.messages;
-create policy "Club screen read" on realtime.messages for select to authenticated
- using (realtime.topic() = 'fox-screen' and realtime.messages.extension in ('broadcast'));
-create policy "Club screen write" on realtime.messages for insert to authenticated
- with check (realtime.topic() = 'fox-screen' and realtime.messages.extension in ('broadcast'));
-do $$ begin
- alter publication supabase_realtime add table public.comments;
-exception when duplicate_object then null; end $$;
-grant delete on public.comments to authenticated;
-drop policy if exists "WSMH remove comment" on public.comments;
-grant update(content), delete on public.chat_messages to authenticated;
-drop policy if exists "WSMH edit" on public.chat_messages;
-drop policy if exists "WSMH remove" on public.chat_messages;
-do $$
-declare member_id uuid;
-begin
- select id into strict member_id from auth.users where lower(email)=lower('dldbgml1112@gmail.com');
- execute format('create policy "WSMH remove comment" on public.comments for delete to authenticated using (auth.uid() = %L::uuid)',member_id);
- execute format('create policy "WSMH edit" on public.chat_messages for update to authenticated using (auth.uid() = %L::uuid) with check (auth.uid() = %L::uuid)',member_id,member_id);
- execute format('create policy "WSMH remove" on public.chat_messages for delete to authenticated using (auth.uid() = %L::uuid)',member_id);
-end $$;
-alter table public.reviews add column if not exists author_hash text;
-revoke insert, update, delete, truncate on public.reviews from public, anon, authenticated;
-alter table public.board_posts add column if not exists author_hash text;
-revoke insert, update, delete, truncate on public.board_posts from public, anon, authenticated;
-alter table public.comments add column if not exists author_hash text;
-revoke insert, update, delete, truncate on public.comments from public, anon, authenticated;
-alter table public.chat_messages add column if not exists author_hash text;
-revoke insert, update, delete, truncate on public.chat_messages from public, anon, authenticated;
-revoke update(content) on public.chat_messages from public, anon, authenticated;
-create or replace function public.fox_write_v1(kind text, action text, item_id bigint, body jsonb, device_key text)
-returns jsonb language plpgsql security definer set search_path = '' as $$
+revoke update(content) on public.chat_messages from public,anon,authenticated;
+revoke execute on function public.fox_write_v1(text,text,bigint,jsonb,text),public.fox_write_v2(text,text,bigint,jsonb,text) from authenticated,anon,public;
+create or replace function public.fox_media(b text,p text) returns boolean language sql stable security definer set search_path='' as $$
+ select public.fox_me() is not null and (
+ split_part(p,'/',1)=auth.uid()::text or
+ (public.fox_can('original',null,'{}') and exists(select from fox_inv.old_files where bucket=b and path=p)) or
+ exists(select from public.reviews where p=any(media_paths) and public.fox_can(audience,owner_id,recipients)) or
+ exists(select from public.board_posts where p=any(media_paths) and public.fox_can(audience,owner_id,recipients)) or
+ exists(select from public.chat_messages where p=any(media_paths) and public.fox_can(audience,owner_id,recipients)))
+$$;
+drop policy if exists fox_inv_storage on storage.objects;
+create policy fox_inv_storage on storage.objects as restrictive for all to authenticated using(bucket_id not in ('fox-board','fox-private') or public.fox_media(bucket_id,name)) with check(bucket_id not in ('fox-board','fox-private') or (public.fox_me() is not null and split_part(name,'/',1)=auth.uid()::text));
+drop policy if exists fox_inv_signal on realtime.messages;
+create policy fox_inv_signal on realtime.messages as restrictive for all to authenticated using(coalesce(realtime.topic(),'') not in ('fox-chat','fox-screen') or public.fox_me() is not null) with check(coalesce(realtime.topic(),'') not in ('fox-chat','fox-screen') or public.fox_me() is not null);
+drop trigger if exists fox_register on auth.users;
+create trigger fox_register after insert on auth.users for each row execute function fox_inv.register();
+drop trigger if exists fox_address on auth.users;
+create trigger fox_address before update of email on auth.users for each row execute function fox_inv.guard_email();
+create or replace function public.fox_write_v4(kind text, action text, item_id bigint, body jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
 declare
- fingerprint text;
+ me jsonb:=public.fox_me();
+ member_name text:=me->>'nickname';
+ member_uid uuid:=auth.uid();
+ aud text:=coalesce(body->>'audience','all');
+ peers uuid[]:=array(select jsonb_array_elements_text(body->'recipients')::uuid);
+ files text[]:=array(select jsonb_array_elements_text(body->'media'));
  answer jsonb;
 begin
- if auth.uid() is null or coalesce(auth.role(),'') <> 'authenticated' or
-    coalesce(device_key,'') !~ '^[0-9a-f]{64}$' then raise exception '인증이 필요해요.'; end if;
- fingerprint:=encode(sha256(convert_to(device_key,'UTF8')),'hex');
+ if me is null or member_uid is null then raise exception '멤버 전용입니다.'; end if;
+ if aud not in ('all','selected','self','original') or (aud='original' and me->>'role'='member') or (aud='selected' and cardinality(peers)=0) then raise exception '공개 범위를 확인하세요.';end if;
+ if cardinality(files)>10 or exists(select from unnest(files) f where split_part(f,'/',1)<>member_uid::text) then
+  files:=array(select f from unnest(files) f where split_part(f,'/',1)=member_uid::text limit 10);
+ end if;
+ if kind='comments' and action='POST' and not public.fox_parent(body->>'target_type',(body->>'target_id')::bigint) then raise exception '열람 권한이 없습니다.';end if;
  if kind='reviews' then
   if action='POST' then
-   insert into public.reviews as x (book_title,book_author,nickname,source,work_url,rating,spoiler,content,author_hash)
-   values ((body->>'book_title'),(body->>'book_author'),(body->>'nickname'),(body->>'source'),(body->>'work_url'),(body->>'rating')::integer,(body->>'spoiler')::boolean,(body->>'content'),fingerprint) returning to_jsonb(x) into answer;
+   insert into public.reviews as x (book_title,book_author,nickname,source,work_url,rating,spoiler,content,sealed,owner_id,audience,recipients,media_paths)
+   values ((body->>'book_title'),(body->>'book_author'),(member_name),(body->>'source'),(body->>'work_url'),(body->>'rating')::integer,(body->>'spoiler')::boolean,(body->>'content'),(body->>'sealed'),member_uid,aud,peers,files) returning to_jsonb(x) into answer;
   elsif action='PATCH' then
-   update public.reviews as x set book_title=(body->>'book_title'), book_author=(body->>'book_author'), source=(body->>'source'), work_url=(body->>'work_url'), rating=(body->>'rating')::integer, spoiler=(body->>'spoiler')::boolean, content=(body->>'content')
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   update public.reviews as x set audience=case when x.audience='original' then 'original' else aud end,recipients=peers,media_paths=files, sealed=(body->>'sealed'), book_title=(body->>'book_title'), book_author=(body->>'book_author'), source=(body->>'source'), work_url=(body->>'work_url'), rating=(body->>'rating')::integer, spoiler=(body->>'spoiler')::boolean, content=(body->>'content')
+   where x.id=item_id and x.owner_id=member_uid returning to_jsonb(x) into answer;
   elsif action='DELETE' then
-   delete from public.reviews as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   delete from public.reviews as x where x.id=item_id and (x.owner_id=member_uid or (me->>'role'='master' and public.fox_can(x.audience,x.owner_id,x.recipients))) returning to_jsonb(x) into answer;
   end if;
  end if;
  if kind='board_posts' then
   if action='POST' then
-   insert into public.board_posts as x (title,nickname,content,images,author_hash)
-   values ((body->>'title'),(body->>'nickname'),(body->>'content'),body->'images',fingerprint) returning to_jsonb(x) into answer;
+   insert into public.board_posts as x (title,nickname,content,images,sealed,owner_id,audience,recipients,media_paths)
+   values ((body->>'title'),(member_name),(body->>'content'),body->'images',(body->>'sealed'),member_uid,aud,peers,files) returning to_jsonb(x) into answer;
   elsif action='PATCH' then
-   update public.board_posts as x set title=(body->>'title'), content=(body->>'content'), images=body->'images'
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   update public.board_posts as x set audience=case when x.audience='original' then 'original' else aud end,recipients=peers,media_paths=files, sealed=(body->>'sealed'), title=(body->>'title'), content=(body->>'content'), images=body->'images'
+   where x.id=item_id and x.owner_id=member_uid returning to_jsonb(x) into answer;
   elsif action='DELETE' then
-   delete from public.board_posts as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   delete from public.board_posts as x where x.id=item_id and (x.owner_id=member_uid or (me->>'role'='master' and public.fox_can(x.audience,x.owner_id,x.recipients))) returning to_jsonb(x) into answer;
   end if;
  end if;
  if kind='comments' then
   if action='POST' then
-   insert into public.comments as x (target_type,target_id,nickname,content,author_hash)
-   values ((body->>'target_type'),(body->>'target_id')::bigint,(body->>'nickname'),(body->>'content'),fingerprint) returning to_jsonb(x) into answer;
-  elsif action='PATCH' then
-   update public.comments as x set content=(body->>'content')
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  elsif action='DELETE' then
-   delete from public.comments as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  end if;
- end if;
- if kind='chat_messages' then
-  if action='POST' then
-   insert into public.chat_messages as x (nickname,content,author_hash)
-   values ((body->>'nickname'),(body->>'content'),fingerprint) returning to_jsonb(x) into answer;
-  elsif action='PATCH' then
-   update public.chat_messages as x set content=(body->>'content')
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  elsif action='DELETE' then
-   delete from public.chat_messages as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  end if;
- end if;
- if answer is null then raise exception '작성자 키를 확인할 수 없거나 이미 삭제된 글이에요.'; end if;
- return jsonb_build_array(answer);
-end $$;
-revoke all on function public.fox_write_v1(text,text,bigint,jsonb,text) from public,anon;
-grant execute on function public.fox_write_v1(text,text,bigint,jsonb,text) to authenticated;
-alter table public.reviews add column if not exists sealed text;
-alter table public.board_posts add column if not exists sealed text;
-alter table public.comments add column if not exists sealed text;
-insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
-values('fox-private','fox-private',false,8388700,array['application/octet-stream'])
-on conflict(id) do update set public=false;
-drop policy if exists "WSMH encrypted read" on storage.objects;
-drop policy if exists "WSMH encrypted write" on storage.objects;
-create policy "WSMH encrypted read" on storage.objects for select to authenticated using(bucket_id='fox-private');
-create policy "WSMH encrypted write" on storage.objects for insert to authenticated with check(bucket_id='fox-private' and (storage.foldername(name))[1]=auth.uid()::text);
-drop policy if exists "WSMH talk receive" on realtime.messages;
-create policy "WSMH talk receive" on realtime.messages for select to authenticated using(realtime.topic()='fox-chat' and extension='broadcast');
-revoke execute on function public.fox_write_v1(text,text,bigint,jsonb,text) from authenticated,anon,public;
-create or replace function public.fox_write_v2(kind text, action text, item_id bigint, body jsonb, device_key text)
-returns jsonb language plpgsql security definer set search_path = '' as $$
-declare
- fingerprint text;
- answer jsonb;
-begin
- if auth.uid() is null or coalesce(auth.role(),'') <> 'authenticated' or
-    coalesce(device_key,'') !~ '^[0-9a-f]{64}$' then raise exception '인증이 필요해요.'; end if;
- fingerprint:=encode(sha256(convert_to(device_key,'UTF8')),'hex');
- if kind='reviews' then
-  if action='POST' then
-   insert into public.reviews as x (book_title,book_author,nickname,source,work_url,rating,spoiler,content,sealed,author_hash)
-   values ((body->>'book_title'),(body->>'book_author'),(body->>'nickname'),(body->>'source'),(body->>'work_url'),(body->>'rating')::integer,(body->>'spoiler')::boolean,(body->>'content'),(body->>'sealed'),fingerprint) returning to_jsonb(x) into answer;
-  elsif action='PATCH' then
-   update public.reviews as x set sealed=(body->>'sealed'), book_title=(body->>'book_title'), book_author=(body->>'book_author'), source=(body->>'source'), work_url=(body->>'work_url'), rating=(body->>'rating')::integer, spoiler=(body->>'spoiler')::boolean, content=(body->>'content')
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  elsif action='DELETE' then
-   delete from public.reviews as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  end if;
- end if;
- if kind='board_posts' then
-  if action='POST' then
-   insert into public.board_posts as x (title,nickname,content,images,sealed,author_hash)
-   values ((body->>'title'),(body->>'nickname'),(body->>'content'),body->'images',(body->>'sealed'),fingerprint) returning to_jsonb(x) into answer;
-  elsif action='PATCH' then
-   update public.board_posts as x set sealed=(body->>'sealed'), title=(body->>'title'), content=(body->>'content'), images=body->'images'
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  elsif action='DELETE' then
-   delete from public.board_posts as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
-  end if;
- end if;
- if kind='comments' then
-  if action='POST' then
-   insert into public.comments as x (target_type,target_id,nickname,content,sealed,author_hash)
-   values ((body->>'target_type'),(body->>'target_id')::bigint,(body->>'nickname'),(body->>'content'),(body->>'sealed'),fingerprint) returning to_jsonb(x) into answer;
+   insert into public.comments as x (target_type,target_id,nickname,content,sealed,owner_id,legacy)
+   values ((body->>'target_type'),(body->>'target_id')::bigint,(member_name),(body->>'content'),(body->>'sealed'),member_uid,false) returning to_jsonb(x) into answer;
   elsif action='PATCH' then
    update public.comments as x set sealed=(body->>'sealed'), content=(body->>'content')
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   where x.id=item_id and x.owner_id=member_uid and public.fox_parent(x.target_type,x.target_id) returning to_jsonb(x) into answer;
   elsif action='DELETE' then
-   delete from public.comments as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   delete from public.comments as x where x.id=item_id and (x.owner_id=member_uid or me->>'role'='master') and public.fox_parent(x.target_type,x.target_id) returning to_jsonb(x) into answer;
   end if;
  end if;
  if kind='chat_messages' then
   if action='POST' then
-   insert into public.chat_messages as x (nickname,content,author_hash)
-   values ((body->>'nickname'),(body->>'content'),fingerprint) returning to_jsonb(x) into answer;
+   insert into public.chat_messages as x (nickname,content,owner_id,audience,recipients,media_paths)
+   values ((member_name),(body->>'content'),member_uid,'all',peers,files) returning to_jsonb(x) into answer;
   elsif action='PATCH' then
    update public.chat_messages as x set content=(body->>'content')
-   where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   where x.id=item_id and x.owner_id=member_uid returning to_jsonb(x) into answer;
   elsif action='DELETE' then
-   delete from public.chat_messages as x where x.id=item_id and x.author_hash=fingerprint returning to_jsonb(x) into answer;
+   delete from public.chat_messages as x where x.id=item_id and x.owner_id=member_uid returning to_jsonb(x) into answer;
   end if;
  end if;
- if answer is null then raise exception '작성자 키를 확인할 수 없거나 이미 삭제된 글이에요.'; end if;
+ if answer is null then raise exception '본인 글이 아니거나 이미 삭제된 글이에요.'; end if;
  return jsonb_build_array(answer);
 end $$;
-revoke all on function public.fox_write_v2(text,text,bigint,jsonb,text) from public,anon;
-grant execute on function public.fox_write_v2(text,text,bigint,jsonb,text) to authenticated;
+revoke all on function public.fox_write_v4(text,text,bigint,jsonb) from public,anon;
+grant execute on function public.fox_write_v4(text,text,bigint,jsonb) to authenticated;
+revoke all on function public.fox_me() from public,anon; grant execute on function public.fox_me() to authenticated;
+revoke all on function public.fox_list() from public,anon; grant execute on function public.fox_list() to authenticated;
+revoke all on function public.fox_can(text,uuid,uuid[]) from public,anon; grant execute on function public.fox_can(text,uuid,uuid[]) to authenticated;
+revoke all on function public.fox_parent(text,bigint) from public,anon; grant execute on function public.fox_parent(text,bigint) to authenticated;
+revoke all on function public.fox_media(text,text) from public,anon; grant execute on function public.fox_media(text,text) to authenticated;
+revoke all on function public.fox_admin(text,jsonb) from public,anon; grant execute on function public.fox_admin(text,jsonb) to authenticated;
 notify pgrst,'reload schema';
 commit;
+select reserved as nickname,code as private_invite from fox_inv.invites where reserved is not null and used=0 and not disabled order by reserved;
+
 </script>
-<script>const SUPABASE_URL='https://sltphnnwjjwbrwrxnwss.supabase.co';const SUPABASE_ANON_KEY='sb_publishable__TYUCW010h9xmNNJUepSnQ_CCy2aOHx';const LOGIN_EMAIL='dldbgml1112@gmail.com';const LOGIN_ID='94';</script>
-<dialog id="chooseNick" aria-labelledby="nickTitle"><form id="nickForm"><div class="eyebrow">WSMH　 /　 PROFILE</div><h2 id="nickTitle">별명을 정해 주세요</h2><p>감상글, 게시판, 댓글, 채팅에 함께 표시돼요. 이 브라우저에서는 저장 후 바꿀 수 없어요.</p><input id="firstNick" placeholder="별명 입력" maxlength="30" required aria-label="별명" autocomplete="off"><button class="btn">이 별명으로 시작하기</button><div role="status" id="nickError"></div></form></dialog><header class="top"><div class="wrap"><div class="logo">WSMH <span>여우회</span></div><div class="top-right"><button type="button" id="user" class="user" title="작성자 설정"></button><button id="logout" class="logout hidden">로그아웃</button></div></div></header>
-<section id="login" class="login hidden"><div class="login-card"><div class="deck" aria-hidden="true"><b>WSMH</b><i>94</i><small>FOX CLUB　 /　 MEMBER</small></div><h1>WSMH 여우회</h1><p>멤버 로그인</p><form id="loginForm"><input id="loginId" inputmode="numeric" autocapitalize="none" spellcheck="false" required placeholder="아이디" autocomplete="username"><input id="password" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" required placeholder="비밀번호" autocomplete="current-password"><label style="display:flex;gap:7px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" style="width:16px;height:16px" onchange="document.getElementById('password').type=this.checked?'text':'password'">비밀번호 표시</label><button id="loginBtn" class="btn">입장하기</button><p id="loginNotice" class="notice" role="status"></p></form><button type="button" class="recoverLink" id="mailReset">비밀번호 재설정 메일 받기</button></div></section>
-<div id="app" class="hidden"><section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">FOX CLUB　 /　 PRIVATE SPACE</div><h1>WSMH 여우회</h1><button class="btn" data-open>감상 쓰기　↗</button></div><div class="deck" aria-hidden="true"><b>WSMH</b><i>94</i><small>FOX CLUB　 /　 MEMBER</small></div></div></section><div class="wrap"><div class="section-switch" role="tablist"><button id="reviewTab" class="switch active" type="button">감상 기록</button><button id="boardTab" class="switch" type="button">게시판</button><button id="chatTab" class="switch" type="button">실시간 채팅</button><button id="scTab" class="switch" type="button">화면 공유</button></div></div><section class="section" id="reviews"><div class="wrap"><div class="section-head"><div><div class="eyebrow">OUR MEMORIES</div><h2>우리의 감상 기록</h2><div class="sub" id="count"></div></div></div><div class="filters"><input class="search" id="search" placeholder="작품명, 작가, 감상 검색" aria-label="감상 검색"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="rating">별점순</option></select></div><div class="tabs" id="tabs"></div><div class="grid" id="grid" aria-live="polite"></div></div></section><section class="section hidden" id="board"><div class="wrap"><div class="section-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2>게시판</h2><div class="sub" id="boardCount">멤버 전용</div></div><button class="btn" id="newPost">+ 새 글 쓰기</button></div><div class="board-list" id="boardList" aria-live="polite"></div></div></section><section class="section hidden" id="chat"><div class="wrap"><div class="section-head"><div><div class="eyebrow">LIVE TALK</div><h2>실시간 채팅</h2><div class="sub" id="chatStatus">연결 중...</div></div></div><div class="chat-box"><div class="chat-log" id="chatLog" aria-live="polite"></div><div id="chatTray" hidden></div><div id="trayInfo" hidden></div><form class="chat-form" id="chatForm"><input type="file" multiple id="chatFiles" hidden accept="image/jpeg,image/png,image/gif,image/webp"><button type="button" id="addChatPhoto" title="사진 첨부" aria-label="사진 첨부"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg></button><input id="chatNick" readonly maxlength="30" required placeholder="별명" aria-label="별명"><input id="chatInput" maxlength="1000" autocomplete="off" placeholder="지금 하고 싶은 말!" aria-label="메시지"><button class="btn" id="sendChat">보내기</button></form></div></div></section><section class="section hidden" id="screen"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SCREEN SHARE</div><h2>화면 공유</h2><div class="sub" id="scStatus">연결 중...</div></div></div><div class="sc-bar"><button class="btn" id="scStart" type="button">내 화면 공유하기</button><button class="btn hidden" id="scStopBtn" type="button">⏹ 공유 끝내기</button><button id="previewBtn" class="tab hidden" type="button">내 미리보기 열기</button><button class="tab" id="scMute" type="button">🔊 소리 켜기</button><button class="tab" id="scFull" type="button">⛶ 전체화면</button></div><button class="tab" id="watchAgain">다시 연결</button><div class="screenLabel">상대방 화면</div><div class="sc-stage"><video id="scVideo" autoplay playsinline muted></video><div class="sc-empty" id="scEmpty">상대방이 공유를 시작하면 여기에 표시돼요</div></div><div class="hidden" id="localBox"><div class="screenLabel">내 화면 · 미리보기</div><video id="localVideo" autoplay muted playsinline></video></div></div></section></div><footer class="foot">WSMH 여우회 · PRIVATE ARCHIVE</footer>
-<dialog id="viewer"><header><button id="backPic" aria-label="이전 사진">‹</button><span id="photoNum"></span><button id="nextPic" aria-label="다음 사진">›</button><button id="exitPic" aria-label="닫기">×</button></header><div id="photoStage"><img id="bigPhoto" alt="채팅 사진"></div></dialog><dialog id="passwordGate"><form id="gateForm"><div class="eyebrow">PRIVATE　 /　 비밀글</div><h3 id="gateTitle"></h3><input type="password" id="gatePw" autocomplete="off" placeholder="글 비밀번호" required><p id="gateMsg" role="status"></p><footer><button type="button" id="gateCancel" class="tab">취소</button><button class="btn" id="gateGo">열기</button></footer></form></dialog><dialog id="relink"><button class="close" style="float:right" onclick="this.closest('dialog').close()" aria-label="닫기">×</button><div class="eyebrow">WSMH　/　AUTHOR</div><h3 id="whichPost"></h3><p id="whyLocked"></p><button class="tab" id="useOld">내 키 가져오기</button><details id="recover"><summary>관리자용 · 이 글만 연결</summary><p>작성자를 확인한 뒤 실행하세요. 이미 연결된 키가 있으면 이 기기의 키로 교체돼요. 다른 글에는 영향을 주지 않아요.</p><textarea id="singleSql" readonly onclick="this.select()"></textarea><button class="tab" id="copySingle">이 글 연결 SQL 복사</button></details><button class="btn full" id="checkSingle">연결 확인 후 열기</button></dialog><dialog id="recovery"><form id="resetForm"><div class="eyebrow">WSMH　/　ACCOUNT</div><h2>새 로그인 비밀번호</h2><p>공용 계정의 비밀번호가 변경됩니다. 다른 기기는 다시 로그인해야 할 수 있어요.</p><input type="password" id="newPass" required autocomplete="new-password" minlength="12" placeholder="새 비밀번호 · 12자 이상"><input type="password" id="newConfirm" required autocomplete="new-password" placeholder="새 비밀번호 확인"><p id="resetNote" role="status"></p><button class="btn full" id="saveReset">비밀번호 변경</button></form></dialog><dialog id="deleteGate" aria-labelledby="deleteQuestion" aria-describedby="deleteTitle deleteInfo"><h3 id="deleteQuestion">이 글을 삭제할까요?</h3><div id="deleteTitle"></div><p id="deleteInfo">삭제한 글은 복구할 수 없어요.</p><footer><button type="button" id="keepPost" autofocus>취소</button><button type="button" id="finalDelete">삭제하기</button></footer></dialog><dialog id="profile"><button class="close" style="float:right" onclick="this.closest('dialog').close()">×</button><h3 id="profileName"></h3><p>다른 기기에서도 같은 키를 사용하면 내 글을 관리할 수 있어요. 키는 본인만 보관하세요.</p><button class="recoverLink" type="button" id="pcReset">로그인 비밀번호 재설정 메일 받기</button><p id="pcResetNote" role="status"></p><button id="backupKey" class="tab">내 키 백업</button> <button id="restoreKey" class="tab">내 키 가져오기</button><details><summary>이전 글 연결용 SQL</summary><p>관리자가 별명과 작성자를 확인한 뒤 Supabase에서 한 번 실행하세요. 같은 별명으로 작성된 미연결 글이 모두 연결됩니다. 별명이 겹치면 실행하지 마세요.</p><textarea id="legacy" readonly></textarea></details></dialog>
-<div class="overlay" id="reader" role="dialog" aria-modal="true" aria-label="전문 보기"><div class="modal"><div class="modal-head"><div id="readKind" class="eyebrow"></div><button class="close" id="readerX" aria-label="닫기">×</button></div><div id="readArea"></div></div></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">NEW READING LOG</div><h2 id="modalTitle">새 감상 기록</h2></div><button class="close" id="close" aria-label="닫기">×</button></div><form id="form"><div class="row"><div class="field"><label for="title">작품명 *</label><input id="title" maxlength="150" required placeholder="읽은 작품 제목"></div><div class="field"><label for="author">작가 / 필명 *</label><input id="author" maxlength="100" required placeholder="작가님 이름"></div></div><div class="row"><div class="field"><label for="nickname">작성자 이름 *</label><input id="nickname" readonly maxlength="30" required placeholder="내 별명"></div><div class="field"><label for="source">어디서 읽었어? *</label><select id="source" required><option value="">선택해 줘</option><option>포타</option><option>회지</option><option>기타</option></select></div></div><div class="row"><div class="field"><label for="url">작품 링크 (선택)</label><input id="url" type="url" maxlength="500" placeholder="https://..."></div><div class="field"><label for="rating">내 별점 *</label><select id="rating" required><option value="">선택해 줘</option><option value="5">★★★★★ 최고예요</option><option value="4">★★★★☆ 좋았어</option><option value="3">★★★☆☆ 괜찮아</option><option value="2">★★☆☆☆ 살짝 아쉬워</option><option value="1">★☆☆☆☆ 내 취향은 아냐</option></select></div></div><div class="field"><label for="content">감상평 * (10~2000자)</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="content" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="content" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><button id="pickInline" type="button">＋ 사진 삽입</button><input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" id="inlineFiles"></div><div id="reviewParts"><textarea id="content" placeholder="기억에 남는 장면이나 감상을 적어 주세요."></textarea></div><div id="picCount" aria-live="polite"></div></div><section class="lockOptions"><label class="check"><input type="checkbox" id="reviewLock"> 비밀글로 저장</label><div id="reviewFields" hidden><input id="reviewPw" type="password" autocomplete="new-password" placeholder="글 비밀번호 · 8자 이상" maxlength="128"><input id="reviewAgain" type="password" autocomplete="new-password" placeholder="비밀번호 확인" maxlength="128"></div><p id="reviewHint" hidden></p></section><label class="check"><input id="spoiler" type="checkbox"> 스포일러 포함 · 감상을 가려서 보여줄게</label><button id="submit" class="btn full">기록 저장하기</button><p id="notice" class="notice" role="status"></p></form></div></div>
-<div class="overlay" id="boardOverlay" role="dialog" aria-modal="true" aria-labelledby="boardModalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2 id="boardModalTitle">새 글 쓰기</h2></div><button class="close" id="boardClose" aria-label="닫기">×</button></div><form id="boardForm"><div class="field"><label for="postTitle">제목 *</label><input id="postTitle" required maxlength="120" placeholder="하고 싶은 말 제목"></div><div class="field"><label for="postNickname">작성자 *</label><input id="postNickname" readonly required maxlength="30" placeholder="내 별명"></div><div class="field"><label for="postContent">내용 *</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="postContent" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="postContent" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><button type="button" id="insertPost">＋ 사진 삽입</button></div><div id="postBlocks"><textarea id="postContent" placeholder="글을 쓰다가 사진을 넣을 위치에 커서를 놓아 주세요."></textarea></div><input id="postImages" type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif" multiple><div class="postBottom"><span id="postCounter"></span></div></div><section class="lockOptions"><label class="check"><input type="checkbox" id="postLock"> 비밀글로 저장</label><div id="postFields" hidden><input id="postPw" type="password" autocomplete="new-password" placeholder="글 비밀번호 · 8자 이상" maxlength="128"><input id="postAgain" type="password" autocomplete="new-password" placeholder="비밀번호 확인" maxlength="128"></div><p id="postHint" hidden></p></section><button class="btn full" id="postSubmit">글 올리기</button><p class="notice" id="boardNotice" role="status"></p></form></div></div>
+<script>const SUPABASE_URL='https://sltphnnwjjwbrwrxnwss.supabase.co';const SUPABASE_ANON_KEY='sb_publishable__TYUCW010h9xmNNJUepSnQ_CCy2aOHx';const MAILPREFIX='dldbgml1112+wsmh.';</script>
+<header class="top"><div class="wrap"><div class="logo">WSMH <span>여우회</span></div><div class="top-right"><button type="button" id="user" class="user" title="내 계정"></button><button id="logout" class="logout hidden">로그아웃</button></div></div></header>
+<dialog id="register" class="hub"><button class="close" onclick="this.closest('dialog').close()" aria-label="닫기">×</button><div class="eyebrow">WSMH　 /　 INVITATION</div><h2>여우회 가입</h2><p>초대받은 멤버만 가입할 수 있어요. 별명은 가입 후 고정되고 비밀번호 복구 메일은 마스터에게만 전달돼요.</p>
+<form id="joinForm"><label>초대코드<input id="joinCode" required autocomplete="off" placeholder="32자리 코드"></label><label>개인 아이디<input id="joinID" required autocomplete="username" autocapitalize="none" placeholder="영문 소문자·숫자·밑줄 2~20자"></label><label>별명<input id="joinNick" required maxlength="16" placeholder="중복 불가 · 최대 16자"></label><label>비밀번호<input type="password" id="joinPw" required minlength="12" autocomplete="new-password" placeholder="12자 이상"></label><label>비밀번호 확인<input type="password" required id="joinAgain" autocomplete="new-password"></label><p id="joinNote" role="status"></p><button class="btn full" id="joinSubmit">가입하고 입장하기</button></form></dialog>
+<dialog id="control" class="hub"><button class="close" onclick="this.closest('dialog').close()" aria-label="닫기">×</button><div class="eyebrow">WSMH　 /　 MASTER</div><h2>멤버 관리</h2><form id="issueForm"><label>초대 인원<input id="capacity" type="number" min="1" max="100" value="1" required></label><label>유효기간<select id="days"><option value="1">1일</option><option value="7" selected>7일</option><option value="30">30일</option><option value="0">무기한</option></select></label><button class="btn full" id="issue">초대코드 발급</button></form><p id="adminNote" role="status"></p><h3>초대 내역</h3><div id="codes"></div><h3>회원 목록</h3><div id="people"></div></dialog>
+<section id="login" class="login hidden"><div class="login-card"><div class="deck" aria-hidden="true"><b>WSMH</b><i>94</i><small>FOX CLUB　 /　 MEMBER</small></div><h1>WSMH 여우회</h1><p>멤버 로그인</p><form id="loginForm"><input id="loginId" inputmode="text" maxlength="20" autocapitalize="none" spellcheck="false" required placeholder="개인 아이디" autocomplete="username"><input id="password" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" required placeholder="비밀번호" autocomplete="current-password"><label style="display:flex;gap:7px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" style="width:16px;height:16px" onchange="document.getElementById('password').type=this.checked?'text':'password'">비밀번호 표시</label><button id="loginBtn" class="btn">입장하기</button><p id="loginNotice" class="notice" role="status"></p></form><button type="button" class="recoverLink" id="goJoin">초대코드로 회원가입</button><button type="button" class="recoverLink" id="mailReset">마스터에게 비밀번호 재설정 메일 보내기</button></div></section>
+<div id="app" class="hidden"><section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">FOX CLUB　 /　 PRIVATE SPACE</div><h1>WSMH 여우회</h1><button class="btn" data-open>감상 쓰기　↗</button></div><div class="deck" aria-hidden="true"><b>WSMH</b><i>94</i><small>FOX CLUB　 /　 MEMBER</small></div></div></section><div class="wrap"><div class="section-switch" role="tablist"><button id="reviewTab" class="switch active" type="button">감상 기록</button><button id="boardTab" class="switch" type="button">게시판</button><button id="chatTab" class="switch" type="button">실시간 채팅</button><button id="scTab" class="switch" type="button">화면 공유</button></div></div><section class="section" id="reviews"><div class="wrap"><div class="section-head"><div><div class="eyebrow">OUR MEMORIES</div><h2>우리의 감상 기록</h2><div class="sub" id="count"></div></div></div><div class="filters"><input class="search" id="search" placeholder="작품명, 작가, 감상 검색" aria-label="감상 검색"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="rating">별점순</option></select></div><div class="tabs" id="tabs"></div><div class="grid" id="grid" aria-live="polite"></div></div></section><section class="section hidden" id="board"><div class="wrap"><div class="section-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2>게시판</h2><div class="sub" id="boardCount">멤버 전용</div></div><button class="btn" id="newPost">+ 새 글 쓰기</button></div><div class="board-list" id="boardList" aria-live="polite"></div></div></section><section class="section hidden" id="chat"><div class="wrap"><div class="section-head"><div><div class="eyebrow">LIVE TALK</div><h2>실시간 채팅</h2><div class="sub" id="chatStatus">연결 중...</div><div class="sub">새 대화와 사진은 전체 회원에게 보여요.</div></div></div><div class="chat-box"><div class="chat-log" id="chatLog" aria-live="polite"></div><div id="chatTray" hidden></div><div id="trayInfo" hidden></div><form class="chat-form" id="chatForm"><input type="file" multiple id="chatFiles" hidden accept="image/jpeg,image/png,image/gif,image/webp"><button type="button" id="addChatPhoto" title="사진 첨부" aria-label="사진 첨부"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg></button><input id="chatNick" readonly maxlength="30" required placeholder="별명" aria-label="별명"><input id="chatInput" maxlength="1000" autocomplete="off" placeholder="지금 하고 싶은 말!" aria-label="메시지"><button class="btn" id="sendChat">보내기</button></form></div></div></section><section class="section hidden" id="screen"><div class="wrap"><div class="section-head"><div><div class="eyebrow">SCREEN SHARE</div><h2>화면 공유</h2><div class="sub" id="scStatus">연결 중...</div><div class="sub">접속한 회원 누구나 공유 화면을 볼 수 있어요.</div></div></div><div class="sc-bar"><button class="btn" id="scStart" type="button">내 화면 공유하기</button><button class="btn hidden" id="scStopBtn" type="button">⏹ 공유 끝내기</button><button class="tab" id="scMute" type="button">🔊 소리 켜기</button><button class="tab" id="scFull" type="button">⛶ 전체화면</button></div><button class="tab" id="watchAgain">다시 연결</button><div id="stageWrap" data-view="remote"><div id="modes"><button data-mode="local">내 화면 크게</button><button data-mode="remote" aria-pressed="true">상대 화면 크게</button><button data-mode="both">반반 보기</button><button id="exitStage" hidden>원래 크기</button></div><div id="pairStage"><div id="mineStage" class="sc-stage"><video id="localVideo" autoplay muted playsinline></video><div class="sc-empty" id="myEmpty">내 화면을 공유하면 여기에 표시돼요</div><span>내 화면</span></div><div id="otherStage" class="sc-stage"><video id="scVideo" autoplay playsinline muted></video><div class="sc-empty" id="scEmpty">상대방의 화면을 기다리고 있어요</div><span>상대 화면</span></div></div></div></div></section></div><footer class="foot">WSMH 여우회 · PRIVATE ARCHIVE</footer>
+<dialog id="viewer"><header><button id="backPic" aria-label="이전 사진">‹</button><span id="photoNum"></span><button id="nextPic" aria-label="다음 사진">›</button><button id="exitPic" aria-label="닫기">×</button></header><div id="photoStage"><img id="bigPhoto" alt="채팅 사진"></div></dialog><dialog id="passwordGate"><form id="gateForm"><div class="eyebrow">PRIVATE　 /　 비밀글</div><h3 id="gateTitle"></h3><input type="password" id="gatePw" autocomplete="off" placeholder="글 비밀번호" required><p id="gateMsg" role="status"></p><footer><button type="button" id="gateCancel" class="tab">취소</button><button class="btn" id="gateGo">열기</button></footer></form></dialog><dialog id="recovery"><form id="resetForm"><div class="eyebrow">WSMH　/　ACCOUNT</div><h2>새 로그인 비밀번호</h2><p>선택한 계정의 비밀번호만 변경됩니다. 다른 기기에서는 다시 로그인해야 할 수 있어요.</p><input type="password" id="newPass" required autocomplete="new-password" minlength="12" placeholder="새 비밀번호 · 12자 이상"><input type="password" id="newConfirm" required autocomplete="new-password" placeholder="새 비밀번호 확인"><p id="resetNote" role="status"></p><button class="btn full" id="saveReset">비밀번호 변경</button></form></dialog><dialog id="deleteGate" aria-labelledby="deleteQuestion" aria-describedby="deleteTitle deleteInfo"><h3 id="deleteQuestion">이 글을 삭제할까요?</h3><div id="deleteTitle"></div><p id="deleteInfo">삭제한 글은 복구할 수 없어요.</p><footer><button type="button" id="keepPost" autofocus>취소</button><button type="button" id="finalDelete">삭제하기</button></footer></dialog>
+<div class="overlay" id="reader" role="dialog" aria-modal="true" aria-label="전문 보기"><div class="modal"><div class="modal-head"><div id="readKind" class="eyebrow"></div><button class="close" id="readerX" aria-label="닫기">×</button></div><div id="readArea"></div></div></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">NEW READING LOG</div><h2 id="modalTitle">새 감상 기록</h2></div><button class="close" id="close" aria-label="닫기">×</button></div><form id="form"><div class="row"><div class="field"><label for="title">작품명 *</label><input id="title" maxlength="150" required placeholder="읽은 작품 제목"></div><div class="field"><label for="author">작가 / 필명 *</label><input id="author" maxlength="100" required placeholder="작가님 이름"></div></div><div class="row"><div class="field"><label for="nickname">작성자 이름 *</label><input id="nickname" readonly maxlength="30" required placeholder="내 별명"></div><div class="field"><label for="source">어디서 읽었어? *</label><select id="source" required><option value="">선택해 줘</option><option>포타</option><option>회지</option><option>기타</option></select></div></div><div class="row"><div class="field"><label for="url">작품 링크 (선택)</label><input id="url" type="url" maxlength="500" placeholder="https://..."></div><div class="field"><label for="rating">내 별점 *</label><select id="rating" required><option value="">선택해 줘</option><option value="5">★★★★★ 최고예요</option><option value="4">★★★★☆ 좋았어</option><option value="3">★★★☆☆ 괜찮아</option><option value="2">★★☆☆☆ 살짝 아쉬워</option><option value="1">★☆☆☆☆ 내 취향은 아냐</option></select></div></div><div class="field"><label for="content">감상평 * (10~2000자)</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="content" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="content" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><button id="pickInline" type="button">＋ 사진 삽입</button><input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" id="inlineFiles"></div><div id="reviewParts"><textarea id="content" placeholder="기억에 남는 장면이나 감상을 적어 주세요."></textarea></div><div id="picCount" aria-live="polite"></div></div><div class="field scope"><label for="reviewAudience">공개 범위</label><select id="reviewAudience"></select><div id="reviewPeople" class="choice"></div></div><section class="lockOptions"><label class="check"><input type="checkbox" id="reviewLock"> 비밀글로 저장</label><div id="reviewFields" hidden><input id="reviewPw" type="password" autocomplete="new-password" placeholder="글 비밀번호 · 8자 이상" maxlength="128"><input id="reviewAgain" type="password" autocomplete="new-password" placeholder="비밀번호 확인" maxlength="128"></div><p id="reviewHint" hidden></p></section><label class="check"><input id="spoiler" type="checkbox"> 스포일러 포함 · 감상을 가려서 보여줄게</label><button id="submit" class="btn full">기록 저장하기</button><p id="notice" class="notice" role="status"></p></form></div></div>
+<div class="overlay" id="boardOverlay" role="dialog" aria-modal="true" aria-labelledby="boardModalTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FOX CLUB TALK</div><h2 id="boardModalTitle">새 글 쓰기</h2></div><button class="close" id="boardClose" aria-label="닫기">×</button></div><form id="boardForm"><div class="field"><label for="postTitle">제목 *</label><input id="postTitle" required maxlength="120" placeholder="하고 싶은 말 제목"></div><div class="field"><label for="postNickname">작성자 *</label><input id="postNickname" readonly required maxlength="30" placeholder="내 별명"></div><div class="field"><label for="postContent">내용 *</label><div class="editor-tools"><button type="button" class="bold-btn" data-bold="postContent" title="선택한 글씨를 굵게">B</button><select class="size-select" data-size="postContent" aria-label="선택한 글씨 크기"><option value="">글씨 크기</option><option value="14">기본</option><option value="18">중간</option><option value="24">크게</option></select><button type="button" id="insertPost">＋ 사진 삽입</button></div><div id="postBlocks"><textarea id="postContent" placeholder="글을 쓰다가 사진을 넣을 위치에 커서를 놓아 주세요."></textarea></div><input id="postImages" type="file" hidden accept="image/jpeg,image/png,image/webp,image/gif" multiple><div class="postBottom"><span id="postCounter"></span></div></div><div class="field scope"><label for="postAudience">공개 범위</label><select id="postAudience"></select><div id="postPeople" class="choice"></div></div><section class="lockOptions"><label class="check"><input type="checkbox" id="postLock"> 비밀글로 저장</label><div id="postFields" hidden><input id="postPw" type="password" autocomplete="new-password" placeholder="글 비밀번호 · 8자 이상" maxlength="128"><input id="postAgain" type="password" autocomplete="new-password" placeholder="비밀번호 확인" maxlength="128"></div><p id="postHint" hidden></p></section><button class="btn full" id="postSubmit">글 올리기</button><p class="notice" id="boardNotice" role="status"></p></form></div></div>
 <div class="overlay" id="cmtOverlay" role="dialog" aria-modal="true" aria-labelledby="cmtTitle"><div class="modal"><div class="modal-head"><div><div class="eyebrow">COMMENTS</div><h2 id="cmtTitle"></h2></div><button class="close" id="cmtClose" aria-label="닫기">×</button></div><div class="cmt-list" id="cmtList"></div><form id="cmtForm"><div class="cmt-quick"><button type="button" data-emo="🦊">🦊</button><button type="button" data-emo="💥">💥</button><button type="button" data-emo="😭">😭</button><button type="button" data-emo="🔥">🔥</button><button type="button" data-emo="🫠">🫠</button></div><div class="field"><input id="cmtNick" readonly maxlength="30" required placeholder="별명" aria-label="별명"></div><div class="field"><textarea id="cmtInput" maxlength="500" required style="height:84px" placeholder="이 글에 한마디" aria-label="댓글"></textarea></div><button class="btn full" id="cmtSend">댓글 달기</button><p class="notice" id="cmtNotice" role="status"></p></form></div></div><script>/*
 MIT License
 
@@ -513,42 +547,101 @@ SOFTWARE.
 \r=`.split(""),Ns=(()=>{let s=new Array(128);for(let e=0;e<s.length;e+=1)s[e]=-1;for(let e=0;e<Ar.length;e+=1)s[Ar[e].charCodeAt(0)]=-2;for(let e=0;e<Er.length;e+=1)s[Er[e].charCodeAt(0)]=e;return s})();function Or(s,e,t){let r=Ns[s];if(r>-1)for(e.queue=e.queue<<6|r,e.queuedBits+=6;e.queuedBits>=8;)t(e.queue>>e.queuedBits-8&255),e.queuedBits-=8;else{if(r===-2)return;throw new Error(`Invalid Base64-URL character "${String.fromCharCode(s)}"`)}}function Ot(s){let e=[],t=o=>{e.push(String.fromCodePoint(o))},r={utf8seq:0,codepoint:0},i={queue:0,queuedBits:0},n=o=>{Bs(o,r,t)};for(let o=0;o<s.length;o+=1)Or(s.charCodeAt(o),i,n);return e.join("")}function qs(s,e){if(s<=127){e(s);return}else if(s<=2047){e(192|s>>6),e(128|s&63);return}else if(s<=65535){e(224|s>>12),e(128|s>>6&63),e(128|s&63);return}else if(s<=1114111){e(240|s>>18),e(128|s>>12&63),e(128|s>>6&63),e(128|s&63);return}throw new Error(`Unrecognized Unicode codepoint: ${s.toString(16)}`)}function Fs(s,e){for(let t=0;t<s.length;t+=1){let r=s.charCodeAt(t);if(r>55295&&r<=56319){let i=(r-55296)*1024&65535;r=(s.charCodeAt(t+1)-56320&65535|i)+65536,t+=1}qs(r,e)}}function Bs(s,e,t){if(e.utf8seq===0){if(s<=127){t(s);return}for(let r=1;r<6;r+=1)if((s>>7-r&1)===0){e.utf8seq=r;break}if(e.utf8seq===2)e.codepoint=s&31;else if(e.utf8seq===3)e.codepoint=s&15;else if(e.utf8seq===4)e.codepoint=s&7;else throw new Error("Invalid UTF-8 sequence");e.utf8seq-=1}else if(e.utf8seq>0){if(s<=127)throw new Error("Invalid UTF-8 sequence");e.codepoint=e.codepoint<<6|s&63,e.utf8seq-=1,e.utf8seq===0&&t(e.codepoint)}}function Rr(s){let e=[],t={queue:0,queuedBits:0},r=i=>{e.push(i)};for(let i=0;i<s.length;i+=1)Or(s.charCodeAt(i),t,r);return new Uint8Array(e)}function jr(s){let e=[];return Fs(s,t=>e.push(t)),new Uint8Array(e)}function Pr(s){return Math.round(Date.now()/1e3)+s}function Cr(){return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(s){let e=Math.random()*16|0;return(s=="x"?e:e&3|8).toString(16)})}var R=()=>typeof window<"u"&&typeof document<"u",Y={tested:!1,writable:!1},B=()=>{if(!R())return!1;try{if(typeof globalThis.localStorage!="object")return!1}catch{return!1}if(Y.tested)return Y.writable;let s=`lswt-${Math.random()}${Math.random()}`;try{globalThis.localStorage.setItem(s,s),globalThis.localStorage.removeItem(s),Y.tested=!0,Y.writable=!0}catch{Y.tested=!0,Y.writable=!1}return Y.writable};function $r(s){let e={},t=new URL(s);if(t.hash&&t.hash[0]==="#")try{new URLSearchParams(t.hash.substring(1)).forEach((i,n)=>{e[n]=i})}catch{}return t.searchParams.forEach((r,i)=>{e[i]=r}),e}var st=s=>{let e;return s?e=s:typeof fetch>"u"?e=(...t)=>Promise.resolve().then(()=>(q(),M)).then(({default:r})=>r(...t)):e=fetch,(...t)=>e(...t)},Ir=s=>typeof s=="object"&&s!==null&&"status"in s&&"ok"in s&&"json"in s&&typeof s.json=="function",Rt=async(s,e,t)=>{await s.setItem(e,JSON.stringify(t))},$e=async(s,e)=>{let t=await s.getItem(e);if(!t)return null;try{return JSON.parse(t)}catch{return t}},Ie=async(s,e)=>{await s.removeItem(e)},Ce=class s{constructor(){this.promise=new s.promiseConstructor((e,t)=>{this.resolve=e,this.reject=t})}};Ce.promiseConstructor=Promise;function it(s){let e=s.split(".");if(e.length!==3)throw new D("Invalid JWT structure");for(let r=0;r<e.length;r++)if(!br.test(e[r]))throw new D("JWT not in base64url format");return{header:JSON.parse(Ot(e[0])),payload:JSON.parse(Ot(e[1])),signature:Rr(e[2]),raw:{header:e[0],payload:e[1]}}}async function Lr(s){return await new Promise(e=>{setTimeout(()=>e(null),s)})}function Ur(s,e){return new Promise((r,i)=>{(async()=>{for(let n=0;n<1/0;n++)try{let o=await s(n);if(!e(n,null,o)){r(o);return}}catch(o){if(!e(n,o)){i(o);return}}})()})}function Ms(s){return("0"+s.toString(16)).substr(-2)}function Hs(){let e=new Uint32Array(56);if(typeof crypto>"u"){let t="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~",r=t.length,i="";for(let n=0;n<56;n++)i+=t.charAt(Math.floor(Math.random()*r));return i}return crypto.getRandomValues(e),Array.from(e,Ms).join("")}async function Js(s){let t=new TextEncoder().encode(s),r=await crypto.subtle.digest("SHA-256",t),i=new Uint8Array(r);return Array.from(i).map(n=>String.fromCharCode(n)).join("")}async function zs(s){if(!(typeof crypto<"u"&&typeof crypto.subtle<"u"&&typeof TextEncoder<"u"))return console.warn("WebCrypto API is not supported. Code challenge method will default to use plain instead of sha256."),s;let t=await Js(s);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}async function X(s,e,t=!1){let r=Hs(),i=r;t&&(i+="/PASSWORD_RECOVERY"),await Rt(s,`${e}-code-verifier`,i);let n=await zs(r);return[n,r===n?"plain":"s256"]}var Gs=/^2[0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|1[0-9]|2[0-9]|3[0-1])$/i;function Dr(s){let e=s.headers.get(Oe);if(!e||!e.match(Gs))return null;try{return new Date(`${e}T00:00:00.0Z`)}catch{return null}}function Nr(s){if(!s)throw new Error("Missing exp claim");let e=Math.floor(Date.now()/1e3);if(s<=e)throw new Error("JWT has expired")}function qr(s){switch(s){case"RS256":return{name:"RSASSA-PKCS1-v1_5",hash:{name:"SHA-256"}};case"ES256":return{name:"ECDSA",namedCurve:"P-256",hash:{name:"SHA-256"}};default:throw new Error("Invalid alg claim")}}var Ks=function(s,e){var t={};for(var r in s)Object.prototype.hasOwnProperty.call(s,r)&&e.indexOf(r)<0&&(t[r]=s[r]);if(s!=null&&typeof Object.getOwnPropertySymbols=="function")for(var i=0,r=Object.getOwnPropertySymbols(s);i<r.length;i++)e.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(s,r[i])&&(t[r[i]]=s[r[i]]);return t},Z=s=>s.msg||s.message||s.error_description||s.error||JSON.stringify(s),Vs=[502,503,504];async function Fr(s){var e;if(!Ir(s))throw new fe(Z(s),0);if(Vs.includes(s.status))throw new fe(Z(s),s.status);let t;try{t=await s.json()}catch(n){throw new ue(Z(n),n)}let r,i=Dr(s);if(i&&i.getTime()>=At["2024-01-01"].timestamp&&typeof t=="object"&&t&&typeof t.code=="string"?r=t.code:typeof t=="object"&&t&&typeof t.error_code=="string"&&(r=t.error_code),r){if(r==="weak_password")throw new Pe(Z(t),s.status,((e=t.weak_password)===null||e===void 0?void 0:e.reasons)||[]);if(r==="session_not_found")throw new E}else if(typeof t=="object"&&t&&typeof t.weak_password=="object"&&t.weak_password&&Array.isArray(t.weak_password.reasons)&&t.weak_password.reasons.length&&t.weak_password.reasons.reduce((n,o)=>n&&typeof o=="string",!0))throw new Pe(Z(t),s.status,t.weak_password.reasons);throw new tt(Z(t),s.status||500,r)}var Ws=(s,e,t,r)=>{let i={method:s,headers:e?.headers||{}};return s==="GET"?i:(i.headers=Object.assign({"Content-Type":"application/json;charset=UTF-8"},e?.headers),i.body=JSON.stringify(r),Object.assign(Object.assign({},i),t))};async function g(s,e,t,r){var i;let n=Object.assign({},r?.headers);n[Oe]||(n[Oe]=At["2024-01-01"].name),r?.jwt&&(n.Authorization=`Bearer ${r.jwt}`);let o=(i=r?.query)!==null&&i!==void 0?i:{};r?.redirectTo&&(o.redirect_to=r.redirectTo);let a=Object.keys(o).length?"?"+new URLSearchParams(o).toString():"",l=await Qs(s,e,t+a,{headers:n,noResolveJson:r?.noResolveJson},{},r?.body);return r?.xform?r?.xform(l):{data:Object.assign({},l),error:null}}async function Qs(s,e,t,r,i,n){let o=Ws(e,r,i,n),a;try{a=await s(t,Object.assign({},o))}catch(l){throw console.error(l),new fe(Z(l),0)}if(a.ok||await Fr(a),r?.noResolveJson)return a;try{return await a.json()}catch(l){await Fr(l)}}function N(s){var e;let t=null;Ys(s)&&(t=Object.assign({},s),s.expires_at||(t.expires_at=Pr(s.expires_in)));let r=(e=s.user)!==null&&e!==void 0?e:s;return{data:{session:t,user:r},error:null}}function jt(s){let e=N(s);return!e.error&&s.weak_password&&typeof s.weak_password=="object"&&Array.isArray(s.weak_password.reasons)&&s.weak_password.reasons.length&&s.weak_password.message&&typeof s.weak_password.message=="string"&&s.weak_password.reasons.reduce((t,r)=>t&&typeof r=="string",!0)&&(e.data.weak_password=s.weak_password),e}function L(s){var e;return{data:{user:(e=s.user)!==null&&e!==void 0?e:s},error:null}}function Br(s){return{data:s,error:null}}function Mr(s){let{action_link:e,email_otp:t,hashed_token:r,redirect_to:i,verification_type:n}=s,o=Ks(s,["action_link","email_otp","hashed_token","redirect_to","verification_type"]),a={action_link:e,email_otp:t,hashed_token:r,redirect_to:i,verification_type:n},l=Object.assign({},o);return{data:{properties:a,user:l},error:null}}function Hr(s){return s}function Ys(s){return s.access_token&&s.refresh_token&&s.expires_in}var Xs=function(s,e){var t={};for(var r in s)Object.prototype.hasOwnProperty.call(s,r)&&e.indexOf(r)<0&&(t[r]=s[r]);if(s!=null&&typeof Object.getOwnPropertySymbols=="function")for(var i=0,r=Object.getOwnPropertySymbols(s);i<r.length;i++)e.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(s,r[i])&&(t[r[i]]=s[r[i]]);return t},ee=class{constructor({url:e="",headers:t={},fetch:r}){this.url=e,this.headers=t,this.fetch=st(r),this.mfa={listFactors:this._listFactors.bind(this),deleteFactor:this._deleteFactor.bind(this)}}async signOut(e,t="global"){try{return await g(this.fetch,"POST",`${this.url}/logout?scope=${t}`,{headers:this.headers,jwt:e,noResolveJson:!0}),{data:null,error:null}}catch(r){if(p(r))return{data:null,error:r};throw r}}async inviteUserByEmail(e,t={}){try{return await g(this.fetch,"POST",`${this.url}/invite`,{body:{email:e,data:t.data},headers:this.headers,redirectTo:t.redirectTo,xform:L})}catch(r){if(p(r))return{data:{user:null},error:r};throw r}}async generateLink(e){try{let{options:t}=e,r=Xs(e,["options"]),i=Object.assign(Object.assign({},r),t);return"newEmail"in r&&(i.new_email=r?.newEmail,delete i.newEmail),await g(this.fetch,"POST",`${this.url}/admin/generate_link`,{body:i,headers:this.headers,xform:Mr,redirectTo:t?.redirectTo})}catch(t){if(p(t))return{data:{properties:null,user:null},error:t};throw t}}async createUser(e){try{return await g(this.fetch,"POST",`${this.url}/admin/users`,{body:e,headers:this.headers,xform:L})}catch(t){if(p(t))return{data:{user:null},error:t};throw t}}async listUsers(e){var t,r,i,n,o,a,l;try{let h={nextPage:null,lastPage:0,total:0},c=await g(this.fetch,"GET",`${this.url}/admin/users`,{headers:this.headers,noResolveJson:!0,query:{page:(r=(t=e?.page)===null||t===void 0?void 0:t.toString())!==null&&r!==void 0?r:"",per_page:(n=(i=e?.perPage)===null||i===void 0?void 0:i.toString())!==null&&n!==void 0?n:""},xform:Hr});if(c.error)throw c.error;let u=await c.json(),d=(o=c.headers.get("x-total-count"))!==null&&o!==void 0?o:0,f=(l=(a=c.headers.get("link"))===null||a===void 0?void 0:a.split(","))!==null&&l!==void 0?l:[];return f.length>0&&(f.forEach(_=>{let v=parseInt(_.split(";")[0].split("=")[1].substring(0,1)),m=JSON.parse(_.split(";")[1].split("=")[1]);h[`${m}Page`]=v}),h.total=parseInt(d)),{data:Object.assign(Object.assign({},u),h),error:null}}catch(h){if(p(h))return{data:{users:[]},error:h};throw h}}async getUserById(e){try{return await g(this.fetch,"GET",`${this.url}/admin/users/${e}`,{headers:this.headers,xform:L})}catch(t){if(p(t))return{data:{user:null},error:t};throw t}}async updateUserById(e,t){try{return await g(this.fetch,"PUT",`${this.url}/admin/users/${e}`,{body:t,headers:this.headers,xform:L})}catch(r){if(p(r))return{data:{user:null},error:r};throw r}}async deleteUser(e,t=!1){try{return await g(this.fetch,"DELETE",`${this.url}/admin/users/${e}`,{headers:this.headers,body:{should_soft_delete:t},xform:L})}catch(r){if(p(r))return{data:{user:null},error:r};throw r}}async _listFactors(e){try{let{data:t,error:r}=await g(this.fetch,"GET",`${this.url}/admin/users/${e.userId}/factors`,{headers:this.headers,xform:i=>({data:{factors:i},error:null})});return{data:t,error:r}}catch(t){if(p(t))return{data:null,error:t};throw t}}async _deleteFactor(e){try{return{data:await g(this.fetch,"DELETE",`${this.url}/admin/users/${e.userId}/factors/${e.id}`,{headers:this.headers}),error:null}}catch(t){if(p(t))return{data:null,error:t};throw t}}};var Jr={getItem:s=>B()?globalThis.localStorage.getItem(s):null,setItem:(s,e)=>{B()&&globalThis.localStorage.setItem(s,e)},removeItem:s=>{B()&&globalThis.localStorage.removeItem(s)}};function Pt(s={}){return{getItem:e=>s[e]||null,setItem:(e,t)=>{s[e]=t},removeItem:e=>{delete s[e]}}}function zr(){if(typeof globalThis!="object")try{Object.defineProperty(Object.prototype,"__magic__",{get:function(){return this},configurable:!0}),__magic__.globalThis=__magic__,delete Object.prototype.__magic__}catch{typeof self<"u"&&(self.globalThis=self)}}var te={debug:!!(globalThis&&B()&&globalThis.localStorage&&globalThis.localStorage.getItem("supabase.gotrue-js.locks.debug")==="true")},Le=class extends Error{constructor(e){super(e),this.isAcquireTimeout=!0}},nt=class extends Le{};async function Ct(s,e,t){te.debug&&console.log("@supabase/gotrue-js: navigatorLock: acquire lock",s,e);let r=new globalThis.AbortController;return e>0&&setTimeout(()=>{r.abort(),te.debug&&console.log("@supabase/gotrue-js: navigatorLock acquire timed out",s)},e),await Promise.resolve().then(()=>globalThis.navigator.locks.request(s,e===0?{mode:"exclusive",ifAvailable:!0}:{mode:"exclusive",signal:r.signal},async i=>{if(i){te.debug&&console.log("@supabase/gotrue-js: navigatorLock: acquired",s,i.name);try{return await t()}finally{te.debug&&console.log("@supabase/gotrue-js: navigatorLock: released",s,i.name)}}else{if(e===0)throw te.debug&&console.log("@supabase/gotrue-js: navigatorLock: not immediately available",s),new nt(`Acquiring an exclusive Navigator LockManager lock "${s}" immediately failed`);if(te.debug)try{let n=await globalThis.navigator.locks.query();console.log("@supabase/gotrue-js: Navigator LockManager state",JSON.stringify(n,null,"  "))}catch(n){console.warn("@supabase/gotrue-js: Error when querying Navigator LockManager state",n)}return console.warn("@supabase/gotrue-js: Navigator LockManager returned a null lock when using #request without ifAvailable set to true, it appears this browser is not following the LockManager spec https://developer.mozilla.org/en-US/docs/Web/API/LockManager/request"),await t()}}))}zr();var Zs={url:vr,storageKey:wr,autoRefreshToken:!0,persistSession:!0,detectSessionInUrl:!0,headers:yr,flowType:"implicit",debug:!1,hasCustomAuthorizationHeader:!1};async function Gr(s,e,t){return await t()}var re=class s{constructor(e){var t,r;this.memoryStorage=null,this.stateChangeEmitters=new Map,this.autoRefreshTicker=null,this.visibilityChangedCallback=null,this.refreshingDeferred=null,this.initializePromise=null,this.detectSessionInUrl=!0,this.hasCustomAuthorizationHeader=!1,this.suppressGetSessionWarning=!1,this.lockAcquired=!1,this.pendingInLock=[],this.broadcastChannel=null,this.logger=console.log,this.instanceID=s.nextInstanceID,s.nextInstanceID+=1,this.instanceID>0&&R()&&console.warn("Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.");let i=Object.assign(Object.assign({},Zs),e);if(this.logDebugMessages=!!i.debug,typeof i.debug=="function"&&(this.logger=i.debug),this.persistSession=i.persistSession,this.storageKey=i.storageKey,this.autoRefreshToken=i.autoRefreshToken,this.admin=new ee({url:i.url,headers:i.headers,fetch:i.fetch}),this.url=i.url,this.headers=i.headers,this.fetch=st(i.fetch),this.lock=i.lock||Gr,this.detectSessionInUrl=i.detectSessionInUrl,this.flowType=i.flowType,this.hasCustomAuthorizationHeader=i.hasCustomAuthorizationHeader,i.lock?this.lock=i.lock:R()&&(!((t=globalThis?.navigator)===null||t===void 0)&&t.locks)?this.lock=Ct:this.lock=Gr,this.jwks={keys:[]},this.jwks_cached_at=Number.MIN_SAFE_INTEGER,this.mfa={verify:this._verify.bind(this),enroll:this._enroll.bind(this),unenroll:this._unenroll.bind(this),challenge:this._challenge.bind(this),listFactors:this._listFactors.bind(this),challengeAndVerify:this._challengeAndVerify.bind(this),getAuthenticatorAssuranceLevel:this._getAuthenticatorAssuranceLevel.bind(this)},this.persistSession?i.storage?this.storage=i.storage:B()?this.storage=Jr:(this.memoryStorage={},this.storage=Pt(this.memoryStorage)):(this.memoryStorage={},this.storage=Pt(this.memoryStorage)),R()&&globalThis.BroadcastChannel&&this.persistSession&&this.storageKey){try{this.broadcastChannel=new globalThis.BroadcastChannel(this.storageKey)}catch(n){console.error("Failed to create a new BroadcastChannel, multi-tab state changes will not be available",n)}(r=this.broadcastChannel)===null||r===void 0||r.addEventListener("message",async n=>{this._debug("received broadcast notification from other tab or client",n),await this._notifyAllSubscribers(n.data.event,n.data.session,!1)})}this.initialize()}_debug(...e){return this.logDebugMessages&&this.logger(`GoTrueClient@${this.instanceID} (${Xe}) ${new Date().toISOString()}`,...e),this}async initialize(){return this.initializePromise?await this.initializePromise:(this.initializePromise=(async()=>await this._acquireLock(-1,async()=>await this._initialize()))(),await this.initializePromise)}async _initialize(){var e;try{let t=$r(window.location.href),r="none";if(this._isImplicitGrantCallback(t)?r="implicit":await this._isPKCECallback(t)&&(r="pkce"),R()&&this.detectSessionInUrl&&r!=="none"){let{data:i,error:n}=await this._getSessionFromURL(t,r);if(n){if(this._debug("#_initialize()","error detecting session from URL",n),Tr(n)){let l=(e=n.details)===null||e===void 0?void 0:e.code;if(l==="identity_already_exists"||l==="identity_not_found"||l==="single_identity_not_deletable")return{error:n}}return await this._removeSession(),{error:n}}let{session:o,redirectType:a}=i;return this._debug("#_initialize()","detected session in URL",o,"redirect type",a),await this._saveSession(o),setTimeout(async()=>{a==="recovery"?await this._notifyAllSubscribers("PASSWORD_RECOVERY",o):await this._notifyAllSubscribers("SIGNED_IN",o)},0),{error:null}}return await this._recoverAndRefresh(),{error:null}}catch(t){return p(t)?{error:t}:{error:new ue("Unexpected error during initialization",t)}}finally{await this._handleVisibilityChange(),this._debug("#_initialize()","end")}}async signInAnonymously(e){var t,r,i;try{let n=await g(this.fetch,"POST",`${this.url}/signup`,{headers:this.headers,body:{data:(r=(t=e?.options)===null||t===void 0?void 0:t.data)!==null&&r!==void 0?r:{},gotrue_meta_security:{captcha_token:(i=e?.options)===null||i===void 0?void 0:i.captchaToken}},xform:N}),{data:o,error:a}=n;if(a||!o)return{data:{user:null,session:null},error:a};let l=o.session,h=o.user;return o.session&&(await this._saveSession(o.session),await this._notifyAllSubscribers("SIGNED_IN",l)),{data:{user:h,session:l},error:null}}catch(n){if(p(n))return{data:{user:null,session:null},error:n};throw n}}async signUp(e){var t,r,i;try{let n;if("email"in e){let{email:c,password:u,options:d}=e,f=null,_=null;this.flowType==="pkce"&&([f,_]=await X(this.storage,this.storageKey)),n=await g(this.fetch,"POST",`${this.url}/signup`,{headers:this.headers,redirectTo:d?.emailRedirectTo,body:{email:c,password:u,data:(t=d?.data)!==null&&t!==void 0?t:{},gotrue_meta_security:{captcha_token:d?.captchaToken},code_challenge:f,code_challenge_method:_},xform:N})}else if("phone"in e){let{phone:c,password:u,options:d}=e;n=await g(this.fetch,"POST",`${this.url}/signup`,{headers:this.headers,body:{phone:c,password:u,data:(r=d?.data)!==null&&r!==void 0?r:{},channel:(i=d?.channel)!==null&&i!==void 0?i:"sms",gotrue_meta_security:{captcha_token:d?.captchaToken}},xform:N})}else throw new W("You must provide either an email or phone number and a password");let{data:o,error:a}=n;if(a||!o)return{data:{user:null,session:null},error:a};let l=o.session,h=o.user;return o.session&&(await this._saveSession(o.session),await this._notifyAllSubscribers("SIGNED_IN",l)),{data:{user:h,session:l},error:null}}catch(n){if(p(n))return{data:{user:null,session:null},error:n};throw n}}async signInWithPassword(e){try{let t;if("email"in e){let{email:n,password:o,options:a}=e;t=await g(this.fetch,"POST",`${this.url}/token?grant_type=password`,{headers:this.headers,body:{email:n,password:o,gotrue_meta_security:{captcha_token:a?.captchaToken}},xform:jt})}else if("phone"in e){let{phone:n,password:o,options:a}=e;t=await g(this.fetch,"POST",`${this.url}/token?grant_type=password`,{headers:this.headers,body:{phone:n,password:o,gotrue_meta_security:{captcha_token:a?.captchaToken}},xform:jt})}else throw new W("You must provide either an email or phone number and a password");let{data:r,error:i}=t;return i?{data:{user:null,session:null},error:i}:!r||!r.session||!r.user?{data:{user:null,session:null},error:new de}:(r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers("SIGNED_IN",r.session)),{data:Object.assign({user:r.user,session:r.session},r.weak_password?{weakPassword:r.weak_password}:null),error:i})}catch(t){if(p(t))return{data:{user:null,session:null},error:t};throw t}}async signInWithOAuth(e){var t,r,i,n;return await this._handleProviderSignIn(e.provider,{redirectTo:(t=e.options)===null||t===void 0?void 0:t.redirectTo,scopes:(r=e.options)===null||r===void 0?void 0:r.scopes,queryParams:(i=e.options)===null||i===void 0?void 0:i.queryParams,skipBrowserRedirect:(n=e.options)===null||n===void 0?void 0:n.skipBrowserRedirect})}async exchangeCodeForSession(e){return await this.initializePromise,this._acquireLock(-1,async()=>this._exchangeCodeForSession(e))}async _exchangeCodeForSession(e){let t=await $e(this.storage,`${this.storageKey}-code-verifier`),[r,i]=(t??"").split("/");try{let{data:n,error:o}=await g(this.fetch,"POST",`${this.url}/token?grant_type=pkce`,{headers:this.headers,body:{auth_code:e,code_verifier:r},xform:N});if(await Ie(this.storage,`${this.storageKey}-code-verifier`),o)throw o;return!n||!n.session||!n.user?{data:{user:null,session:null,redirectType:null},error:new de}:(n.session&&(await this._saveSession(n.session),await this._notifyAllSubscribers("SIGNED_IN",n.session)),{data:Object.assign(Object.assign({},n),{redirectType:i??null}),error:o})}catch(n){if(p(n))return{data:{user:null,session:null,redirectType:null},error:n};throw n}}async signInWithIdToken(e){try{let{options:t,provider:r,token:i,access_token:n,nonce:o}=e,a=await g(this.fetch,"POST",`${this.url}/token?grant_type=id_token`,{headers:this.headers,body:{provider:r,id_token:i,access_token:n,nonce:o,gotrue_meta_security:{captcha_token:t?.captchaToken}},xform:N}),{data:l,error:h}=a;return h?{data:{user:null,session:null},error:h}:!l||!l.session||!l.user?{data:{user:null,session:null},error:new de}:(l.session&&(await this._saveSession(l.session),await this._notifyAllSubscribers("SIGNED_IN",l.session)),{data:l,error:h})}catch(t){if(p(t))return{data:{user:null,session:null},error:t};throw t}}async signInWithOtp(e){var t,r,i,n,o;try{if("email"in e){let{email:a,options:l}=e,h=null,c=null;this.flowType==="pkce"&&([h,c]=await X(this.storage,this.storageKey));let{error:u}=await g(this.fetch,"POST",`${this.url}/otp`,{headers:this.headers,body:{email:a,data:(t=l?.data)!==null&&t!==void 0?t:{},create_user:(r=l?.shouldCreateUser)!==null&&r!==void 0?r:!0,gotrue_meta_security:{captcha_token:l?.captchaToken},code_challenge:h,code_challenge_method:c},redirectTo:l?.emailRedirectTo});return{data:{user:null,session:null},error:u}}if("phone"in e){let{phone:a,options:l}=e,{data:h,error:c}=await g(this.fetch,"POST",`${this.url}/otp`,{headers:this.headers,body:{phone:a,data:(i=l?.data)!==null&&i!==void 0?i:{},create_user:(n=l?.shouldCreateUser)!==null&&n!==void 0?n:!0,gotrue_meta_security:{captcha_token:l?.captchaToken},channel:(o=l?.channel)!==null&&o!==void 0?o:"sms"}});return{data:{user:null,session:null,messageId:h?.message_id},error:c}}throw new W("You must provide either an email or phone number.")}catch(a){if(p(a))return{data:{user:null,session:null},error:a};throw a}}async verifyOtp(e){var t,r;try{let i,n;"options"in e&&(i=(t=e.options)===null||t===void 0?void 0:t.redirectTo,n=(r=e.options)===null||r===void 0?void 0:r.captchaToken);let{data:o,error:a}=await g(this.fetch,"POST",`${this.url}/verify`,{headers:this.headers,body:Object.assign(Object.assign({},e),{gotrue_meta_security:{captcha_token:n}}),redirectTo:i,xform:N});if(a)throw a;if(!o)throw new Error("An error occurred on token verification.");let l=o.session,h=o.user;return l?.access_token&&(await this._saveSession(l),await this._notifyAllSubscribers(e.type=="recovery"?"PASSWORD_RECOVERY":"SIGNED_IN",l)),{data:{user:h,session:l},error:null}}catch(i){if(p(i))return{data:{user:null,session:null},error:i};throw i}}async signInWithSSO(e){var t,r,i;try{let n=null,o=null;return this.flowType==="pkce"&&([n,o]=await X(this.storage,this.storageKey)),await g(this.fetch,"POST",`${this.url}/sso`,{body:Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({},"providerId"in e?{provider_id:e.providerId}:null),"domain"in e?{domain:e.domain}:null),{redirect_to:(r=(t=e.options)===null||t===void 0?void 0:t.redirectTo)!==null&&r!==void 0?r:void 0}),!((i=e?.options)===null||i===void 0)&&i.captchaToken?{gotrue_meta_security:{captcha_token:e.options.captchaToken}}:null),{skip_http_redirect:!0,code_challenge:n,code_challenge_method:o}),headers:this.headers,xform:Br})}catch(n){if(p(n))return{data:null,error:n};throw n}}async reauthenticate(){return await this.initializePromise,await this._acquireLock(-1,async()=>await this._reauthenticate())}async _reauthenticate(){try{return await this._useSession(async e=>{let{data:{session:t},error:r}=e;if(r)throw r;if(!t)throw new E;let{error:i}=await g(this.fetch,"GET",`${this.url}/reauthenticate`,{headers:this.headers,jwt:t.access_token});return{data:{user:null,session:null},error:i}})}catch(e){if(p(e))return{data:{user:null,session:null},error:e};throw e}}async resend(e){try{let t=`${this.url}/resend`;if("email"in e){let{email:r,type:i,options:n}=e,{error:o}=await g(this.fetch,"POST",t,{headers:this.headers,body:{email:r,type:i,gotrue_meta_security:{captcha_token:n?.captchaToken}},redirectTo:n?.emailRedirectTo});return{data:{user:null,session:null},error:o}}else if("phone"in e){let{phone:r,type:i,options:n}=e,{data:o,error:a}=await g(this.fetch,"POST",t,{headers:this.headers,body:{phone:r,type:i,gotrue_meta_security:{captcha_token:n?.captchaToken}}});return{data:{user:null,session:null,messageId:o?.message_id},error:a}}throw new W("You must provide either an email or phone number and a type")}catch(t){if(p(t))return{data:{user:null,session:null},error:t};throw t}}async getSession(){return await this.initializePromise,await this._acquireLock(-1,async()=>this._useSession(async t=>t))}async _acquireLock(e,t){this._debug("#_acquireLock","begin",e);try{if(this.lockAcquired){let r=this.pendingInLock.length?this.pendingInLock[this.pendingInLock.length-1]:Promise.resolve(),i=(async()=>(await r,await t()))();return this.pendingInLock.push((async()=>{try{await i}catch{}})()),i}return await this.lock(`lock:${this.storageKey}`,e,async()=>{this._debug("#_acquireLock","lock acquired for storage key",this.storageKey);try{this.lockAcquired=!0;let r=t();for(this.pendingInLock.push((async()=>{try{await r}catch{}})()),await r;this.pendingInLock.length;){let i=[...this.pendingInLock];await Promise.all(i),this.pendingInLock.splice(0,i.length)}return await r}finally{this._debug("#_acquireLock","lock released for storage key",this.storageKey),this.lockAcquired=!1}})}finally{this._debug("#_acquireLock","end")}}async _useSession(e){this._debug("#_useSession","begin");try{let t=await this.__loadSession();return await e(t)}finally{this._debug("#_useSession","end")}}async __loadSession(){this._debug("#__loadSession()","begin"),this.lockAcquired||this._debug("#__loadSession()","used outside of an acquired lock!",new Error().stack);try{let e=null,t=await $e(this.storage,this.storageKey);if(this._debug("#getSession()","session from storage",t),t!==null&&(this._isValidSession(t)?e=t:(this._debug("#getSession()","session from storage is not valid"),await this._removeSession())),!e)return{data:{session:null},error:null};let r=e.expires_at?e.expires_at*1e3-Date.now()<et:!1;if(this._debug("#__loadSession()",`session has${r?"":" not"} expired`,"expires_at",e.expires_at),!r){if(this.storage.isServer){let o=this.suppressGetSessionWarning;e=new Proxy(e,{get:(l,h,c)=>(!o&&h==="user"&&(console.warn("Using the user object as returned from supabase.auth.getSession() or from some supabase.auth.onAuthStateChange() events could be insecure! This value comes directly from the storage medium (usually cookies on the server) and may not be authentic. Use supabase.auth.getUser() instead which authenticates the data by contacting the Supabase Auth server."),o=!0,this.suppressGetSessionWarning=!0),Reflect.get(l,h,c))})}return{data:{session:e},error:null}}let{session:i,error:n}=await this._callRefreshToken(e.refresh_token);return n?{data:{session:null},error:n}:{data:{session:i},error:null}}finally{this._debug("#__loadSession()","end")}}async getUser(e){return e?await this._getUser(e):(await this.initializePromise,await this._acquireLock(-1,async()=>await this._getUser()))}async _getUser(e){try{return e?await g(this.fetch,"GET",`${this.url}/user`,{headers:this.headers,jwt:e,xform:L}):await this._useSession(async t=>{var r,i,n;let{data:o,error:a}=t;if(a)throw a;return!(!((r=o.session)===null||r===void 0)&&r.access_token)&&!this.hasCustomAuthorizationHeader?{data:{user:null},error:new E}:await g(this.fetch,"GET",`${this.url}/user`,{headers:this.headers,jwt:(n=(i=o.session)===null||i===void 0?void 0:i.access_token)!==null&&n!==void 0?n:void 0,xform:L})})}catch(t){if(p(t))return Sr(t)&&(await this._removeSession(),await Ie(this.storage,`${this.storageKey}-code-verifier`)),{data:{user:null},error:t};throw t}}async updateUser(e,t={}){return await this.initializePromise,await this._acquireLock(-1,async()=>await this._updateUser(e,t))}async _updateUser(e,t={}){try{return await this._useSession(async r=>{let{data:i,error:n}=r;if(n)throw n;if(!i.session)throw new E;let o=i.session,a=null,l=null;this.flowType==="pkce"&&e.email!=null&&([a,l]=await X(this.storage,this.storageKey));let{data:h,error:c}=await g(this.fetch,"PUT",`${this.url}/user`,{headers:this.headers,redirectTo:t?.emailRedirectTo,body:Object.assign(Object.assign({},e),{code_challenge:a,code_challenge_method:l}),jwt:o.access_token,xform:L});if(c)throw c;return o.user=h.user,await this._saveSession(o),await this._notifyAllSubscribers("USER_UPDATED",o),{data:{user:o.user},error:null}})}catch(r){if(p(r))return{data:{user:null},error:r};throw r}}async setSession(e){return await this.initializePromise,await this._acquireLock(-1,async()=>await this._setSession(e))}async _setSession(e){try{if(!e.access_token||!e.refresh_token)throw new E;let t=Date.now()/1e3,r=t,i=!0,n=null,{payload:o}=it(e.access_token);if(o.exp&&(r=o.exp,i=r<=t),i){let{session:a,error:l}=await this._callRefreshToken(e.refresh_token);if(l)return{data:{user:null,session:null},error:l};if(!a)return{data:{user:null,session:null},error:null};n=a}else{let{data:a,error:l}=await this._getUser(e.access_token);if(l)throw l;n={access_token:e.access_token,refresh_token:e.refresh_token,user:a.user,token_type:"bearer",expires_in:r-t,expires_at:r},await this._saveSession(n),await this._notifyAllSubscribers("SIGNED_IN",n)}return{data:{user:n.user,session:n},error:null}}catch(t){if(p(t))return{data:{session:null,user:null},error:t};throw t}}async refreshSession(e){return await this.initializePromise,await this._acquireLock(-1,async()=>await this._refreshSession(e))}async _refreshSession(e){try{return await this._useSession(async t=>{var r;if(!e){let{data:o,error:a}=t;if(a)throw a;e=(r=o.session)!==null&&r!==void 0?r:void 0}if(!e?.refresh_token)throw new E;let{session:i,error:n}=await this._callRefreshToken(e.refresh_token);return n?{data:{user:null,session:null},error:n}:i?{data:{user:i.user,session:i},error:null}:{data:{user:null,session:null},error:null}})}catch(t){if(p(t))return{data:{user:null,session:null},error:t};throw t}}async _getSessionFromURL(e,t){try{if(!R())throw new Q("No browser detected.");if(e.error||e.error_description||e.error_code)throw new Q(e.error_description||"Error in URL with unspecified error_description",{error:e.error||"unspecified_error",code:e.error_code||"unspecified_code"});switch(t){case"implicit":if(this.flowType==="pkce")throw new je("Not a valid PKCE flow url.");break;case"pkce":if(this.flowType==="implicit")throw new Q("Not a valid implicit grant flow url.");break;default:}if(t==="pkce"){if(this._debug("#_initialize()","begin","is PKCE flow",!0),!e.code)throw new je("No code detected.");let{data:U,error:j}=await this._exchangeCodeForSession(e.code);if(j)throw j;let A=new URL(window.location.href);return A.searchParams.delete("code"),window.history.replaceState(window.history.state,"",A.toString()),{data:{session:U.session,redirectType:null},error:null}}let{provider_token:r,provider_refresh_token:i,access_token:n,refresh_token:o,expires_in:a,expires_at:l,token_type:h}=e;if(!n||!a||!o||!h)throw new Q("No session defined in URL");let c=Math.round(Date.now()/1e3),u=parseInt(a),d=c+u;l&&(d=parseInt(l));let f=d-c;f*1e3<=V&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL expires in ${f}s, should have been closer to ${u}s`);let _=d-u;c-_>=120?console.warn("@supabase/gotrue-js: Session as retrieved from URL was issued over 120s ago, URL could be stale",_,d,c):c-_<0&&console.warn("@supabase/gotrue-js: Session as retrieved from URL was issued in the future? Check the device clock for skew",_,d,c);let{data:v,error:m}=await this._getUser(n);if(m)throw m;let k={provider_token:r,provider_refresh_token:i,access_token:n,expires_in:u,expires_at:d,refresh_token:o,token_type:h,user:v.user};return window.location.hash="",this._debug("#_getSessionFromURL()","clearing window.location.hash"),{data:{session:k,redirectType:e.type},error:null}}catch(r){if(p(r))return{data:{session:null,redirectType:null},error:r};throw r}}_isImplicitGrantCallback(e){return!!(e.access_token||e.error_description)}async _isPKCECallback(e){let t=await $e(this.storage,`${this.storageKey}-code-verifier`);return!!(e.code&&t)}async signOut(e={scope:"global"}){return await this.initializePromise,await this._acquireLock(-1,async()=>await this._signOut(e))}async _signOut({scope:e}={scope:"global"}){return await this._useSession(async t=>{var r;let{data:i,error:n}=t;if(n)return{error:n};let o=(r=i.session)===null||r===void 0?void 0:r.access_token;if(o){let{error:a}=await this.admin.signOut(o,e);if(a&&!(xr(a)&&(a.status===404||a.status===401||a.status===403)))return{error:a}}return e!=="others"&&(await this._removeSession(),await Ie(this.storage,`${this.storageKey}-code-verifier`)),{error:null}})}onAuthStateChange(e){let t=Cr(),r={id:t,callback:e,unsubscribe:()=>{this._debug("#unsubscribe()","state change callback with id removed",t),this.stateChangeEmitters.delete(t)}};return this._debug("#onAuthStateChange()","registered callback with id",t),this.stateChangeEmitters.set(t,r),(async()=>(await this.initializePromise,await this._acquireLock(-1,async()=>{this._emitInitialSession(t)})))(),{data:{subscription:r}}}async _emitInitialSession(e){return await this._useSession(async t=>{var r,i;try{let{data:{session:n},error:o}=t;if(o)throw o;await((r=this.stateChangeEmitters.get(e))===null||r===void 0?void 0:r.callback("INITIAL_SESSION",n)),this._debug("INITIAL_SESSION","callback id",e,"session",n)}catch(n){await((i=this.stateChangeEmitters.get(e))===null||i===void 0?void 0:i.callback("INITIAL_SESSION",null)),this._debug("INITIAL_SESSION","callback id",e,"error",n),console.error(n)}})}async resetPasswordForEmail(e,t={}){let r=null,i=null;this.flowType==="pkce"&&([r,i]=await X(this.storage,this.storageKey,!0));try{return await g(this.fetch,"POST",`${this.url}/recover`,{body:{email:e,code_challenge:r,code_challenge_method:i,gotrue_meta_security:{captcha_token:t.captchaToken}},headers:this.headers,redirectTo:t.redirectTo})}catch(n){if(p(n))return{data:null,error:n};throw n}}async getUserIdentities(){var e;try{let{data:t,error:r}=await this.getUser();if(r)throw r;return{data:{identities:(e=t.user.identities)!==null&&e!==void 0?e:[]},error:null}}catch(t){if(p(t))return{data:null,error:t};throw t}}async linkIdentity(e){var t;try{let{data:r,error:i}=await this._useSession(async n=>{var o,a,l,h,c;let{data:u,error:d}=n;if(d)throw d;let f=await this._getUrlForProvider(`${this.url}/user/identities/authorize`,e.provider,{redirectTo:(o=e.options)===null||o===void 0?void 0:o.redirectTo,scopes:(a=e.options)===null||a===void 0?void 0:a.scopes,queryParams:(l=e.options)===null||l===void 0?void 0:l.queryParams,skipBrowserRedirect:!0});return await g(this.fetch,"GET",f,{headers:this.headers,jwt:(c=(h=u.session)===null||h===void 0?void 0:h.access_token)!==null&&c!==void 0?c:void 0})});if(i)throw i;return R()&&!(!((t=e.options)===null||t===void 0)&&t.skipBrowserRedirect)&&window.location.assign(r?.url),{data:{provider:e.provider,url:r?.url},error:null}}catch(r){if(p(r))return{data:{provider:e.provider,url:null},error:r};throw r}}async unlinkIdentity(e){try{return await this._useSession(async t=>{var r,i;let{data:n,error:o}=t;if(o)throw o;return await g(this.fetch,"DELETE",`${this.url}/user/identities/${e.identity_id}`,{headers:this.headers,jwt:(i=(r=n.session)===null||r===void 0?void 0:r.access_token)!==null&&i!==void 0?i:void 0})})}catch(t){if(p(t))return{data:null,error:t};throw t}}async _refreshAccessToken(e){let t=`#_refreshAccessToken(${e.substring(0,5)}...)`;this._debug(t,"begin");try{let r=Date.now();return await Ur(async i=>(i>0&&await Lr(200*Math.pow(2,i-1)),this._debug(t,"refreshing attempt",i),await g(this.fetch,"POST",`${this.url}/token?grant_type=refresh_token`,{body:{refresh_token:e},headers:this.headers,xform:N})),(i,n)=>{let o=200*Math.pow(2,i);return n&&rt(n)&&Date.now()+o-r<V})}catch(r){if(this._debug(t,"error",r),p(r))return{data:{session:null,user:null},error:r};throw r}finally{this._debug(t,"end")}}_isValidSession(e){return typeof e=="object"&&e!==null&&"access_token"in e&&"refresh_token"in e&&"expires_at"in e}async _handleProviderSignIn(e,t){let r=await this._getUrlForProvider(`${this.url}/authorize`,e,{redirectTo:t.redirectTo,scopes:t.scopes,queryParams:t.queryParams});return this._debug("#_handleProviderSignIn()","provider",e,"options",t,"url",r),R()&&!t.skipBrowserRedirect&&window.location.assign(r),{data:{provider:e,url:r},error:null}}async _recoverAndRefresh(){var e;let t="#_recoverAndRefresh()";this._debug(t,"begin");try{let r=await $e(this.storage,this.storageKey);if(this._debug(t,"session from storage",r),!this._isValidSession(r)){this._debug(t,"session is not valid"),r!==null&&await this._removeSession();return}let i=((e=r.expires_at)!==null&&e!==void 0?e:1/0)*1e3-Date.now()<et;if(this._debug(t,`session has${i?"":" not"} expired with margin of ${et}s`),i){if(this.autoRefreshToken&&r.refresh_token){let{error:n}=await this._callRefreshToken(r.refresh_token);n&&(console.error(n),rt(n)||(this._debug(t,"refresh failed with a non-retryable error, removing the session",n),await this._removeSession()))}}else await this._notifyAllSubscribers("SIGNED_IN",r)}catch(r){this._debug(t,"error",r),console.error(r);return}finally{this._debug(t,"end")}}async _callRefreshToken(e){var t,r;if(!e)throw new E;if(this.refreshingDeferred)return this.refreshingDeferred.promise;let i=`#_callRefreshToken(${e.substring(0,5)}...)`;this._debug(i,"begin");try{this.refreshingDeferred=new Ce;let{data:n,error:o}=await this._refreshAccessToken(e);if(o)throw o;if(!n.session)throw new E;await this._saveSession(n.session),await this._notifyAllSubscribers("TOKEN_REFRESHED",n.session);let a={session:n.session,error:null};return this.refreshingDeferred.resolve(a),a}catch(n){if(this._debug(i,"error",n),p(n)){let o={session:null,error:n};return rt(n)||await this._removeSession(),(t=this.refreshingDeferred)===null||t===void 0||t.resolve(o),o}throw(r=this.refreshingDeferred)===null||r===void 0||r.reject(n),n}finally{this.refreshingDeferred=null,this._debug(i,"end")}}async _notifyAllSubscribers(e,t,r=!0){let i=`#_notifyAllSubscribers(${e})`;this._debug(i,"begin",t,`broadcast = ${r}`);try{this.broadcastChannel&&r&&this.broadcastChannel.postMessage({event:e,session:t});let n=[],o=Array.from(this.stateChangeEmitters.values()).map(async a=>{try{await a.callback(e,t)}catch(l){n.push(l)}});if(await Promise.all(o),n.length>0){for(let a=0;a<n.length;a+=1)console.error(n[a]);throw n[0]}}finally{this._debug(i,"end")}}async _saveSession(e){this._debug("#_saveSession()",e),this.suppressGetSessionWarning=!0,await Rt(this.storage,this.storageKey,e)}async _removeSession(){this._debug("#_removeSession()"),await Ie(this.storage,this.storageKey),await this._notifyAllSubscribers("SIGNED_OUT",null)}_removeVisibilityChangedCallback(){this._debug("#_removeVisibilityChangedCallback()");let e=this.visibilityChangedCallback;this.visibilityChangedCallback=null;try{e&&R()&&window?.removeEventListener&&window.removeEventListener("visibilitychange",e)}catch(t){console.error("removing visibilitychange callback failed",t)}}async _startAutoRefresh(){await this._stopAutoRefresh(),this._debug("#_startAutoRefresh()");let e=setInterval(()=>this._autoRefreshTokenTick(),V);this.autoRefreshTicker=e,e&&typeof e=="object"&&typeof e.unref=="function"?e.unref():typeof Deno<"u"&&typeof Deno.unrefTimer=="function"&&Deno.unrefTimer(e),setTimeout(async()=>{await this.initializePromise,await this._autoRefreshTokenTick()},0)}async _stopAutoRefresh(){this._debug("#_stopAutoRefresh()");let e=this.autoRefreshTicker;this.autoRefreshTicker=null,e&&clearInterval(e)}async startAutoRefresh(){this._removeVisibilityChangedCallback(),await this._startAutoRefresh()}async stopAutoRefresh(){this._removeVisibilityChangedCallback(),await this._stopAutoRefresh()}async _autoRefreshTokenTick(){this._debug("#_autoRefreshTokenTick()","begin");try{await this._acquireLock(0,async()=>{try{let e=Date.now();try{return await this._useSession(async t=>{let{data:{session:r}}=t;if(!r||!r.refresh_token||!r.expires_at){this._debug("#_autoRefreshTokenTick()","no session");return}let i=Math.floor((r.expires_at*1e3-e)/V);this._debug("#_autoRefreshTokenTick()",`access token expires in ${i} ticks, a tick lasts ${V}ms, refresh threshold is ${Ze} ticks`),i<=Ze&&await this._callRefreshToken(r.refresh_token)})}catch(t){console.error("Auto refresh tick failed with error. This is likely a transient error.",t)}}finally{this._debug("#_autoRefreshTokenTick()","end")}})}catch(e){if(e.isAcquireTimeout||e instanceof Le)this._debug("auto refresh token tick lock not available");else throw e}}async _handleVisibilityChange(){if(this._debug("#_handleVisibilityChange()"),!R()||!window?.addEventListener)return this.autoRefreshToken&&this.startAutoRefresh(),!1;try{this.visibilityChangedCallback=async()=>await this._onVisibilityChanged(!1),window?.addEventListener("visibilitychange",this.visibilityChangedCallback),await this._onVisibilityChanged(!0)}catch(e){console.error("_handleVisibilityChange",e)}}async _onVisibilityChanged(e){let t=`#_onVisibilityChanged(${e})`;this._debug(t,"visibilityState",document.visibilityState),document.visibilityState==="visible"?(this.autoRefreshToken&&this._startAutoRefresh(),e||(await this.initializePromise,await this._acquireLock(-1,async()=>{if(document.visibilityState!=="visible"){this._debug(t,"acquired the lock to recover the session, but the browser visibilityState is no longer visible, aborting");return}await this._recoverAndRefresh()}))):document.visibilityState==="hidden"&&this.autoRefreshToken&&this._stopAutoRefresh()}async _getUrlForProvider(e,t,r){let i=[`provider=${encodeURIComponent(t)}`];if(r?.redirectTo&&i.push(`redirect_to=${encodeURIComponent(r.redirectTo)}`),r?.scopes&&i.push(`scopes=${encodeURIComponent(r.scopes)}`),this.flowType==="pkce"){let[n,o]=await X(this.storage,this.storageKey),a=new URLSearchParams({code_challenge:`${encodeURIComponent(n)}`,code_challenge_method:`${encodeURIComponent(o)}`});i.push(a.toString())}if(r?.queryParams){let n=new URLSearchParams(r.queryParams);i.push(n.toString())}return r?.skipBrowserRedirect&&i.push(`skip_http_redirect=${r.skipBrowserRedirect}`),`${e}?${i.join("&")}`}async _unenroll(e){try{return await this._useSession(async t=>{var r;let{data:i,error:n}=t;return n?{data:null,error:n}:await g(this.fetch,"DELETE",`${this.url}/factors/${e.factorId}`,{headers:this.headers,jwt:(r=i?.session)===null||r===void 0?void 0:r.access_token})})}catch(t){if(p(t))return{data:null,error:t};throw t}}async _enroll(e){try{return await this._useSession(async t=>{var r,i;let{data:n,error:o}=t;if(o)return{data:null,error:o};let a=Object.assign({friendly_name:e.friendlyName,factor_type:e.factorType},e.factorType==="phone"?{phone:e.phone}:{issuer:e.issuer}),{data:l,error:h}=await g(this.fetch,"POST",`${this.url}/factors`,{body:a,headers:this.headers,jwt:(r=n?.session)===null||r===void 0?void 0:r.access_token});return h?{data:null,error:h}:(e.factorType==="totp"&&(!((i=l?.totp)===null||i===void 0)&&i.qr_code)&&(l.totp.qr_code=`data:image/svg+xml;utf-8,${l.totp.qr_code}`),{data:l,error:null})})}catch(t){if(p(t))return{data:null,error:t};throw t}}async _verify(e){return this._acquireLock(-1,async()=>{try{return await this._useSession(async t=>{var r;let{data:i,error:n}=t;if(n)return{data:null,error:n};let{data:o,error:a}=await g(this.fetch,"POST",`${this.url}/factors/${e.factorId}/verify`,{body:{code:e.code,challenge_id:e.challengeId},headers:this.headers,jwt:(r=i?.session)===null||r===void 0?void 0:r.access_token});return a?{data:null,error:a}:(await this._saveSession(Object.assign({expires_at:Math.round(Date.now()/1e3)+o.expires_in},o)),await this._notifyAllSubscribers("MFA_CHALLENGE_VERIFIED",o),{data:o,error:a})})}catch(t){if(p(t))return{data:null,error:t};throw t}})}async _challenge(e){return this._acquireLock(-1,async()=>{try{return await this._useSession(async t=>{var r;let{data:i,error:n}=t;return n?{data:null,error:n}:await g(this.fetch,"POST",`${this.url}/factors/${e.factorId}/challenge`,{body:{channel:e.channel},headers:this.headers,jwt:(r=i?.session)===null||r===void 0?void 0:r.access_token})})}catch(t){if(p(t))return{data:null,error:t};throw t}})}async _challengeAndVerify(e){let{data:t,error:r}=await this._challenge({factorId:e.factorId});return r?{data:null,error:r}:await this._verify({factorId:e.factorId,challengeId:t.id,code:e.code})}async _listFactors(){let{data:{user:e},error:t}=await this.getUser();if(t)return{data:null,error:t};let r=e?.factors||[],i=r.filter(o=>o.factor_type==="totp"&&o.status==="verified"),n=r.filter(o=>o.factor_type==="phone"&&o.status==="verified");return{data:{all:r,totp:i,phone:n},error:null}}async _getAuthenticatorAssuranceLevel(){return this._acquireLock(-1,async()=>await this._useSession(async e=>{var t,r;let{data:{session:i},error:n}=e;if(n)return{data:null,error:n};if(!i)return{data:{currentLevel:null,nextLevel:null,currentAuthenticationMethods:[]},error:null};let{payload:o}=it(i.access_token),a=null;o.aal&&(a=o.aal);let l=a;((r=(t=i.user.factors)===null||t===void 0?void 0:t.filter(u=>u.status==="verified"))!==null&&r!==void 0?r:[]).length>0&&(l="aal2");let c=o.amr||[];return{data:{currentLevel:a,nextLevel:l,currentAuthenticationMethods:c},error:null}}))}async fetchJwk(e,t={keys:[]}){let r=t.keys.find(o=>o.kid===e);if(r||(r=this.jwks.keys.find(o=>o.kid===e),r&&this.jwks_cached_at+kr>Date.now()))return r;let{data:i,error:n}=await g(this.fetch,"GET",`${this.url}/.well-known/jwks.json`,{headers:this.headers});if(n)throw n;if(!i.keys||i.keys.length===0)throw new D("JWKS is empty");if(this.jwks=i,this.jwks_cached_at=Date.now(),r=i.keys.find(o=>o.kid===e),!r)throw new D("No matching signing key found in JWKS");return r}async getClaims(e,t={keys:[]}){try{let r=e;if(!r){let{data:f,error:_}=await this.getSession();if(_||!f.session)return{data:null,error:_};r=f.session.access_token}let{header:i,payload:n,signature:o,raw:{header:a,payload:l}}=it(r);if(Nr(n.exp),!i.kid||i.alg==="HS256"||!("crypto"in globalThis&&"subtle"in globalThis.crypto)){let{error:f}=await this.getUser(r);if(f)throw f;return{data:{claims:n,header:i,signature:o},error:null}}let h=qr(i.alg),c=await this.fetchJwk(i.kid,t),u=await crypto.subtle.importKey("jwk",c,h,!0,["verify"]);if(!await crypto.subtle.verify(h,u,o,jr(`${a}.${l}`)))throw new D("Invalid JWT signature");return{data:{claims:n,header:i,signature:o},error:null}}catch(r){if(p(r))return{data:null,error:r};throw r}}};re.nextInstanceID=0;var ei=re,$t=ei;var ot=class extends $t{constructor(e){super(e)}};var ti=function(s,e,t,r){function i(n){return n instanceof t?n:new t(function(o){o(n)})}return new(t||(t=Promise))(function(n,o){function a(c){try{h(r.next(c))}catch(u){o(u)}}function l(c){try{h(r.throw(c))}catch(u){o(u)}}function h(c){c.done?n(c.value):i(c.value).then(a,l)}h((r=r.apply(s,e||[])).next())})},Ue=class{constructor(e,t,r){var i,n,o;if(this.supabaseUrl=e,this.supabaseKey=t,!e)throw new Error("supabaseUrl is required.");if(!t)throw new Error("supabaseKey is required.");let a=_r(e);this.realtimeUrl=`${a}/realtime/v1`.replace(/^http/i,"ws"),this.authUrl=`${a}/auth/v1`,this.storageUrl=`${a}/storage/v1`,this.functionsUrl=`${a}/functions/v1`;let l=`sb-${new URL(this.authUrl).hostname.split(".")[0]}-auth-token`,h={db:dr,realtime:pr,auth:Object.assign(Object.assign({},fr),{storageKey:l}),global:ur},c=mr(r??{},h);this.storageKey=(i=c.auth.storageKey)!==null&&i!==void 0?i:"",this.headers=(n=c.global.headers)!==null&&n!==void 0?n:{},c.accessToken?(this.accessToken=c.accessToken,this.auth=new Proxy({},{get:(u,d)=>{throw new Error(`@supabase/supabase-js: Supabase Client is configured with the accessToken option, accessing supabase.auth.${String(d)} is not possible`)}})):this.auth=this._initSupabaseAuthClient((o=c.auth)!==null&&o!==void 0?o:{},this.headers,c.global.fetch),this.fetch=gr(t,this._getAccessToken.bind(this),c.global.fetch),this.realtime=this._initRealtimeClient(Object.assign({headers:this.headers,accessToken:this._getAccessToken.bind(this)},c.realtime)),this.rest=new Qt(`${a}/rest/v1`,{headers:this.headers,schema:c.db.schema,fetch:this.fetch}),c.accessToken||this._listenForAuthEvents()}get functions(){return new ge(this.functionsUrl,{headers:this.headers,customFetch:this.fetch})}get storage(){return new Ee(this.storageUrl,this.headers,this.fetch)}from(e){return this.rest.from(e)}schema(e){return this.rest.schema(e)}rpc(e,t={},r={}){return this.rest.rpc(e,t,r)}channel(e,t={config:{}}){return this.realtime.channel(e,t)}getChannels(){return this.realtime.getChannels()}removeChannel(e){return this.realtime.removeChannel(e)}removeAllChannels(){return this.realtime.removeAllChannels()}_getAccessToken(){var e,t;return ti(this,void 0,void 0,function*(){if(this.accessToken)return yield this.accessToken();let{data:r}=yield this.auth.getSession();return(t=(e=r.session)===null||e===void 0?void 0:e.access_token)!==null&&t!==void 0?t:null})}_initSupabaseAuthClient({autoRefreshToken:e,persistSession:t,detectSessionInUrl:r,storage:i,storageKey:n,flowType:o,lock:a,debug:l},h,c){let u={Authorization:`Bearer ${this.supabaseKey}`,apikey:`${this.supabaseKey}`};return new ot({url:this.authUrl,headers:Object.assign(Object.assign({},u),h),storageKey:n,autoRefreshToken:e,persistSession:t,detectSessionInUrl:r,storage:i,flowType:o,lock:a,debug:l,fetch:c,hasCustomAuthorizationHeader:"Authorization"in this.headers})}_initRealtimeClient(e){return new ae(this.realtimeUrl,Object.assign(Object.assign({},e),{params:Object.assign({apikey:this.supabaseKey},e?.params)}))}_listenForAuthEvents(){return this.auth.onAuthStateChange((t,r)=>{this._handleTokenChanged(t,"CLIENT",r?.access_token)})}_handleTokenChanged(e,t,r){(e==="TOKEN_REFRESHED"||e==="SIGNED_IN")&&this.changedAccessToken!==r?this.changedAccessToken=r:e==="SIGNED_OUT"&&(this.realtime.setAuth(),t=="STORAGE"&&this.auth.signOut(),this.changedAccessToken=void 0)}};var Kr=(s,e,t)=>new Ue(s,e,t);window.supabase={createClient:Kr};})();
 </script>
 <script>
-const configured=!!(SUPABASE_URL.trim()&&SUPABASE_ANON_KEY.trim()&&LOGIN_EMAIL.trim());const $=s=>document.querySelector(s),categories=['전체','포타','회지','기타'];let token='',reviews=[],active='전체',editingId=null,posts=[],editingPostId=null,keptImages=[],newImages=[],previewUrls=[];function el(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!=null)e.textContent=value;return e}
-async function showApp(email){await identify();$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#logout').classList.toggle('hidden',!configured);ensureNick()}
-function fixedNick(){return localStorage.getItem('wsmh.fixedNick.v1')||''}
-function ensureNick(){
- const n=fixedNick(),d=$('#chooseNick');
- if(!n){$('#firstNick').value=localStorage.foxNick||'';if(!d.open)d.showModal();return}
- d.close();$('#user').textContent=n;
- for(const id of ['chatNick','cmtNick','nickname','postNickname'])$('#'+id).value=n;
- $('#chatLog').replaceChildren(...chatMsgs.map(chatEl))
+const configured=!!(SUPABASE_URL.trim()&&SUPABASE_ANON_KEY.trim());const $=s=>document.querySelector(s),categories=['전체','포타','회지','기타'];let token='',reviews=[],active='전체',editingId=null,posts=[],editingPostId=null,keptImages=[],newImages=[],previewUrls=[];function el(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!=null)e.textContent=value;return e}
+let member='',memberUID='',role='',lastCard=null,roster=[],accountID='';
+const loginName=()=>$('#loginId').value.trim().toLowerCase();
+const validID=x=>/^[a-z0-9_]{2,20}$/.test(x);
+const mailbox=id=>MAILPREFIX+id+'@gmail.com';
+function fixedNick(){return member}
+function own(r){return !!memberUID&&r.owner_id===memberUID}
+function rpc(name,args={}){return request('/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)})}
+async function showApp(user){
+ const m=await rpc('fox_me');
+ if(!m||m.uid!==user?.id)throw Error('등록되지 않았거나 이용이 정지된 계정입니다.');
+ member=m.nickname;memberUID=m.uid;role=m.role;accountID=m.login;roster=await rpc('fox_list');
+ localStorage.setItem('fox.lastID',accountID);
+ $('#user').textContent=member+(role==='master'?' · 관리':'');
+ for(const id of ['chatNick','cmtNick','nickname','postNickname'])$('#'+id).value=member;
+ $('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#logout').classList.remove('hidden')
 }
-$('#chooseNick').oncancel=e=>e.preventDefault();
-$('#nickForm').onsubmit=e=>{
- e.preventDefault();const n=$('#firstNick').value.trim();
- if(!n){$('#nickError').textContent='별명을 입력해 주세요.';return}
- if(!fixedNick()&&!confirm('“'+n+'”으로 고정할까요? 저장 후 변경할 수 없어요.'))return;
- try{if(!fixedNick())localStorage.setItem('wsmh.fixedNick.v1',n);ensureNick()}catch{$('#nickError').textContent='브라우저의 사이트 데이터 저장을 허용해 주세요.'}
+$('#loginId').value=localStorage.getItem('fox.lastID')||'';
+$('#goJoin').onclick=()=>$('#register').showModal();
+$('#register').onclose=()=>{$('#joinForm').reset();$('#joinNote').textContent=''};
+$('#joinForm').onsubmit=async e=>{
+ e.preventDefault();const note=$('#joinNote'),id=$('#joinID').value.trim().toLowerCase(),nickname=$('#joinNick').value.trim(),pw=$('#joinPw').value,code=$('#joinCode').value.trim().toLowerCase();
+ if(!validID(id))return note.textContent='아이디는 영문 소문자·숫자·밑줄 2~20자예요.';
+ if(!/^[가-힣a-zA-Z0-9_]{1,16}$/.test(nickname))return note.textContent='별명은 한글·영문·숫자·밑줄 1~16자예요.';
+ if(!/^[0-9a-f]{32}$/.test(code))return note.textContent='초대코드 32자리를 확인해 주세요.';
+ if(pw.length<12||pw!==pw.trim()||pw!==$('#joinAgain').value)return note.textContent='비밀번호는 앞뒤 공백 없이 12자 이상으로 동일하게 입력해 주세요.';
+ $('#joinSubmit').disabled=true;note.textContent='가입 확인 중…';
+ try{
+ const d=await request('/auth/v1/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mailbox(id),password:pw,data:{club_id:id,club_nick:nickname,club_invite:code}})});
+ if(!d.access_token){note.textContent='가입 확인이 필요해요. 중복 아이디 또는 이메일 인증 설정을 마스터에게 확인해 주세요.';return}
+ $('#register').close();$('#loginId').value=id;$('#password').value=pw;$('#loginForm input[type=checkbox]').checked=false;$('#password').type='password';
+ const session={account:id,access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};
+ localStorage.setItem('fox.session4',JSON.stringify(session));token=d.access_token;$('#password').value='';
+ await showApp(d.user);await load();await loadBoard();boot()
+ }catch(err){
+ const msg=err.status===429?'잠시 뒤 다시 시도해 주세요.':err.code==='signup_disabled'?'현재 회원가입이 꺼져 있어요.':'초대코드, 중복 아이디·별명, 지정 별명을 확인해 주세요.';
+ if($('#register').open)note.textContent=msg;else{$('#loginNotice').textContent='가입 후 로그인 정보를 다시 확인해 주세요.';localStorage.removeItem('fox.session4');token='';showLogin()}
+ }finally{$('#joinSubmit').disabled=false}
 };
-window.addEventListener('storage',e=>{if(e.key==='wsmh.fixedNick.v1'&&token)ensureNick()});
+function actionBtn(text,fn){const b=el('button','tab',text);b.type='button';b.onclick=fn;return b}
+async function admin(op='list',args={}){
+ if(role!=='master')return;
+ const msg=$('#adminNote');msg.textContent='확인 중…';
+ try{
+ const d=await rpc('fox_admin',{op,args});msg.textContent=d.code?'발급 완료 · 복사해서 초대할 사람에게 보내세요.':'';
+ const people=$('#people'),codes=$('#codes');people.replaceChildren();codes.replaceChildren();
+ const date=v=>new Date(v).toLocaleDateString('ko-KR');
+ for(const p of d.people){
+ const row=el('div','adminRow'),locked=p.state!=='active';
+ row.append(el('strong','',p.nickname+' · '+p.login),el('p','',date(p.joined)+' 가입 · 초대 끝자리 '+p.via+' · '+(p.state==='removed'?'탈퇴':locked?'정지':p.role==='master'?'마스터':'회원')));
+ if(p.role==='member'&&p.state!=='removed'){
+ row.append(actionBtn(locked?'정지 해제':'이용 정지',()=>{if(confirm(p.nickname+' 회원의 상태를 변경할까요?'))admin(locked?'restore':'suspend',{uid:p.uid})}),actionBtn('탈퇴 처리',()=>{if(confirm(p.nickname+' 회원의 접근을 영구 종료할까요? 기존 글과 가입 기록은 남습니다.'))admin('remove',{uid:p.uid})}))
+ }
+ people.append(row)
+ }
+ for(const c of d.codes){
+ const row=el('div','adminRow'),active=!c.disabled&&c.used<c.capacity&&(!c.expires||Date.parse(c.expires)>Date.now());
+ row.append(el('code','',c.code),el('p','',c.used+' / '+c.capacity+'명 · '+(c.expires?date(c.expires)+'까지':'만료 없음')+(active?'':' · 종료')));
+ if(active)row.append(actionBtn('코드 복사',async()=>{try{await navigator.clipboard.writeText(c.code);msg.textContent='초대코드를 복사했어요.'}catch{prompt('초대코드',c.code)}}),actionBtn('폐기',()=>{if(confirm('이 코드로 더 이상 가입할 수 없게 할까요?'))admin('revoke',{code:c.code})}));
+ codes.append(row)
+ }
+ }catch(e){msg.textContent=e.message}
+}
+$('#user').onclick=()=>{if(role!=='master')return alert(member+' · '+accountID+' 계정으로 로그인 중입니다.');$('#control').showModal();admin()};
+$('#issueForm').onsubmit=async e=>{e.preventDefault();$('#issue').disabled=true;await admin('issue',{days:Number($('#days').value),limit:Number($('#capacity').value)});$('#issue').disabled=false};
+const scopes={all:'전체 회원',selected:'지정 회원',self:'나만 보기',original:'기존 두 멤버'};
+function audienceForm(kind,r){
+ const field=$('#'+kind+'Audience'),list=$('#'+kind+'People');
+ field.replaceChildren();list.replaceChildren();
+ for(const [k,label] of Object.entries(scopes)){if(k==='original'&&role==='member')continue;field.add(new Option(label,k))}
+ field.value=r?.audience||'all';field.disabled=r?.audience==='original';
+ function fill(){
+ list.replaceChildren();
+ for(const p of roster)if(p.uid!==memberUID){
+ const label=el('label'),c=el('input');c.type='checkbox';c.value=p.uid;c.checked=r?.recipients?.includes(p.uid)||false;label.append(c,document.createTextNode(p.nickname));list.append(label)
+ }
+ if(!list.children.length)list.textContent='선택 가능한 다른 회원이 없어요.'
+ }
+ fill();field.onchange=()=>list.hidden=field.value!=='selected';field.onchange();
+ rpc('fox_list').then(rows=>{roster=rows;for(const p of rows)if(p.uid!==memberUID&&![...list.querySelectorAll('input')].some(c=>c.value===p.uid)){if(!list.children.length)list.replaceChildren();const l=el('label'),c=el('input');c.type='checkbox';c.value=p.uid;l.append(c,document.createTextNode(p.nickname));list.append(l)}}).catch(()=>{})
+}
+function applyScope(payload,kind){
+ payload.audience=$('#'+kind+'Audience').value;
+ payload.recipients=payload.audience==='selected'?[...$('#'+kind+'People').querySelectorAll(':checked')].map(x=>x.value):[];
+ if(payload.audience==='selected'&&!payload.recipients.length)throw Error('공개할 회원을 선택해 주세요.');
+}
 function showLogin(){$('#app').classList.add('hidden');$('#logout').classList.add('hidden');$('#user').textContent='';$('#login').classList.remove('hidden')}
 async function request(path,opt={}){
  const dest=path.match(/^\/rest\/v1\/(reviews|board_posts|comments|chat_messages)(?:\?id=eq\.(\d+))?$/);
  if(dest&&['PATCH','POST','DELETE'].includes(opt.method)){
- if(!deviceKey)throw Error('작성자 설정을 확인해 주세요.');
- return request('/rest/v1/rpc/fox_write_v2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:dest[1],action:opt.method,item_id:dest[2]||null,body:JSON.parse(opt.body||'{}'),device_key:deviceKey})})
+ if(!memberUID)throw Error('다시 로그인해 주세요.');
+ return request('/rest/v1/rpc/fox_write_v4',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:dest[1],action:opt.method,item_id:dest[2]||null,body:JSON.parse(opt.body||'{}')})})
  }
- if(token&&!path.startsWith('/auth/v1/')&&JSON.parse(localStorage.getItem('readingSession')||'null')?.expiresAt<Date.now()+60000)await refreshSession();const headers={apikey:SUPABASE_ANON_KEY.trim(),...(token&&!path.startsWith('/auth/v1/token')?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})};const res=await fetch(SUPABASE_URL.trim().replace(/\/$/,'')+path,{...opt,headers});let data=null;try{data=await res.json()}catch{}if(!res.ok){const err=Error(data?.message||data?.msg||data?.error_description||data?.error||'요청에 실패했어요');err.status=res.status;err.code=data?.error_code||data?.code;throw err}return data}
-let renewing;function refreshSession(){return renewing??=renew().finally(()=>renewing=null)}async function renew(){const old=JSON.parse(localStorage.getItem('readingSession')||'null');if(!old?.refresh)throw Error('다시 로그인해 줘.');const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:old.refresh})});const next={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(next));token=next.access;if(sb)await sb.realtime.setAuth(token)}
-let deviceKey='',fingerprint='',lastCard=null;
-async function identify(){
- const slot='fox.author.v1';
- if(!localStorage.getItem(slot))localStorage.setItem(slot,hex(crypto.getRandomValues(new Uint8Array(32))));
- deviceKey=localStorage.getItem(slot);
- fingerprint=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(deviceKey))))
-}
-function hex(bytes){return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')}
-function own(r){return !!fingerprint&&r.author_hash===fingerprint}
+ if(token&&!path.startsWith('/auth/v1/')&&JSON.parse(localStorage.getItem('fox.session4')||'null')?.expiresAt<Date.now()+60000)await refreshSession();const headers={apikey:SUPABASE_ANON_KEY.trim(),...(token&&!path.startsWith('/auth/v1/token')?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})};const res=await fetch(SUPABASE_URL.trim().replace(/\/$/,'')+path,{...opt,headers});let data=null;try{data=await res.json()}catch{}if(!res.ok){const err=Error(data?.message||data?.msg||data?.error_description||data?.error||'요청에 실패했어요');err.status=res.status;err.code=data?.error_code||data?.code;throw err}return data}
+let renewing;function refreshSession(){return renewing??=renew().finally(()=>renewing=null)}async function renew(){const old=JSON.parse(localStorage.getItem('fox.session4')||'null');if(!old?.refresh)throw Error('다시 로그인해 줘.');const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:old.refresh})});const next={account:old.account,access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('fox.session4',JSON.stringify(next));token=next.access;if(sb)await sb.realtime.setAuth(token)}
 function hideReader(){
  $('#reader').classList.remove('open');imageKeys.clear();$('#readArea').replaceChildren();document.body.style.overflow='';
  if(lastCard?.isConnected)lastCard.focus({preventScroll:true})
@@ -556,7 +649,7 @@ function hideReader(){
 $('#reader').onclick=e=>{if(e.target===$('#reader'))hideReader()};
 $('#readerX').onclick=hideReader;
 window.addEventListener('keydown',e=>{
- if($('#deleteGate').open||$('#relink').open){if(e.key==='Escape')e.stopImmediatePropagation();return}if(e.key!=='Escape'||!$('#reader').classList.contains('open'))return;
+ if($('#deleteGate').open){if(e.key==='Escape')e.stopImmediatePropagation();return}if(e.key!=='Escape'||!$('#reader').classList.contains('open'))return;
  e.stopImmediatePropagation();if(cmtTarget)closeCmt();else hideReader()
 },true);
 const enc=new TextEncoder(),dec=new TextDecoder(),rand=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -575,7 +668,7 @@ async function cryptBytes(key,data,tag,open=false){
 }
 async function seal(ctx,obj,tag){return ctx.salt+'.'+b64(await cryptBytes(ctx.key,enc.encode(JSON.stringify(obj)),tag))}
 async function unseal(ctx,s,tag){return JSON.parse(dec.decode(await cryptBytes(ctx.key,un64(s.split('.')[1]),tag,true)))}
-function lockForm(type,r){
+function lockForm(type,r){audienceForm(type,r);
  const box=$('#'+type+'Lock'),row=$('#'+type+'Fields'),hint=$('#'+type+'Hint');
  draftLocks[type]=r?._lock||null;box.checked=box.disabled=!!r?._lock;
  for(const id of ['Pw','Again'])$('#'+type+id).value='';
@@ -591,7 +684,7 @@ async function lockFor(type){
  const salt=b64(rand(16));return {salt,key:await derive(pw,salt)}
 }
 const photosOf=r=>[...(r.images||[]).map(x=>imageEntry(x).path),...Array.from(r.content.matchAll(picPattern),m=>m[1])].filter(Boolean);
-async function protectPayload(payload,ctx,kind){
+async function protectPayload(payload,ctx,kind){applyScope(payload,kind);payload.media=photosOf(payload);
  if(!ctx)return;
  const obj={content:payload.content,images:payload.images||[],work_url:payload.work_url||null};
  for(const path of new Set(photosOf(obj))){
@@ -601,7 +694,7 @@ async function protectPayload(payload,ctx,kind){
  obj.content=obj.content.replaceAll('[pic:'+path,'[pic:'+encryptedPath);
  for(const p of obj.images)if(p.path===path)p.path=encryptedPath
  }
- payload.sealed=await seal(ctx,obj,kind);payload.content=lockLabel;
+ payload.media=photosOf(obj);payload.sealed=await seal(ctx,obj,kind);payload.content=lockLabel;
  if(kind==='post')payload.images=[];else payload.work_url=null
 }
 async function storePhoto(file,ctx){
@@ -633,6 +726,7 @@ function showReader(r,isPost,node){if(r.sealed&&!r._lock)return lockedReader(r,i
  const main=$('#readArea'),body=el('div','body'),tools=el('div','card-foot'),name=isPost?r.title:r.book_title;
  main.replaceChildren(el('h2','',name),el('p','meta',(isPost?'':r.book_author+' · ')+r.nickname+' · '+new Date(r.created_at).toLocaleDateString('ko-KR')));
  $('#readKind').textContent=isPost?'게시판':r.source+'　'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+ $('#readKind').textContent+='  ·  '+(scopes[r.audience]||'기존 두 멤버');
  if(isPost){
  postView(body,r);
  main.append(body)
@@ -642,7 +736,7 @@ function showReader(r,isPost,node){if(r.sealed&&!r._lock)return lockedReader(r,i
  if(!isPost&&/^https:\/\//i.test(r.work_url||'')){const a=el('a','','작품 링크 ↗');a.href=r.work_url;a.target='_blank';a.rel='noopener noreferrer';tools.append(a)}
  const type=isPost?'post':'review';
  tools.append(cmtBtn(type,r));
- if(own(r)){
+ if(own(r)||role==='master'){
  const edit=el('button','cmt-btn','수정'),del=el('button','cmt-btn','삭제');
  edit.onclick=()=>{hideReader();if(r._lock)for(const p of photosOf(r))imageKeys.set(p,r._lock);isPost?openBoard(r):openEdit(r)};
  del.onclick=async()=>{
@@ -654,70 +748,34 @@ function showReader(r,isPost,node){if(r.sealed&&!r._lock)return lockedReader(r,i
  if(!ok||!del.isConnected||!token)return;
  del.disabled=true;try{await request('/rest/v1/'+(isPost?'board_posts':'reviews')+'?id=eq.'+r.id,{method:'DELETE'});hideReader();await (isPost?loadBoard():load())}
  catch(e){alert(e.message);del.disabled=false}
- };tools.append(edit,del)
- }else if(!r.author_hash||r.nickname.trim()===fixedNick().trim()){
- const link=el('button','cmt-btn',r.author_hash?'작성자 키 확인':'내 글 연결');
- link.onclick=()=>connectPost(r,isPost);tools.append(link)
+ };if(own(r))tools.append(edit);tools.append(del)
  }
  main.append(tools);$('#reader').classList.add('open');document.body.style.overflow='hidden';$('#reader .modal').scrollTop=0;$('#readerX').focus({preventScroll:true})
 }
-function connectPost(r,isPost){
- const d=$('#relink'),old=r.author_hash,field=$('#singleSql'),tbl=isPost?'board_posts':'reviews';
- if(!/^\d+$/.test(String(r.id))||!(/^[0-9a-f]{64}$/).test(fingerprint)||(old&&!/^[0-9a-f]{64}$/.test(old)))return alert('작성자 정보를 확인해 주세요.');
- $('#whichPost').textContent=(isPost?r.title:r.book_title)+' · '+r.nickname+' (#'+r.id+')';
- $('#whyLocked').textContent=old?'다른 작성자 키로 연결된 글이에요. 원래 기기의 상단 별명에서 내 키 백업을 누른 뒤, 여기서 내 키 가져오기를 선택하세요.':'작성자 키가 없는 이전 글이에요. 본인이 쓴 글이면 아래 SQL을 복사해 Supabase SQL Editor에서 실행하세요.';
- $('#useOld').hidden=!old;$('#recover').open=!old;
- $('#copySingle').textContent='이 글 연결 SQL 복사';
- const author=hex(new TextEncoder().encode(r.nickname));
- field.value="update public."+tbl+" set author_hash='"+fingerprint+"'\nwhere id="+r.id+" and nickname=convert_from(decode('"+author+"','hex'),'UTF8')\n  and author_hash "+(old?"= '"+old+"'":"is null")+"\nreturning id, nickname;";
- $('#copySingle').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);$('#copySingle').textContent='복사 완료'}catch{field.focus();field.select()}};
- $('#useOld').onclick=()=>$('#restoreKey').click();
- $('#checkSingle').onclick=async()=>{
- const check=$('#checkSingle');check.disabled=true;
- try{
- await (isPost?loadBoard():load());
- const current=(isPost?posts:reviews).find(x=>String(x.id)===String(r.id));
- if(!current||!own(current))return alert('아직 연결되지 않았어요. SQL 실행 결과에 글 번호가 나오는지 확인해 주세요.');
- d.close();hideReader();const card=document.querySelector('[data-record="'+(isPost?'post':'review')+':'+r.id+'"]');
- if(current.sealed)showReader(current,isPost,card);else if(isPost)openBoard(current);else openEdit(current)
- }finally{check.disabled=false}
- };
- d.showModal()
-}
-$('#user').onclick=()=>{
- if(!fingerprint)return;
- const nick=hex(new TextEncoder().encode(fixedNick()));
- $('#legacy').value=['begin;',...['reviews','board_posts','comments','chat_messages'].map(t=>"update public."+t+" set author_hash='"+fingerprint+"' where author_hash is null and nickname=convert_from(decode('"+nick+"','hex'),'UTF8');"),'commit;'].join('\n');
- $('#profileName').textContent=fixedNick()+' · 작성자 설정';$('#profile').showModal()
-};
-$('#legacy').onclick=e=>e.target.select();
-$('#backupKey').onclick=()=>{if(confirm('이 키로 내 글을 수정하고 삭제할 수 있어요. 본인 기기에서만 사용하고 다른 사람에게 보내지 마세요.'))prompt('개인 작성자 키 · 안전한 곳에 보관하세요.',deviceKey)};
-$('#restoreKey').onclick=async()=>{
- const k=prompt('다른 기기에서 복사한 내 작성자 키를 입력해 주세요.')?.trim();
- if(!k)return;if(!/^[0-9a-f]{64}$/.test(k))return alert('잘못된 키 형식이에요.');
- if(!confirm('현재 키를 교체하면 이 기기의 기존 키로 작성한 글은 수정할 수 없어요. 기존 키를 백업했나요?'))return;
- localStorage.setItem('fox.author.v1',k);location.reload()
-};
-
 function render(){const q=$('#search').value.trim().toLocaleLowerCase('ko');const rows=reviews.filter(r=>(active==='전체'||r.source===active)&&[r.book_title,r.book_author,r.nickname,r.content].some(v=>String(v||'').toLocaleLowerCase('ko').includes(q)));rows.sort((a,b)=>$('#sort').value==='rating'?b.rating-a.rating||new Date(b.created_at)-new Date(a.created_at):new Date(b.created_at)-new Date(a.created_at));$('#count').textContent=`${rows.length}개의 기록`;const grid=$('#grid');grid.replaceChildren();if(!rows.length){grid.append(el('div','empty',reviews.length?'조건에 맞는 감상이 없어.':'아직 기록이 없어. 첫 감상을 남겨 줘'));return}rows.forEach(r=>{const card=el('article','card'),head=el('div','card-head');head.append(el('span','pill',r.source||'기타'),el('span','stars','★'.repeat(r.rating)+'☆'.repeat(5-r.rating)));card.append(head,el('h3','',(r.sealed?'🔒 ':'')+r.book_title),el('p','meta',r.book_author+' · '+r.nickname));card.dataset.record=ckey('review',r.id);card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',r.book_title+' 감상 전문 보기');card.onclick=()=>showReader(r,false,card);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};grid.append(card)})}
 function tabs(){categories.forEach(c=>{const b=el('button','tab'+(c===active?' active':''),c);b.onclick=()=>{active=c;[...$('#tabs').children].forEach(t=>t.classList.toggle('active',t.textContent===c));render()};$('#tabs').append(b)})}
-async function load(){try{reviews=await request('/rest/v1/reviews?select=id,sealed,author_hash,book_title,book_author,nickname,source,work_url,rating,spoiler,content,created_at&order=created_at.desc&limit=500');render()}catch(e){reviews=[];render();$('#grid').replaceChildren(el('div','empty','기록을 불러오지 못했어. 이메일 허용 목록·테이블·정책을 확인해 줘. '+e.message))}}
+async function load(){try{reviews=await request('/rest/v1/reviews?select=id,audience,recipients,sealed,owner_id,book_title,book_author,nickname,source,work_url,rating,spoiler,content,created_at&order=created_at.desc&limit=500');render()}catch(e){reviews=[];render();$('#grid').replaceChildren(el('div','empty','기록을 불러오지 못했어. 이메일 허용 목록·테이블·정책을 확인해 줘. '+e.message))}}
 const recoveryURL='https://dldbgml1112-blip.github.io/fox-club/';
 async function sendReset(btn,note){
- if(!confirm('등록된 계정 이메일로 비밀번호 재설정 링크를 보낼까요?'))return;
+ const chosen=loginName();if(!validID(chosen)){note.textContent='재설정할 개인 아이디를 입력하세요.';return}
+ if(!confirm(chosen+' 계정의 재설정 링크를 마스터 메일로 보낼까요?'))return;
  btn.disabled=true;note.textContent='메일 요청 중…';
  try{
- const res=await fetch(SUPABASE_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(recoveryURL),{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:LOGIN_EMAIL.trim()})});
+ const res=await fetch(SUPABASE_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(recoveryURL),{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:mailbox(chosen)})});
  if(!res.ok){note.textContent=res.status===429?'요청이 많아요. 잠시 후 다시 시도해 주세요.':'메일 요청 실패 ('+res.status+') · Supabase의 이메일 설정을 확인해 주세요.';return}
- note.textContent='메일 요청 완료 · 등록된 이메일과 스팸함을 확인해 주세요. 링크는 본인만 열어 주세요.'
+ note.textContent='메일 요청 완료 · 마스터의 수신함과 스팸함을 확인해 주세요. 링크는 본인만 열어 주세요.'
  }catch{note.textContent='메일 요청 중 연결에 실패했어요.'}finally{btn.disabled=false}
 }
 $('#mailReset').onclick=e=>sendReset(e.currentTarget,$('#loginNotice'));
-$('#pcReset').onclick=e=>sendReset(e.currentTarget,$('#pcResetNote'));
+
 async function recoverAccount(hash){
  const access=hash.get('access_token');
  history.replaceState(null,'',location.pathname+location.search);
  showLogin();if(!access){$('#loginNotice').textContent='복구 링크가 만료됐어요. 새 메일을 요청해 주세요.';return}
+ const check=await fetch(SUPABASE_URL+'/auth/v1/user',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+access}}).then(r=>r.json()).catch(()=>null);
+ const who=check?.email?.startsWith(MAILPREFIX)?check.email.slice(MAILPREFIX.length).split('@')[0]:'';
+ if(!who){$('#loginNotice').textContent='유효한 멤버 복구 링크를 다시 요청해 주세요.';return}
+ $('#loginId').value=who;$('#recovery h2').textContent=who+' 비밀번호 변경';
  const d=$('#recovery'),form=$('#resetForm'),note=$('#resetNote'),btn=$('#saveReset');
  d.showModal();d.onclose=()=>{form.reset();form.onsubmit=null};
  form.onsubmit=async e=>{
@@ -727,33 +785,32 @@ async function recoverAccount(hash){
  try{
  const res=await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
  if(!res.ok){const err=await res.json().catch(()=>({}));note.textContent='변경 실패 · '+(err.error_code||err.code||res.status)+' · 만료된 링크라면 새 메일을 요청해 주세요.';return}
- d.close();$('#loginNotice').textContent='비밀번호를 변경했어요. 새 비밀번호로 로그인해 주세요.';$('#loginId').value=LOGIN_ID;$('#password').focus()
+ d.close();$('#loginNotice').textContent='비밀번호를 변경했어요. 새 비밀번호로 로그인해 주세요.';$('#loginId').value=who;$('#password').focus()
  }catch{note.textContent='서버에 연결하지 못했어요.'}finally{btn.disabled=false}
  }
 }
-async function init(){if(!configured){showLogin();$('#loginNotice').textContent='Supabase 연결값을 설정한 뒤 이용할 수 있어.';$('#loginBtn').disabled=true;return}const hash=new URLSearchParams(location.hash.slice(1));if(hash.get('type')==='recovery')return recoverAccount(hash);if(hash.has('error')){history.replaceState(null,'',location.pathname+location.search);showLogin();$('#loginNotice').textContent='링크가 유효하지 않거나 만료됐어요. 새 메일을 요청해 주세요.';return}if(hash.get('access_token')){const access=hash.get('access_token'),refresh=hash.get('refresh_token'),expires=Number(hash.get('expires_in')||3600);localStorage.setItem('readingSession',JSON.stringify({access,refresh,expiresAt:Date.now()+expires*1000}));history.replaceState(null,'',location.pathname+location.search)}let session;try{session=JSON.parse(localStorage.getItem('readingSession')||'null')}catch{}if(session?.expiresAt<Date.now()+60000&&session.refresh){try{const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh})});session={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(session))}catch{session=null;localStorage.removeItem('readingSession')}}if(!session?.access){showLogin();return}token=session.access;try{const user=await request('/auth/v1/user');await showApp('ID '+LOGIN_ID);await load();await loadBoard();if(token)boot()}catch{localStorage.removeItem('readingSession');scLeave();stopChat();closeCmt();token='';showLogin()}}
-$('#loginForm').onsubmit=async e=>{e.preventDefault();const btn=$('#loginBtn');$('#loginNotice').textContent='';if($('#loginId').value.normalize('NFKC').replace(/[\s\u200B-\u200D\uFEFF]/g,'')!==LOGIN_ID){$('#loginNotice').textContent='아이디가 달라. 숫자 두 자리를 확인해 줘.';return}
-const pw=$('#password').value;
+async function init(){if(!configured){showLogin();$('#loginNotice').textContent='Supabase 연결값을 설정한 뒤 이용할 수 있어.';$('#loginBtn').disabled=true;return}const hash=new URLSearchParams(location.hash.slice(1));if(hash.get('type')==='recovery')return recoverAccount(hash);if(hash.has('error')){history.replaceState(null,'',location.pathname+location.search);showLogin();$('#loginNotice').textContent='링크가 유효하지 않거나 만료됐어요. 새 메일을 요청해 주세요.';return}let session;try{session=JSON.parse(localStorage.getItem('fox.session4')||'null')}catch{}if(session?.expiresAt<Date.now()+60000&&session.refresh){try{const d=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh})});session={account:session.account,access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('fox.session4',JSON.stringify(session))}catch{session=null;localStorage.removeItem('fox.session4')}}if(!session?.access){showLogin();return}token=session.access;try{const user=await request('/auth/v1/user');await showApp(user);await load();await loadBoard();if(token)boot()}catch{localStorage.removeItem('fox.session4');scLeave();stopChat();closeCmt();token='';showLogin()}}
+$('#loginForm').onsubmit=async e=>{e.preventDefault();const btn=$('#loginBtn');$('#loginNotice').textContent='';const chosen=loginName();if(!validID(chosen)){$('#loginNotice').textContent='개인 아이디를 입력해 주세요.';return}const pw=$('#password').value;
 if(pw!==pw.trim()){$('#loginNotice').textContent='비밀번호 앞뒤에 공백이 있어. 공백을 지우고 다시 입력해 줘.';return}
-let stage='인증';btn.disabled=true;try{const d=await request('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:LOGIN_EMAIL.trim(),password:$('#password').value})});stage='세션 저장';const session={access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('readingSession',JSON.stringify(session));token=d.access_token;stage='화면 로딩';$('#password').value='';$('#password').type='password';$('#loginForm input[type=checkbox]').checked=false;await showApp('ID '+LOGIN_ID);await load();await loadBoard();if(token)boot()}catch(err){
+let stage='인증';btn.disabled=true;try{const d=await request('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mailbox(chosen),password:$('#password').value})});stage='세션 저장';const session={account:chosen,access:d.access_token,refresh:d.refresh_token,expiresAt:Date.now()+d.expires_in*1000};localStorage.setItem('fox.session4',JSON.stringify(session));token=d.access_token;stage='화면 로딩';const user=d.user||await request('/auth/v1/user');$('#password').value='';$('#password').type='password';$('#loginForm input[type=checkbox]').checked=false;await showApp(user);await load();await loadBoard();if(token)boot()}catch(err){
  const c=err.code||'',h=err.status;
  const msg=stage==='세션 저장'?'인증 성공 · 브라우저의 사이트 데이터 저장을 허용해 줘.':
  stage==='화면 로딩'?'인증 성공 · 화면을 불러오지 못했어. 새로고침해 줘.':
  h===429?'로그인 요청이 너무 많아. 잠시 뒤에 다시 시도해 줘.':
  c==='email_not_confirmed'?'Supabase에서 계정 이메일 확인이 필요해.':
- c==='invalid_credentials'||/invalid login credentials/i.test(err.message)?'저장된 계정 이메일 또는 입력한 비밀번호가 일치하지 않아.':
+ c==='invalid_credentials'||/invalid login credentials/i.test(err.message)?'아이디와 비밀번호를 확인해 주세요.':
  h===401?'프로젝트의 공개 키 또는 인증 설정을 확인해 줘.':
  h>=500?'인증 서버 오류야. 잠시 후 다시 시도해 줘.':
  !h?'인증 서버에 연결할 수 없어. 네트워크를 확인해 줘.':'인증 요청이 거절됐어.';
  const note=msg+(h?' ('+h+' '+String(c).slice(0,45)+')':'');
- if(stage==='화면 로딩')alert(note);else $('#loginNotice').textContent=note
-}finally{btn.disabled=false}};$('#logout').onclick=async()=>{try{await request('/auth/v1/logout',{method:'POST'})}catch{}localStorage.removeItem('readingSession');scLeave();stopChat();closeCmt();token='';showLogin()};
+ if(stage==='화면 로딩'){localStorage.removeItem('fox.session4');token='';showLogin();$('#loginNotice').textContent='멤버 연결 실패 · '+err.message}else $('#loginNotice').textContent=note
+}finally{btn.disabled=false}};$('#logout').onclick=async()=>{try{await request('/auth/v1/logout?scope=local',{method:'POST'})}catch{}localStorage.removeItem('fox.session4');scLeave();stopChat();closeCmt();token='';showLogin();location.reload()};
 
 function switchSection(which){const map={reviews:'reviewTab',board:'boardTab',chat:'chatTab',screen:'scTab'};Object.keys(map).forEach(n=>{$('#'+n).classList.toggle('hidden',n!==which);$('#'+map[n]).classList.toggle('active',n===which)});if(which!=='reviews')$('#'+which).scrollIntoView({behavior:'smooth',block:'start'});if(which==='screen'&&!$('#scVideo').srcObject&&scCh?.state==='joined')scSend({type:'watch'});if(which==='chat')pollTalk();if(which==='chat')setTimeout(()=>{$('#chatLog').scrollTop=$('#chatLog').scrollHeight},50)}
 $('#reviewTab').onclick=()=>switchSection('reviews');$('#boardTab').onclick=()=>switchSection('board');
 function imageEntry(value){return typeof value==='string'?{path:value,caption:''}:{path:String(value?.path||''),caption:String(value?.caption||'')}}
 function renderBoard(){const list=$('#boardList');list.replaceChildren();$('#boardCount').textContent=`${posts.length}개의 이야기`;if(!posts.length){list.append(el('div','empty','아직 글이 없어. 첫 수다를 시작해 줘'));return}posts.forEach(post=>{const item=el('article','board-item'),heading=el('h3','',(post.sealed?'🔒 ':'')+post.title),body=el('p','board-preview'),meta=el('div','board-meta',`${post.nickname} · ${new Date(post.created_at).toLocaleDateString('ko-KR')}`);appendBold(body,post.content);item.append(heading,body);if(post.images?.length){const gallery=el('div','board-gallery');post.images.slice(0,10).map(imageEntry).forEach((photo,i)=>{if(!photo.path)return;const figure=el('figure','board-figure'),img=el('img');img.alt=photo.caption||post.title+' 사진 '+(i+1);img.loading='lazy';setImageSrc(img,photo.path);figure.append(img);if(photo.caption)figure.append(el('figcaption','',photo.caption));gallery.append(figure)});item.append(gallery)}if(!post.sealed)meta.append(cmtBtn('post',post));item.dataset.record=ckey('post',post.id);item.append(meta);item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',post.title+' 전문 보기');item.onclick=()=>showReader(post,true,item);item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}};list.append(item)})}
-async function loadBoard(){try{posts=await request('/rest/v1/board_posts?select=id,sealed,author_hash,title,nickname,content,images,created_at&order=created_at.desc&limit=500');renderBoard()}catch(e){posts=[];renderBoard();$('#boardList').replaceChildren(el('div','empty','게시판을 불러오지 못했어. HTML 주석의 board_posts SQL을 실행했는지 확인해 줘. '+e.message))}}
+async function loadBoard(){try{posts=await request('/rest/v1/board_posts?select=id,audience,recipients,sealed,owner_id,title,nickname,content,images,created_at&order=created_at.desc&limit=500');renderBoard()}catch(e){posts=[];renderBoard();$('#boardList').replaceChildren(el('div','empty','게시판을 불러오지 못했어. HTML 주석의 board_posts SQL을 실행했는지 확인해 줘. '+e.message))}}
 function openBoard(post=null){editingPostId=post?.id??null;$('#boardForm').reset();lockForm('post',post);$('#postTitle').value=post?.title||'';$('#postNickname').value=post?.nickname||fixedNick();initBoardText(post);$('#boardModalTitle').textContent=post?'글 수정하기':'새 글 쓰기';$('#postSubmit').textContent=post?'수정 내용 저장하기':'글 올리기';$('#boardNotice').textContent='';$('#boardOverlay').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#postTitle').focus(),30)}
 function closeBoard(){if($('#boardForm').inert)return;if($('#boardOverlay').classList.contains('open')){draftLocks.post=null;$('#boardForm').reset();postBlocks.replaceChildren(firstBlock);firstBlock.value='';keptImages=[];newImages=[];imageKeys.clear()}$('#boardOverlay').classList.remove('open');clearPreviews();document.body.style.overflow=''}
 $('#newPost').onclick=()=>openBoard();$('#boardClose').onclick=closeBoard;$('#boardOverlay').onclick=e=>{if(e.target===$('#boardOverlay'))closeBoard()};
@@ -773,7 +830,7 @@ async function setImageSrc(img,path){try{
  const url=URL.createObjectURL(new Blob([bytes],{type:'image/'+path.split('.').pop().replace('jpg','jpeg')}));
  img.onload=img.onerror=()=>URL.revokeObjectURL(url);img.src=url
  }catch{img.alt='사진을 불러오지 못했어'}}
-async function uploadImage(file,ctx=null){if(JSON.parse(localStorage.getItem('readingSession')||'null')?.expiresAt<Date.now()+60000)await refreshSession();const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif' })[file.type];if(!ext||file.size>8388608)throw Error('JPG·PNG·WEBP·GIF 사진만 장당 8MB까지 올릴 수 있어.');const payload=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))),path=payload.sub+'/'+crypto.randomUUID()+'.'+ext;const res=await fetch(SUPABASE_URL.trim().replace(/\/$/,'')+'/storage/v1/object/'+(ctx?'fox-private/':'fox-board/')+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY.trim(),Authorization:'Bearer '+token,'Content-Type':ctx?'application/octet-stream':file.type,'x-upsert':'false'},body:ctx?await cryptBytes(ctx.key,new Uint8Array(await file.arrayBuffer()),path):file});if(!res.ok){let d={};try{d=await res.json()}catch{}throw Error(d.message||d.error||'사진 업로드에 실패했어')}return path}
+async function uploadImage(file,ctx=null){if(JSON.parse(localStorage.getItem('fox.session4')||'null')?.expiresAt<Date.now()+60000)await refreshSession();const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif' })[file.type];if(!ext||file.size>8388608)throw Error('JPG·PNG·WEBP·GIF 사진만 장당 8MB까지 올릴 수 있어.');const payload=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))),path=payload.sub+'/'+crypto.randomUUID()+'.'+ext;const res=await fetch(SUPABASE_URL.trim().replace(/\/$/,'')+'/storage/v1/object/'+(ctx?'fox-private/':'fox-board/')+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY.trim(),Authorization:'Bearer '+token,'Content-Type':ctx?'application/octet-stream':file.type,'x-upsert':'false'},body:ctx?await cryptBytes(ctx.key,new Uint8Array(await file.arrayBuffer()),path):file});if(!res.ok){let d={};try{d=await res.json()}catch{}throw Error(d.message||d.error||'사진 업로드에 실패했어')}return path}
 function clearPreviews(){previewUrls.forEach(URL.revokeObjectURL);previewUrls=[]}
 const postBlocks=$('#postBlocks'),firstBlock=$('#postContent');
 let focusBlock=firstBlock;
@@ -953,7 +1010,7 @@ async function manageMsg(m,del){
  }catch(e){alert('처리 실패 · 최신 #setup SQL 적용 여부를 확인해 줘. '+e.message)}
 }
 function pushChat(m,fresh){if(chatMsgs.some(x=>x.id===m.id))return;chatMsgs.push(m);const log=$('#chatLog'),near=log.scrollHeight-log.scrollTop-log.clientHeight<120;log.append(chatEl(m));if(near||(fresh&&m.nickname===$('#chatNick').value.trim()))log.scrollTop=log.scrollHeight}
-async function loadChat(){const rows=await request('/rest/v1/chat_messages?select=id,author_hash,nickname,content,created_at&order=created_at.desc&limit=100');chatMsgs=[];$('#chatLog').replaceChildren();rows.reverse().forEach(m=>pushChat(m));$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
+async function loadChat(){const rows=await request('/rest/v1/chat_messages?select=id,owner_id,nickname,content,created_at&order=created_at.desc&limit=100');chatMsgs=[];$('#chatLog').replaceChildren();rows.reverse().forEach(m=>pushChat(m));$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
 function stopChat(){resetMedia();viewer.close();draft.value='';chatMsgs=[];$("#chatLog").replaceChildren();if(sb&&chatCh)sb.removeChannel(chatCh);chatCh=null;sb=null;chatLive=false}
 async function startChat(){stopChat();$('#chatNick').value=fixedNick();try{await loadChat()}catch(e){$('#chatStatus').textContent='불러오기 실패: '+e.message}
 if(!window.supabase){$('#chatStatus').textContent='실시간 연결 라이브러리를 불러오지 못했어. 새로고침 해줘.';return}
@@ -1027,7 +1084,7 @@ $('#chatForm').onsubmit=async e=>{
  }
  if(!token||!pending.isConnected&&batch.some(p=>!queue.includes(p)))return;
  const content=pack(paths)+caption;
- const rows=await request('/rest/v1/chat_messages',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({nickname,content})});
+ const rows=await request('/rest/v1/chat_messages',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({nickname,content,media:paths})});
  if(!token)return;
  pending.remove();resetMedia();(rows||[]).forEach(m=>pushChat(m,true))
  }catch(err){if(token){if(!draft.value)draft.value=caption;$('#chatStatus').textContent='전송 실패 · '+err.message}}
@@ -1035,19 +1092,19 @@ $('#chatForm').onsubmit=async e=>{
 };
 
 $('#chatTab').onclick=()=>switchSection('chat');
-setInterval(async()=>{if(!token)return;if(JSON.parse(localStorage.getItem('readingSession')||'null')?.expiresAt<Date.now()+120000){try{await refreshSession()}catch{}}},60000);
+setInterval(async()=>{if(!token)return;if(JSON.parse(localStorage.getItem('fox.session4')||'null')?.expiresAt<Date.now()+120000){try{await refreshSession()}catch{}}},60000);
 /* ===== 댓글 ===== */
 let cmtCounts={},cmtTarget=null;const ckey=(t,id)=>t+':'+id;
 function cmtBtn(type,row){const n=cmtCounts[ckey(type,row.id)]||0,b=el('button','cmt-btn','댓글'+(n?' '+n:''));b.dataset.key=ckey(type,row.id);b.type='button';b.onclick=e=>{e.stopPropagation();openCmt(type,row)};b.onkeydown=e=>e.stopPropagation();return b}
 async function loadCmtCounts(){try{const rows=await request('/rest/v1/comments?select=target_type,target_id&limit=5000');cmtCounts={};rows.forEach(r=>{const k=ckey(r.target_type,r.target_id);cmtCounts[k]=(cmtCounts[k]||0)+1});syncCounts()}catch{}}
 async function openCmt(type,row){$('#cmtInput').value='';cmtTarget={type,id:row.id,ctx:row._lock};$('#cmtTitle').textContent=type==='review'?row.book_title:row.title;$('#cmtNick').value=fixedNick();$('#cmtNotice').textContent='';$('#cmtList').replaceChildren(el('div','sub','불러오는 중...'));$('#cmtOverlay').classList.add('open');document.body.style.overflow='hidden';await loadCmts()}
-async function loadCmts(){const t=cmtTarget;if(!t)return;try{const rows=await request('/rest/v1/comments?select=id,sealed,author_hash,nickname,content,created_at&target_type=eq.'+t.type+'&target_id=eq.'+t.id+'&order=created_at.asc&limit=500');for(const c of rows)if(c.sealed){try{c.content=await unseal(t.ctx,c.sealed,'comment:'+t.type+':'+t.id)}catch{c.content='잠긴 댓글'}}
- if(cmtTarget!==t)return;const list=$('#cmtList');list.replaceChildren();if(!rows.length)list.append(el('div','sub','아직 댓글이 없어. 첫 반응을 남겨 줘'));rows.forEach(c=>{const it=el('div','cmt'),h=el('div','cmt-head');h.append(el('b','',c.nickname),el('span','',new Date(c.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})));if(own(c)){
+async function loadCmts(){const t=cmtTarget;if(!t)return;try{const rows=await request('/rest/v1/comments?select=id,sealed,owner_id,nickname,content,created_at&target_type=eq.'+t.type+'&target_id=eq.'+t.id+'&order=created_at.asc&limit=500');for(const c of rows)if(c.sealed){try{c.content=await unseal(t.ctx,c.sealed,'comment:'+t.type+':'+t.id)}catch{c.content='잠긴 댓글'}}
+ if(cmtTarget!==t)return;const list=$('#cmtList');list.replaceChildren();if(!rows.length)list.append(el('div','sub','아직 댓글이 없어. 첫 반응을 남겨 줘'));rows.forEach(c=>{const it=el('div','cmt'),h=el('div','cmt-head');h.append(el('b','',c.nickname),el('span','',new Date(c.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})));if(own(c)||role==='master'){
  const edit=el('button','cmt-btn','수정');edit.type='button';edit.onclick=async()=>{
  const content=prompt('댓글 수정',c.content)?.trim();if(!content||content===c.content)return;
  if([...content].length>500)return alert('500자 이내로 입력해 주세요.');
  try{await request('/rest/v1/comments?id=eq.'+c.id,{method:'PATCH',body:JSON.stringify(await commentBody(t,content))});await loadCmts()}catch(e){alert(e.message)}
- };h.append(edit);
+ };if(own(c))h.append(edit);
  const btn=el('button','cmt-btn','삭제');btn.type='button';
  btn.onclick=async()=>{
  if(!confirm('이 댓글을 삭제할까요? 복구할 수 없어요.'))return;
@@ -1104,20 +1161,26 @@ async function scOnSig({payload:m}){
  }catch(e){scStatus('연결 오류 · 다시 연결을 눌러 줘. '+e.message)}
 }
 $('#watchAgain').onclick=()=>{if(scCh?.state==='joined'){scStatus('상대방 화면 확인 중');scSend({type:'watch'})}else{scStatus('신호 연결 재시도 중');const ch=scCh;scCh=null;sbS=null;if(ch)sb?.removeChannel(ch).finally(scJoin);else if(sb)scJoin()}};
+const stageWrap=$('#stageWrap');
+function setView(mode){
+ stageWrap.dataset.view=mode;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ for(const v of [$('#localVideo'),$('#scVideo')])if(v.srcObject)v.play().catch(()=>{})
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setView(b.dataset.mode));
 function preview(on){
  $('#localVideo').srcObject=on?scStream:null;
- $('#localBox').classList.toggle('hidden',!on);
- $('#previewBtn').textContent=on?'내 미리보기 닫기':'내 미리보기 열기'
+ $('#myEmpty').classList.toggle('hidden',on);
+ if(!on)setView('remote')
 }
-$('#previewBtn').onclick=()=>{if(scSharing)preview($('#localBox').classList.contains('hidden'))};
 async function scStart(){if(scCh?.state!=="joined")return scStatus("화면 공유 연결 상태를 확인해 줘.");
  if(!navigator.mediaDevices?.getDisplayMedia){scStatus('이 기기/브라우저는 화면 공유를 시작할 수 없어. PC의 크롬·엣지·사파리에서 해줘. (보는 건 휴대폰도 돼)');return}
  try{scStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,displaySurface:'browser'},audio:true,selfBrowserSurface:'exclude',preferCurrentTab:false})}catch{return}
  if(!token){scStream.getTracks().forEach(t=>t.stop());return}const vt=scStream.getVideoTracks()[0];vt.contentHint='detail';vt.onended=scStop;
- scSharing=true;preview(false);$('#previewBtn').classList.remove('hidden');
+ scSharing=true;preview(true);
  $('#scStart').classList.add('hidden');$('#scStopBtn').classList.remove('hidden');
- scStatus('내 화면 공유 중 · 미리보기는 기본으로 꺼져 있어요');scSend({type:'live'})}
-function scStop(){if(!scSharing)return;scSharing=false;scStream&&scStream.getTracks().forEach(t=>t.stop());scStream=null;Object.keys(scPeers).filter(k=>k.startsWith('out:')).forEach(scClose);scSend({type:'stop'});preview(false);$('#previewBtn').classList.add('hidden');$('#scStart').classList.remove('hidden');$('#scStopBtn').classList.add('hidden');scStatus('공유를 끝냈어')}
+ scStatus('내 화면 공유 중');scSend({type:'live'})}
+function scStop(){if(!scSharing)return;scSharing=false;scStream&&scStream.getTracks().forEach(t=>t.stop());scStream=null;Object.keys(scPeers).filter(k=>k.startsWith('out:')).forEach(scClose);scSend({type:'stop'});preview(false);$('#scStart').classList.remove('hidden');$('#scStopBtn').classList.add('hidden');scStatus('공유를 끝냈어')}
 async function scJoin(){
  if(sbS)return;if(!window.supabase||!window.RTCPeerConnection){scStatus('화면 공유를 쓸 수 없어. 새로고침 해줘.');return}
  sbS=sb;
@@ -1125,7 +1188,13 @@ async function scJoin(){
 function scLeave(){Object.keys(scPeers).forEach(scClose);$("#scVideo").srcObject=null;$("#scEmpty").classList.remove("hidden");scStop();if(sbS&&scCh)sbS.removeChannel(scCh);scCh=null;sbS=null;scBadge(false)}
 $('#scTab').onclick=()=>switchSection('screen');$('#scStart').onclick=scStart;$('#scStopBtn').onclick=scStop;
 $('#scMute').onclick=()=>{const v=$('#scVideo');v.muted=!v.muted;v.play().catch(()=>{});$('#scMute').textContent=v.muted?'🔊 소리 켜기':'🔇 소리 끄기'};
-$('#scFull').onclick=()=>{const v=$('#scVideo');(v.requestFullscreen||v.webkitEnterFullscreen)?.call(v)};
+function stageExpanded(on){
+ stageWrap.classList.toggle('expanded',on);$('#exitStage').hidden=!on
+}
+$('#scFull').onclick=async()=>{stageExpanded(true);try{await stageWrap.requestFullscreen()}catch{}};
+$('#exitStage').onclick=()=>{if(document.fullscreenElement===stageWrap)document.exitFullscreen();stageExpanded(false)};
+document.addEventListener('fullscreenchange',()=>stageExpanded(document.fullscreenElement===stageWrap));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stageExpanded(false)});
 let polling=false;
 async function pollTalk(){
  if(!token||polling||chatLive||document.hidden)return;
@@ -1134,7 +1203,7 @@ async function pollTalk(){
  polling=true;
  try{
  if(chatOpen){
- const rows=await request('/rest/v1/chat_messages?select=id,author_hash,nickname,content,created_at&order=id.desc&limit=100');
+ const rows=await request('/rest/v1/chat_messages?select=id,owner_id,nickname,content,created_at&order=id.desc&limit=100');
  if(!token||chatLive)return;
  const current=new Map(rows.map(x=>[String(x.id),x]));
  for(const old of [...chatMsgs]){
@@ -1152,6 +1221,10 @@ async function pollTalk(){
 }
 setInterval(pollTalk,1000);document.addEventListener('visibilitychange',pollTalk);
 function syncCounts(){document.querySelectorAll('[data-key]').forEach(b=>b.textContent='댓글 '+(cmtCounts[b.dataset.key]||0))}
+setInterval(async()=>{
+ if(!memberUID||!token)return;
+ try{const x=await rpc('fox_me');if(x?.uid!==memberUID){scLeave();stopChat();localStorage.removeItem('fox.session4');location.reload()}}catch{}
+},30000);
 function boot(){
  loadCmtCounts();
  startChat().then(()=>{if(token&&sb)return scJoin()}).catch(()=>scStatus('실시간 연결을 확인해 주세요.'))
@@ -1159,5 +1232,12 @@ function boot(){
 window.addEventListener('pagehide',scLeave)
 window.addEventListener('hashchange',()=>{if(location.hash==='#setup')location.reload()})
 
+window.addEventListener('storage',e=>{if(e.key==='fox.session4'&&(!e.newValue||!e.oldValue||JSON.parse(e.newValue).account!==JSON.parse(e.oldValue).account))location.reload()});
 tabs();if(location.hash!=="#setup")init();
-</script><script>if(location.hash==="#setup"){const box=document.createElement("textarea");box.readOnly=true;box.value=document.querySelector("#setup").textContent.trim();box.style="width:100%;height:75vh;background:white;color:black;padding:16px";document.body.replaceChildren(el("h2","","WSMH · 추가 기능 SQL"),el("p","","아래 내용을 전체 복사해 Supabase SQL Editor에서 한 번 실행해 주세요."),box);box.onclick=()=>box.select();box.select()}</script></body></html>
+</script><script>if(location.hash==="#setup"){
+const sqlText=$('#setup').textContent.trim(),box=el('textarea'),main=el('main');
+main.style='max-width:800px;margin:auto;padding:24px;line-height:1.7';
+box.value=sqlText;box.readOnly=true;box.style='width:100%;height:40vh;padding:15px;background:white;color:black';
+main.append(el('h1','','WSMH · 초대 가입 전환'),el('p','','기존 여우회 전용. 자료와 현재 HTML을 백업하고 기존 글의 별명 831·똥개가 정확한지 확인하세요. 전환 중에는 기존 기기에서 공유와 글 작성을 멈춰 주세요.'),el('p','','1. Supabase SQL Editor에서 아래 전체 SQL을 실행하세요. 기존 공용 계정 접근을 차단하고 프로젝트의 신규 가입에 초대코드가 필요해집니다. 이전 버전의 SQL은 다시 실행하지 마세요.'),el('p','','2. 결과 표에서 똥개와 831 전용 코드 두 개를 따로 보관하세요. 각각 한 번만 사용됩니다. 똥개 코드는 마스터 권한이므로 공유하지 마세요.'),el('p','','3. Authentication에서 이메일 로그인을 사용하고 Confirm email을 끈 뒤 Allow new users to sign up을 켜세요. 다른 로그인 방식과 익명 가입은 꺼 두세요. 복구 메일은 마스터 Gmail 별칭으로 보내므로 Custom SMTP와 Site URL을 확인하세요.'),el('p','','4. GitHub에 이 파일을 index.html로 배포하세요. #setup을 뺀 주소에서 두 사람 모두 초대코드로 가입하고 원래 별명을 입력하세요. 아이디는 별도로 정합니다. 똥개 계정은 상단의 관리 버튼에서 새 코드를 발급합니다.'));
+const btn=el('button','btn','전환 SQL 복사');btn.onclick=async()=>{box.select();try{await navigator.clipboard.writeText(sqlText);btn.textContent='복사 완료'}catch{btn.textContent='선택한 내용을 복사해 주세요'}};main.append(btn,box);document.body.replaceChildren(main)
+}</script></body></html>
