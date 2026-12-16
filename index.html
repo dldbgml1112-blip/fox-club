@@ -562,6 +562,26 @@ body:has(#login:not(.hidden))>.top,body:has(#login:not(.hidden))>.foot{display:n
 #app #screen #sharedChatBox>.chat-hold-hint{margin:4px 0 8px!important;padding:0 4px;flex:none}
 #cmtOverlay .cmt-head>button.cmt-btn{color:#777!important;font-size:11px!important;font-weight:400!important}
 </style>
+<style id="chat-description-spacing">
+/* Keep the two related help sentences together, without changing other pages. */
+#app #chat .section-head .sub{line-height:1.5!important;margin:0!important;letter-spacing:0!important}
+#app #chat .section-head #chatStatus{margin-bottom:3px!important}
+#app #chat .section-head .chat-hold-hint{margin:2px 0 0!important;line-height:1.5!important;font-size:12px!important;letter-spacing:0!important}
+#app #chat .section-head{margin-bottom:16px!important}
+</style>
+<style id="delete-confirm-editorial">
+#deleteGate{box-sizing:border-box!important;width:min( calc(100% - 40px), 340px)!important;max-width:340px!important;margin:auto!important;padding:22px!important;background:#fff!important;color:#171717!important;border:1px solid #e4e4e4!important;border-radius:14px!important;box-shadow:0 16px 52px #0003!important;text-align:left!important}
+#deleteGate::backdrop{background:rgba(0,0,0,.45)!important}
+#deleteGate #deleteQuestion{font-size:19px!important;font-weight:700!important;line-height:1.4!important;letter-spacing:-.04em!important;margin:0 0 14px!important;color:#171717!important}
+#deleteGate #deleteTitle{font-size:14px!important;font-weight:600!important;line-height:1.5!important;margin:0 0 5px!important;color:#333!important;max-height:90px!important;overflow:auto!important;overflow-wrap:anywhere!important}
+#deleteGate #deleteInfo{font-size:12px!important;font-weight:400!important;line-height:1.6!important;margin:0 0 20px!important;color:#737373!important}
+#deleteGate footer{position:static!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#deleteGate footer button{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;padding:0 10px!important;margin:0!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;box-shadow:none!important}
+#deleteGate #keepPost{background:#f3f3f3!important;color:#333!important;border:1px solid #e7e7e7!important}
+#deleteGate #finalDelete{background:#fff0f0!important;color:#b4232b!important;border:1px solid #f1d3d5!important}
+#deleteGate #finalDelete:hover{background:#fbe2e3!important}
+#deleteGate button:focus-visible{outline:2px solid #777!important;outline-offset:2px!important}
+</style>
 </head><body>
 <script id="setup" type="text/plain">
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업해 주세요.
