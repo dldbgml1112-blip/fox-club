@@ -298,6 +298,44 @@ body:has(#app:not(.hidden)) :is(#reader,#overlay,#boardOverlay,#cmtOverlay) .btn
 #cmtOverlay :is(.cmt,.cmt-item,#cmtReplyBar){background:#f5f5f5;color:#111;border-color:#ddd}#cmtOverlay .cmt-head :is(b,strong){color:#111}#cmtOverlay .cmt-head>button.cmt-btn{color:#666}#cmtOverlay .cmt-head>button.cmt-btn:hover{color:#111}
 #cmtOverlay .cmt-quick button{background:#f2f2f2;border-color:#ddd;color:#111}
 </style>
+<style id="membership-cinema-white">
+body:has(#login:not(.hidden)),body:has(#app:not(.hidden)):has(#screen:not(.hidden)){background:#fff;color:#111}
+body:has(#login:not(.hidden)) .top,body:has(#app:not(.hidden)):has(#screen:not(.hidden)) .top{background:#fff;color:#111;border-color:#ddd}
+body:has(#login:not(.hidden)) .top :is(.logo,.logo span,.user,.logout),body:has(#screen:not(.hidden)) .top :is(.logo,.logo span,.user,.logout){color:#111}
+#login .login-card{background:transparent;color:#111;border:0;box-shadow:none}
+#login .login-card h1{color:#111}#login .login-card p,#login .recoverLink{color:#666}
+#login .login-card input:not([type=checkbox]){background:#f4f4f4;color:#111;border-color:#ddd}
+#login .login-card input::placeholder{color:#777}#login .login-card .btn{background:#111;color:#fff;border-color:#111}
+#login .login-card label{color:#555}#login .login-card .notice{color:#555}
+@media(min-width:900px){#login .login-card{width:min(900px,94%);max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:center;text-align:left;padding:32px}#login .login-card>.deck{grid-column:1;grid-row:1/7;margin:0 auto}#login .login-card>:not(.deck){grid-column:2}#login .login-card h1{margin-bottom:0}#login .recoverLink{text-align:left}}
+#app #screen{background:#fff;color:#111;--paper:#fff;--ink:#111;--muted:#666;--line:#ddd;--soft:#f4f4f4}
+#app #screen .section-head :is(h2,.sub,.eyebrow){color:#333}
+#app #screen :is(.sc-bar,#modes,.screen-secondary) button,#app #screen #watchAgain,#app #screen .screen-secondary #scChatToggle{background:#f3f3f3;color:#222;border-color:#ddd;box-shadow:none}
+#app #screen .sc-bar button,#app #screen #modes button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+#app #screen :is(.sc-bar,#modes,.screen-secondary) button:hover{background:#333;color:#fff;border-color:#333}
+#app #screen .sc-stage,#app #screen .sc-stage video{background:#080808;color:#eee;border-color:#222}
+#app #screen .sc-stage .sc-empty{color:#aaa}
+#app #screen #scChatDock :is(.chat-box,.chat-log,.chat-form){background:#fff;color:#111;border-color:#ddd}
+#app #screen #scChatDock .chat-bubble{background:#eee;color:#111;border-color:#e5e5e5}
+#app #screen #scChatDock .chat-text{color:#111}
+#app #screen #scChatDock .chat-row.mine .chat-bubble{background:#111;color:#fff;border-color:#111}
+#app #screen #scChatDock .chat-row.mine .chat-text{color:#fff}
+#app #screen #scChatDock :is(.chat-name,.chat-time,.msgTools button){color:#666}
+#app #screen #scChatDock :is(input,textarea){background:#f4f4f4;color:#111;border-color:#ddd}
+#app #screen #scChatDock :is(.btn,#scChatClose){background:#111;color:#fff;border-color:#111}
+body:has(#screen:not(.hidden)) .foot,body:has(#login:not(.hidden)) .foot{background:#fff;color:#666;border-color:#ddd}
+</style>
+<style id="white-contrast-fix">
+#app :is(#reviews,#board) .cmt-btn,#reader #readArea .cmt-btn,#reader #readArea a{color:#222;background:transparent;border-color:#aaa}
+#app :is(#reviews,#board) .cmt-btn:hover,#reader #readArea .cmt-btn:hover{background:#e5e5e5;color:#111}
+#cmtOverlay .cmt-body{color:#171717}#cmtOverlay .cmt-head>span{color:#666}#cmtOverlay :is(.cmt-reply-actions button,.cmt-toggle,#cmtReplyBar button){color:#555}#cmtOverlay .cmt-replies{border-color:#ccc}
+#app :is(#chat,#screen #scChatDock) .chat-bubble :is(.chat-text,.chat-name){color:#171717}
+#app :is(#chat,#screen #scChatDock) .chat-bubble :is(.chat-time,.msgTools button){color:#555}
+#app :is(#chat,#screen #scChatDock) .chat-row.mine .chat-bubble :is(.chat-text,.chat-name){color:#fff}
+#app :is(#chat,#screen #scChatDock) .chat-row.mine .chat-bubble :is(.chat-time,.msgTools button){color:#ccc}
+#app :is(#chat,#screen #scChatDock) .chat-bubble .msgTools button:last-child{color:#9b2929}
+#app :is(#chat,#screen #scChatDock) .chat-row.mine .chat-bubble .msgTools button:last-child{color:#ffb4b4}
+</style>
 </head><body>
 <script id="setup" type="text/plain">
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업해 주세요.
