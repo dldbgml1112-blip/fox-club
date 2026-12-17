@@ -1019,6 +1019,86 @@ body:has(#app:not(.hidden)){background:linear-gradient(135deg,#fff,#f7f7f7)!impo
 #app #screen #stageWrap:not(.expanded) #scWorkspace>.wsmh-rotation-hint{margin:0!important;padding:0!important;line-height:1.4!important}
 }
 </style>
+
+<style id="fullscreen-layout-consistent">
+/* Fullscreen only: give the instruction its own intrinsic-height row. */
+#app #screen #stageWrap.expanded {
+  box-sizing:border-box!important;
+  height:100dvh!important;max-height:100dvh!important;
+  min-height:0!important;overflow:hidden!important;
+}
+#app #screen #stageWrap.expanded #modes {flex:0 0 auto!important;margin:0 0 12px!important;}
+#app #screen #stageWrap.expanded #scWorkspace {
+  display:grid!important;flex:1 1 0!important;min-height:0!important;height:auto!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  gap:8px 12px!important;align-items:stretch!important;align-content:stretch!important;
+}
+#app #screen #stageWrap.expanded #scWorkspace>.wsmh-rotation-hint {
+  grid-row:1!important;grid-column:1/-1!important;align-self:start!important;
+  order:0!important;margin:0!important;padding:0!important;line-height:1.5!important;
+}
+#app #screen #stageWrap.expanded #scWorkspace>#pairStage {
+  grid-row:2!important;grid-column:1!important;order:0!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  width:100%!important;aspect-ratio:auto!important;align-self:stretch!important;
+  grid-auto-rows:minmax(0,1fr)!important;margin:0!important;overflow:hidden!important;
+}
+#app #screen #stageWrap.expanded #pairStage .sc-stage {
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  aspect-ratio:auto!important;
+}
+#app #screen #stageWrap.expanded #scWorkspace>#scChatDock {
+  grid-row:3!important;grid-column:1/-1!important;order:0!important;
+  min-height:0!important;min-width:0!important;margin:0!important;
+}
+#app #screen #stageWrap.expanded #scWorkspace.with-chat>#scChatDock {
+  height:100%!important;max-height:100%!important;box-sizing:border-box!important;
+  overflow:hidden!important;display:flex!important;
+}
+#app #screen #stageWrap.expanded #scChatDock #sharedChatBox {
+  flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important;
+}
+#app #screen #stageWrap.expanded #scChatDock .chat-log {
+  height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:auto!important;
+}
+#app #screen #stageWrap.expanded #scChatDock .sc-chat-head,
+#app #screen #stageWrap.expanded #scChatDock #chatForm {flex:0 0 auto!important;}
+#app #screen #stageWrap.expanded #scChatDock #chatInput {min-width:0!important;flex:1 1 0!important;}
+@media(max-width:760px) and (orientation:portrait) {
+  #app #screen #stageWrap.expanded #scWorkspace.with-chat {
+    grid-template-rows:auto minmax(0,min(calc((100vw - 20px) * .75),54%)) minmax(0,1fr)!important;
+  }
+  #app #screen #stageWrap.expanded[data-view=both] #scWorkspace.with-chat {
+    grid-template-rows:auto minmax(0,54%) minmax(0,1fr)!important;
+  }
+}
+@media(min-width:761px), (min-width:560px) and (orientation:landscape) {
+  #app #screen #stageWrap.expanded #scWorkspace.with-chat {
+    grid-template-columns:minmax(0,1fr) minmax(220px,min(34vw,340px))!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+  }
+  #app #screen #stageWrap.expanded #scWorkspace.with-chat>#scChatDock {
+    grid-row:2!important;grid-column:2!important;
+  }
+}
+@media(max-width:760px) and (orientation:landscape) {
+  #app #screen #stageWrap.expanded #modes {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin-bottom:8px!important;}
+  #app #screen #stageWrap.expanded #modes button {min-height:36px!important;height:auto!important;padding:5px!important;}
+  #app #screen #stageWrap.expanded #modes #exitStage {grid-column:auto!important;}
+  #app #screen #stageWrap.expanded #scChatDock {padding:8px!important;gap:4px!important;}
+  #app #screen #stageWrap.expanded #scChatDock .sc-chat-head {padding-bottom:6px!important;}
+  #app #screen #stageWrap.expanded #scChatDock #chatForm {padding:5px 0!important;}
+}
+</style>
+
+<style id="mobile-chat-unread-dot">
+/* Match the existing mobile screen-share live dot without changing desktop or notice logic. */
+@media(max-width:750px){
+  #app #chatTab{position:relative}
+  #app #chatTab #foxN:not([hidden]){position:absolute;top:12px;right:10px;left:auto;bottom:auto;transform:none;width:7px;height:7px;min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:50%;background:#e53935;color:transparent;font-size:0;line-height:0;overflow:hidden;pointer-events:none;box-shadow:none;}
+}
+</style>
 </head><body>
 <div id="foxStartup" role="status" aria-label="WSMH 여우회 로딩 중"><div class="startup-brand"><strong>WSMH.</strong><small>PRIVATE MEMBERS CLUB</small><div class="startup-track" aria-hidden="true"></div></div></div>
 <script id="setup" type="text/plain">
