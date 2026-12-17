@@ -858,6 +858,40 @@ dialog#register.hub::backdrop{background:rgba(0,0,0,.52)!important}
 #chatHistoryBar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;border-top:1px solid #ddd;font-size:11px;color:#777}
 @media(min-width:761px){#app #board #boardDateBtn{flex:0 0 94px;width:94px;height:43px}#app #chat #chatSearchToggle{width:38px;height:38px}#app #chat .unified-notes.chat-editorial-notes{padding-right:50px!important}}
 </style>
+<style id="board-card-footer-matched">
+/* Match the review-card footer without affecting the reader or comment dialog. */
+#app #board #boardList .board-item > .board-meta {
+  border-top:1px solid #ddd; padding-top:15px; color:#666;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:nowrap; gap:12px; min-height:42px; flex:none;
+  margin-top:auto; box-sizing:border-box;
+}
+#app #board #boardList .board-item > .board-meta > .cmt-btn {
+  flex:none; margin-left:auto; border:1px solid #aaa; border-radius:20px;
+  padding:5px 11px; font-size:12px; font-weight:700; line-height:normal;
+  color:#222; background:transparent; box-shadow:none; white-space:nowrap;
+}
+#app #board #boardList .board-item > .board-meta > .cmt-btn:hover {
+  background:#e5e5e5; color:#111; text-decoration:none;
+}
+@media(min-width:761px){
+  #app #board #boardList .board-item{padding-bottom:24px;}
+}
+</style>
+<style id="board-card-compact-preview">
+/* Keep two preview lines and bring the footer directly underneath. */
+#app #board #boardList .board-item {
+  height:auto; min-height:0; max-height:none; gap:0;
+}
+#app #board #boardList .board-item > h3 { margin:0 0 10px; }
+#app #board #boardList .board-item > .board-preview {
+  margin:0; min-height:3.4em; line-height:1.7; flex:none;
+}
+#app #board #boardList .board-item > .board-meta { margin-top:12px; }
+#app #board #boardList .board-item > .board-gallery {
+  flex:none; height:64px; margin:10px 0 0;
+}
+</style>
 </head><body>
 <div id="foxStartup" role="status" aria-label="WSMH 여우회 로딩 중"><div class="startup-brand"><strong>WSMH.</strong><small>PRIVATE MEMBERS CLUB</small><div class="startup-track" aria-hidden="true"></div></div></div>
 <script id="setup" type="text/plain">
