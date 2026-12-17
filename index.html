@@ -733,7 +733,7 @@ dialog#register.hub::backdrop{background:rgba(0,0,0,.52)!important}
 #app #chat #chatStatus::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#a1a1a1}
 #app #chat #chatStatus[data-state="connected"]::before{background:#22a06b}
 #app #chat #chatStatus[data-state="error"]::before{background:#b65b51}
-#app #chat #chatStatus[data-state="error"]{flex-basis:100%;justify-content:flex-start!important}
+#app #chat #chatStatus[data-state="error"]{flex-basis:auto;justify-content:flex-end!important}
 #app #chat .chat-editorial-notes{display:flex;flex-direction:column;gap:3px}
 #app #chat .section-head.chat-editorial-head .chat-editorial-notes :is(.sub,.chat-hold-hint){font-size:12px!important;font-weight:400!important;line-height:1.55!important;color:#777!important;margin:0!important;letter-spacing:0!important}
 @media(min-width:900px){#app #chat .section-head.chat-editorial-head{gap:12px!important;margin-bottom:22px!important}#app #chat .section-head.chat-editorial-head #chatStatus{font-size:12px!important}#app #chat .section-head.chat-editorial-head .chat-editorial-notes :is(.sub,.chat-hold-hint){font-size:13px!important}}
@@ -784,7 +784,7 @@ dialog#register.hub::backdrop{background:rgba(0,0,0,.52)!important}
 #app > :is(#reviews,#board,#chat,#screen).section > .wrap > .unified-section-head > .unified-notes{display:flex!important;grid-area:auto!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin:8px 0 0!important;padding:0!important;min-width:0!important}
 #app > :is(#reviews,#board,#chat,#screen).section > .wrap > .unified-section-head > .unified-notes > :is(.sub,.chat-hold-hint,#count,#boardCount,#scStatus){display:block!important;grid-area:auto!important;font-size:var(--section-description-size)!important;font-weight:400!important;line-height:1.55!important;color:#777!important;letter-spacing:0!important;margin:0!important;padding:0!important;text-align:left!important}
 #app > :is(#reviews,#board).section > .wrap > .unified-section-head > .unified-title-row > .btn{flex:0 0 auto!important;min-height:34px!important;height:34px!important;margin:0!important;padding:6px 11px!important;background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:8px!important;font-size:12px!important;font-weight:600!important;line-height:1.3!important;white-space:nowrap!important;box-shadow:none!important}
-#app #chat .unified-section-head #chatStatus{flex:0 1 auto!important;min-width:0!important;margin:0!important}
+#app #chat .unified-section-head #chatStatus{flex:0 0 auto!important;min-width:0!important;margin:0!important;white-space:nowrap!important;overflow-wrap:normal!important;justify-content:flex-end!important}
 @media(max-width:760px){
  #app > :is(#reviews,#board,#chat,#screen).section{padding-top:20px!important}
  #app > :is(#reviews,#board,#chat,#screen).section > .wrap{padding-left:16px!important;padding-right:16px!important}
@@ -809,6 +809,27 @@ dialog#register.hub::backdrop{background:rgba(0,0,0,.52)!important}
 #register #joinForm > #joinNote:not(:empty){margin:10px 0 0!important}
 #register #joinForm > #joinSubmit{display:block!important;margin:20px 0 0!important}
 @media(min-width:761px){#register #joinForm > #joinSubmit{margin-top:24px!important}}
+</style>
+<style id="final-preview-home-join-spacing">
+/* Only the preview in the board list; reader body remains untouched. */
+#app #board .board-list .board-item .board-preview,
+#app #board .board-list .board-item .board-preview strong{color:#666!important}
+/* Match the horizontal inset of the recent review cards. */
+#app #home #homePosts .home-entry{padding-inline:14px!important}
+#app #home #homePosts .home-entry::after{right:14px!important}
+#app #home #homePosts .home-entry>strong,#app #home #homePosts .home-entry>small{max-width:calc(100% - 16px)}
+/* Add more breathing room before the registration action. */
+#register #joinForm > #joinSubmit{margin-top:30px!important}
+@media(min-width:761px){#register #joinForm > #joinSubmit{margin-top:34px!important}}
+</style>
+<style id="final-recipient-contrast">
+/* Recipient choices only: readable in the white theme, checked state distinct. */
+#reviewPeople.choice:not([hidden]),#postPeople.choice:not([hidden]){display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+:is(#reviewPeople,#postPeople).choice label{display:inline-flex!important;align-items:center!important;gap:7px!important;margin:0!important;padding:8px 12px!important;min-height:36px;box-sizing:border-box;background:#f4f4f4!important;border:1px solid #ddd!important;color:#333!important;border-radius:8px!important;cursor:pointer}
+:is(#reviewPeople,#postPeople).choice label:has(input:checked){background:#222!important;border-color:#222!important;color:#fff!important}
+:is(#reviewPeople,#postPeople).choice label input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;flex:0 0 16px!important;width:16px!important;height:16px!important;min-height:0!important;margin:0!important;accent-color:#222!important}
+:is(#reviewPeople,#postPeople).choice label:has(input:checked) input[type=checkbox]{accent-color:#fff!important}
+:is(#reviewPeople,#postPeople).choice label:focus-within{outline:2px solid #777;outline-offset:2px}
 </style>
 </head><body>
 <div id="foxStartup" role="status" aria-label="WSMH 여우회 로딩 중"><div class="startup-brand"><strong>WSMH.</strong><small>PRIVATE MEMBERS CLUB</small><div class="startup-track" aria-hidden="true"></div></div></div>
@@ -1790,7 +1811,7 @@ async function manageMsg(m,del){
 function pushChat(m,fresh){if(chatMsgs.some(x=>x.id===m.id))return;chatMsgs.push(m);if(fresh&&!$('#screen').classList.contains('hidden')&&!scChatWanted&&m.nickname!==$('#chatNick').value.trim()){scUnread++;updateScChatButton()}const log=$('#chatLog'),near=log.scrollHeight-log.scrollTop-log.clientHeight<120;log.append(chatEl(m));if(near||(fresh&&m.nickname===$('#chatNick').value.trim()))log.scrollTop=log.scrollHeight}
 async function loadChat(){const rows=await request('/rest/v1/chat_messages?select=id,owner_id,nickname,content,created_at&order=created_at.desc&limit=100');chatMsgs=[];$('#chatLog').replaceChildren();rows.reverse().forEach(m=>pushChat(m));$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
 function stopChat(){resetMedia();viewer.close();draft.value='';chatMsgs=[];$("#chatLog").replaceChildren();if(sb&&chatCh)sb.removeChannel(chatCh);chatCh=null;sb=null;chatLive=false}
-function setChatStatus(text,state='pending'){const status=$('#chatStatus');status.textContent=text;status.dataset.state=state;}
+function setChatStatus(text,state='pending'){const status=$('#chatStatus');status.textContent=state==='connected'?'연결됨':state==='error'?(text.includes('재시도')?'재연결 중':'연결 실패'):'연결 중';status.dataset.state=state;status.title=text;status.setAttribute('aria-label',text);}
 async function startChat(){stopChat();setChatStatus('연결 중');$('#chatNick').value=fixedNick();try{await loadChat()}catch(e){setChatStatus('불러오기 실패: '+e.message,'error')}
 if(!window.supabase){setChatStatus('실시간 연결 라이브러리를 불러오지 못했어요. 새로고침 해 주세요.','error');return}
 sb=supabase.createClient(SUPABASE_URL.trim(),SUPABASE_ANON_KEY.trim(),{accessToken:async()=>token||null,auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});await sb.realtime.setAuth(token);
