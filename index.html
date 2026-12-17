@@ -1092,11 +1092,19 @@ body:has(#app:not(.hidden)){background:linear-gradient(135deg,#fff,#f7f7f7)!impo
 }
 </style>
 
-<style id="mobile-chat-unread-dot">
-/* Match the existing mobile screen-share live dot without changing desktop or notice logic. */
+<style id="mobile-chat-unread-position">
+/* Preserve the original N badge; center it at the mobile screen-share dot anchor. */
 @media(max-width:750px){
-  #app #chatTab{position:relative}
-  #app #chatTab #foxN:not([hidden]){position:absolute;top:12px;right:10px;left:auto;bottom:auto;transform:none;width:7px;height:7px;min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:50%;background:#e53935;color:transparent;font-size:0;line-height:0;overflow:hidden;pointer-events:none;box-shadow:none;}
+  #chatTab{position:relative!important;}
+  #chatTab>#foxN:not([hidden]){
+    position:absolute!important;top:15.5px!important;right:13.5px!important;
+    left:auto!important;bottom:auto!important;transform:translate(50%,-50%)!important;
+    display:grid!important;place-items:center!important;box-sizing:border-box!important;
+    width:15px!important;height:15px!important;min-width:0!important;min-height:0!important;
+    padding:0!important;margin:0!important;border:0!important;border-radius:3px!important;
+    background:#222!important;color:#fff!important;font-size:10px!important;
+    font-weight:700!important;line-height:1!important;pointer-events:none!important;
+  }
 }
 </style>
 </head><body>
