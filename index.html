@@ -912,6 +912,24 @@ dialog#register.hub::backdrop{background:rgba(0,0,0,.52)!important}
 #app #board #boardList .board-item > .board-gallery{margin:10px 0 0;}
 @media(min-width:761px){#app #board #boardList .board-item{padding:23px 0 21px;}#app #board #boardList .board-date{font-size:12px;}}
 </style>
+<style id="pc-only-refinement-20261217">
+@media(min-width:761px){
+body:has(#app:not(.hidden)){background:linear-gradient(135deg,#fff,#f7f7f7)!important}
+#app:not(:has(#screen:not(.hidden)))>.wrap,#app:not(:has(#screen:not(.hidden)))>.wrap>.section-switch{background:linear-gradient(160deg,#151515,#202020)!important}
+#app #home .home-banner{background:linear-gradient(135deg,#f7f7f7,#eaeaea)!important;border-color:#ddd!important}
+#app #home .welcome-lead{color:#666!important}#app #home .welcome-brand{color:#171717!important}
+#app #home .home-copy p{color:#666!important}
+#app #reviews #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app #reviews #grid .card{background:#fff!important;border-color:#e0e0e0!important;box-shadow:none!important}
+#app #chat #sharedChatBox{height:clamp(310px,calc(100dvh - 220px),900px)!important}
+#app>#screen.section>.wrap:has(#stageWrap:not(.expanded)){grid-template-columns:minmax(0,1fr)!important}
+#app #screen .sc-bar,#app #screen #stageWrap:not(.expanded) #modes{grid-column:1/-1!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-bottom:8px!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace{display:grid!important;grid-column:1/-1!important}
+#app #screen #stageWrap:not(.expanded) #pairStage,#app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat #scChatDock,#app #screen #stageWrap:not(.expanded) #scWorkspace:not(.with-chat) #pairStage{height:var(--sc-height,65dvh)!important;min-height:280px!important}
+#app>#screen.section{padding-bottom:35vh!important}
+}
+@media(min-width:761px) and (max-width:1050px){#app #reviews #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
 </head><body>
 <div id="foxStartup" role="status" aria-label="WSMH 여우회 로딩 중"><div class="startup-brand"><strong>WSMH.</strong><small>PRIVATE MEMBERS CLUB</small><div class="startup-track" aria-hidden="true"></div></div></div>
 <script id="setup" type="text/plain">
