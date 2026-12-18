@@ -2501,7 +2501,7 @@ $('#camFlip').onclick=async()=>{
 
 
 const stageWrap=$('#stageWrap');
-function sizeScreenStage(){if(window.matchMedia('(max-width: 760px)').matches){stageWrap.style.removeProperty('--sc-height');stageWrap.style.removeProperty('--sc-pc-chat-fit');return;}if($('#screen').classList.contains('hidden'))return;const top=$('#scWorkspace').getBoundingClientRect().top;const h=window.innerHeight-Math.max(0,top)-16;stageWrap.style.setProperty('--sc-height',Math.max(280,h,Math.round(window.innerHeight*.55))+'px');if(!stageWrap.classList.contains('expanded')){stageWrap.style.setProperty('--sc-pc-chat-fit',Math.min(520,Math.max(240,Math.floor(h)))+'px')}}
+function sizeScreenStage(){if(window.matchMedia('(max-width: 760px)').matches){stageWrap.style.removeProperty('--sc-height');stageWrap.style.removeProperty('--sc-pc-chat-fit');return;}if($('#screen').classList.contains('hidden'))return;const top=$('#scWorkspace').getBoundingClientRect().top;const h=window.innerHeight-Math.max(0,top)-16;stageWrap.style.setProperty('--sc-height',Math.max(280,h,Math.round(window.innerHeight*.55))+'px');if(!stageWrap.classList.contains('expanded')){stageWrap.style.setProperty('--sc-pc-chat-fit',Math.max(240,Math.floor(window.innerHeight-Math.max(0,top+Math.max(0,$('#pairStage').getBoundingClientRect().top-$('#scWorkspace').getBoundingClientRect().top))-16))+'px')}}
 window.addEventListener('resize',sizeScreenStage);window.addEventListener('scroll',sizeScreenStage,{passive:true});
 new ResizeObserver(sizeScreenStage).observe($('#screen'));
 
@@ -2837,7 +2837,7 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
  /* Only the right chat panel is height-limited; video retains its original size. */
  #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock{
   grid-area:1/2/2/3!important;align-self:start!important;
-  height:var(--sc-pc-chat-fit,420px)!important;min-height:0!important;max-height:520px!important;
+  height:min(100%,var(--sc-pc-chat-fit,100%))!important;min-height:0!important;max-height:100%!important;
   display:flex!important;flex-direction:column!important;overflow:hidden!important;
  }
  #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock #sharedChatBox{
@@ -2870,6 +2870,74 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
  }
  #app #chat #sharedChatBox #chatForm #chatInput::placeholder{
   font-family:inherit!important;font-size:13px!important;font-weight:400!important;
+ }
+}
+</style>
+<style id="desktop-camera-controls-above-video">
+@media(min-width:761px){
+ /* Normal PC view: camera controls first; retain the exact previous video height. */
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat{
+  grid-template-rows:auto max(280px,var(--sc-height,65dvh))!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace>#camPanel{
+  grid-area:1/1/2/2!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace>#pairStage,
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#pairStage{
+  grid-area:2/1/3/2!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#camPanel{
+  grid-area:1/1/2/2!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock{
+  grid-area:2/2/3/3!important;
+ }
+ /* Full-screen PC view: same rows swapped, same video allocation and chat column. */
+ #app #screen #stageWrap#stageWrap.expanded>#scWorkspace,
+ #app #screen #stageWrap#stageWrap.expanded>#scWorkspace.with-chat{
+  grid-template-rows:auto minmax(0,1fr)!important;
+ }
+ #app #screen #stageWrap#stageWrap.expanded #scWorkspace>#camPanel{
+  grid-area:1/1/2/2!important;
+ }
+ #app #screen #stageWrap#stageWrap.expanded #scWorkspace>#pairStage{
+  grid-area:2/1/3/2!important;
+ }
+ #app #screen #stageWrap#stageWrap.expanded #scWorkspace.with-chat>#scChatDock{
+  grid-area:2/2/3/3!important;
+ }
+}
+</style>
+<style id="desktop-screen-header-aligned">
+@media(min-width:761px){
+ /* Compact left-aligned desktop navigation with equal spacing between contents. */
+ body:has(#app:not(.hidden) #screen:not(.hidden))>.top>.wrap{
+  box-sizing:border-box!important;padding-left:24px!important;padding-right:24px!important;
+ }
+ #app:has(#screen:not(.hidden))>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;}
+ #app:has(#screen:not(.hidden))>.wrap>.section-switch{
+  box-sizing:border-box!important;display:flex!important;flex-direction:row!important;
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:5px 14px!important;gap:8px!important;align-items:center!important;justify-content:flex-start!important;
+ }
+ #app:has(#screen:not(.hidden))>.wrap>.section-switch>.switch{
+  box-sizing:border-box!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  min-width:0!important;width:auto!important;max-width:none!important;flex:0 0 auto!important;margin:0!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;padding:6px 9px!important;border-width:1px!important;border-style:solid!important;text-align:left!important;
+  gap:8px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;
+ }
+ #app:has(#screen:not(.hidden))>.wrap>.section-switch>.switch>.mobile-nav-icon{
+  width:18px!important;height:18px!important;flex:0 0 18px!important;
+ }
+ #app>#screen.section>.wrap{
+  box-sizing:border-box!important;padding-left:24px!important;padding-right:24px!important;max-width:none!important;
+ }
+ #app>#screen.section>.wrap>.section-head.unified-section-head{
+  margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;
+  text-align:left!important;justify-self:stretch!important;
+ }
+ #app>#screen.section>.wrap>.section-head.unified-section-head>:is(.eyebrow,.unified-title-row,.unified-notes){
+  margin-left:0!important;padding-left:0!important;
  }
 }
 </style>
