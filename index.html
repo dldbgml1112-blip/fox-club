@@ -2501,7 +2501,7 @@ $('#camFlip').onclick=async()=>{
 
 
 const stageWrap=$('#stageWrap');
-function sizeScreenStage(){if(window.matchMedia('(max-width: 760px)').matches){stageWrap.style.removeProperty('--sc-height');stageWrap.style.removeProperty('--sc-pc-fit');return;}if($('#screen').classList.contains('hidden'))return;const top=$('#scWorkspace').getBoundingClientRect().top;const h=window.innerHeight-Math.max(0,top)-16;stageWrap.style.setProperty('--sc-height',Math.max(280,h,Math.round(window.innerHeight*.55))+'px');if(!stageWrap.classList.contains('expanded')){const fit=Math.max(150,Math.floor(h));stageWrap.style.setProperty('--sc-pc-fit',fit+'px')}}
+function sizeScreenStage(){if(window.matchMedia('(max-width: 760px)').matches){stageWrap.style.removeProperty('--sc-height');stageWrap.style.removeProperty('--sc-pc-chat-fit');return;}if($('#screen').classList.contains('hidden'))return;const top=$('#scWorkspace').getBoundingClientRect().top;const h=window.innerHeight-Math.max(0,top)-16;stageWrap.style.setProperty('--sc-height',Math.max(280,h,Math.round(window.innerHeight*.55))+'px');if(!stageWrap.classList.contains('expanded')){stageWrap.style.setProperty('--sc-pc-chat-fit',Math.min(520,Math.max(240,Math.floor(h)))+'px')}}
 window.addEventListener('resize',sizeScreenStage);window.addEventListener('scroll',sizeScreenStage,{passive:true});
 new ResizeObserver(sizeScreenStage).observe($('#screen'));
 
@@ -2834,23 +2834,10 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
  #app #screen #stageWrap:not(.expanded)>#modes>button:not([hidden]):not(.hidden)::before{
   width:18px!important;height:18px!important;flex:none!important;
  }
- /* The total workspace, including camera controls, fits the remaining viewport. */
- #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat{
-  box-sizing:border-box!important;height:var(--sc-pc-fit,48dvh)!important;min-height:0!important;
-  grid-template-rows:minmax(0,1fr) auto!important;
- }
- #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#pairStage{
-  height:100%!important;min-height:0!important;max-height:100%!important;
-  align-self:stretch!important;aspect-ratio:auto!important;grid-auto-rows:minmax(0,1fr)!important;overflow:hidden!important;
- }
- #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#pairStage>.sc-stage{
-  min-height:0!important;height:100%!important;max-height:100%!important;aspect-ratio:auto!important;
- }
- #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#camPanel{
-  min-height:0!important;align-self:start!important;
- }
+ /* Only the right chat panel is height-limited; video retains its original size. */
  #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock{
-  height:100%!important;min-height:0!important;max-height:100%!important;
+  grid-area:1/2/2/3!important;align-self:start!important;
+  height:var(--sc-pc-chat-fit,420px)!important;min-height:0!important;max-height:520px!important;
   display:flex!important;flex-direction:column!important;overflow:hidden!important;
  }
  #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock #sharedChatBox{
@@ -2868,7 +2855,6 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
  #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock #chatTray{
   flex:0 1 auto!important;max-height:54px!important;overflow:auto!important;
  }
- #app>#screen.section:has(#stageWrap:not(.expanded) #scWorkspace.with-chat){padding-bottom:12px!important;}
 }
 </style>
 <style id="desktop-chat-nickname-align">
