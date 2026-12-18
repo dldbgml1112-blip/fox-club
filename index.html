@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WSMH 여우회</title><meta name="robots" content="noindex,nofollow"><style id="startup-and-form-finishing">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>WSMH 여우회</title><meta name="robots" content="noindex,nofollow"><style id="startup-and-form-finishing">
 #foxStartup{display:none;position:fixed;inset:0;z-index:9999;background:#fff;color:#111;place-items:center;font-family:inherit}
 body:has(>#foxStartup):not(:has(>#login:not(.hidden),>#app:not(.hidden)))>#foxStartup{display:grid}
 body:has(>#foxStartup):not(:has(>#login:not(.hidden),>#app:not(.hidden)))> :is(.top,.foot){display:none!important}
@@ -2046,32 +2046,77 @@ async function compressImage(file,max=1920,quality=.82){
   return blob&&blob.size<file.size?new File([blob],'photo.webp',{type:'image/webp'}):file;
 }
 let sb=null,chatCh=null,chatMsgs=[],chatLive=false;
-let foxActionMenu=null,foxActionOwner=null;
-function closeFoxActions(){foxActionMenu?.remove();foxActionMenu=null;foxActionOwner=null}
-function bindHoldActions(target,buttons){
- if(!buttons.length)return;
- target.dataset.holdActions='true';target.tabIndex=0;target.setAttribute('aria-haspopup','menu');target.title='길게 누르거나 마우스 오른쪽 버튼을 눌러 관리해요.';
- let timer=null,startX=0,startY=0,heldAt=0,pointerId=null;
+let foxActionMenu=null,foxActionOwner=null,foxMenuOffset=null,foxMenuFrame=0;
+function closeFoxActions(){foxActionMenu?.remove();foxActionMenu=null;foxActionOwner=null;foxMenuOffset=null;cancelAnimationFrame(foxMenuFrame);foxMenuFrame=0}
+function positionFoxActions(){
+ const menu=foxActionMenu,owner=foxActionOwner;
+ if(!menu||!owner||!foxMenuOffset)return;
+ if(!owner.isConnected||!owner.getClientRects().length){closeFoxActions();return;}
+ const v=window.visualViewport,vl=v?.offsetLeft||0,vt=v?.offsetTop||0,vw=v?.width||innerWidth,vh=v?.height||innerHeight;
+ menu.style.maxHeight=Math.max(42,vh-16)+'px';menu.style.maxWidth=Math.max(110,vw-16)+'px';
+ const a=owner.getBoundingClientRect(),r=menu.getBoundingClientRect();
+ const x=a.left+foxMenuOffset.x,y=a.top+foxMenuOffset.y;
+ menu.style.left=Math.max(vl+8,Math.min(x,vl+vw-r.width-8))+'px';
+ menu.style.top=Math.max(vt+8,Math.min(y,vt+vh-r.height-8))+'px';
+}
+function scheduleFoxActions(){if(foxActionMenu&&!foxMenuFrame)foxMenuFrame=requestAnimationFrame(()=>{foxMenuFrame=0;positionFoxActions()})}
+async function foxCopyText(text){
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return;}}catch{}
+ const previous=document.activeElement,selection=previous instanceof HTMLInputElement||previous instanceof HTMLTextAreaElement?[previous.selectionStart,previous.selectionEnd]:null;
+ const area=el('textarea');area.value=text;area.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px';area.readOnly=true;(document.fullscreenElement||document.body).append(area);area.focus({preventScroll:true});area.select();area.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy')}finally{area.remove();if(previous?.isConnected&&previous!==document.body){previous.focus({preventScroll:true});if(selection&&selection[0]!=null)try{previous.setSelectionRange(...selection)}catch{}}}if(!ok)throw Error('이 브라우저에서는 복사를 지원하지 않아요. HTTPS 사이트에서 다시 시도해 주세요.');
+}
+async function foxChatPhotoBlob(path){
+ const res=await fetch(await imageUrl(path));if(!res.ok)throw Error('사진을 불러오지 못했어요.');return res.blob();
+}
+async function foxSaveChatPhoto(path){
+ const blob=await foxChatPhotoBlob(path),url=URL.createObjectURL(blob),a=el('a');
+ const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[blob.type]||'jpg';a.href=url;a.download='WSMH-photo-'+Date.now()+'.'+ext;(document.fullscreenElement||document.body).append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+async function foxCopyChatPhoto(path){
+ if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error('이 브라우저에서는 이미지 복사를 지원하지 않아요. 이미지 저장을 이용해 주세요.');
+ // Construct the clipboard item during the user gesture (Safari also requires this).
+ const png=foxChatPhotoBlob(path).then(async blob=>{if(blob.type==='image/png')return blob;const bmp=await createImageBitmap(blob);try{const c=el('canvas');c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);return await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('이미지 변환 실패')),'image/png'))}finally{bmp.close()}});
+ await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+}
+function bindHoldActions(target,makeActions){
+ target.dataset.holdActions='true';target.tabIndex=0;target.setAttribute('aria-haspopup','menu');target.title='길게 누르거나 마우스 오른쪽 버튼을 눌러 메뉴를 열어요.';
+ let timer=null,startX=0,startY=0,heldAt=0,pointerId=null,origin=null;
  const cancel=()=>{clearTimeout(timer);timer=null;pointerId=null};
- const open=(x,y)=>{closeFoxActions();const menu=el('div','fox-action-menu');menu.setAttribute('role','menu');menu.setAttribute('aria-label','관리 메뉴');foxActionOwner=target;
- for(const original of buttons){const b=el('button',original.textContent==='삭제'?'danger':'',original.textContent);b.type='button';b.setAttribute('role','menuitem');b.onclick=e=>{e.stopPropagation();closeFoxActions();original.click()};menu.append(b)}
- document.body.append(menu);foxActionMenu=menu;const rect=menu.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(x,innerWidth-rect.width-8))+'px';menu.style.top=Math.max(8,Math.min(y,innerHeight-rect.height-8))+'px';};
- target.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button,a,input,textarea,select'))return;cancel();pointerId=e.pointerId;startX=e.clientX;startY=e.clientY;timer=setTimeout(()=>{heldAt=Date.now();open(startX,startY);timer=null},550)});
+ const eligible=t=>!t.closest('a,input,textarea,select,button:not(.photoGrid button)');
+ const open=(x,y,source)=>{const actions=makeActions(source);if(!actions.length)return;closeFoxActions();const menu=el('div','fox-action-menu fox-chat-action-menu');menu.setAttribute('role','menu');menu.setAttribute('aria-label','채팅 메뉴');foxActionOwner=target;
+ const a=target.getBoundingClientRect();foxMenuOffset={x:x-a.left,y:y-a.top};
+ // Pointer interaction must not blur the composer or dismiss its keyboard.
+ menu.addEventListener('pointerdown',e=>{if(e.button===0&&document.activeElement===document.getElementById('chatInput')&&e.target.closest('button'))e.preventDefault()});
+ for(const action of actions){const b=el('button',action.label==='삭제'?'danger':'',action.label);b.type='button';b.setAttribute('role','menuitem');b.onclick=async e=>{e.stopPropagation();closeFoxActions();try{await action.run()}catch(err){alert(err.message||'처리하지 못했어요.')}};menu.append(b)}
+ (document.fullscreenElement||document.body).append(menu);foxActionMenu=menu;positionFoxActions();};
+ target.addEventListener('pointerdown',e=>{if(e.button!==0||!eligible(e.target))return;
+  if(e.pointerType==='touch'||document.activeElement===document.getElementById('chatInput'))e.preventDefault();
+  cancel();pointerId=e.pointerId;startX=e.clientX;startY=e.clientY;origin=e.target;timer=setTimeout(()=>{heldAt=Date.now();open(startX,startY,origin);timer=null},480)});
  target.addEventListener('pointermove',e=>{if(e.pointerId===pointerId&&Math.hypot(e.clientX-startX,e.clientY-startY)>10)cancel()});
  for(const event of ['pointerup','pointercancel','pointerleave'])target.addEventListener(event,cancel);
- target.addEventListener('contextmenu',e=>{if(e.target.closest('button,a,input,textarea,select'))return;e.preventDefault();e.stopPropagation();cancel();heldAt=Date.now();open(e.clientX,e.clientY)});
- target.addEventListener('click',e=>{if(Date.now()-heldAt<850){e.preventDefault();e.stopImmediatePropagation()}},true);
- target.addEventListener('keydown',e=>{if(e.target!==target)return;if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();const r=target.getBoundingClientRect();open(r.left+12,r.top+12);foxActionMenu?.querySelector('button')?.focus()}});
+ target.addEventListener('contextmenu',e=>{if(!eligible(e.target))return;e.preventDefault();e.stopImmediatePropagation();cancel();if(Date.now()-heldAt<700&&foxActionMenu)return;heldAt=Date.now();open(e.clientX,e.clientY,e.target)},true);
+ target.addEventListener('selectstart',e=>e.preventDefault());target.addEventListener('dragstart',e=>e.preventDefault());
+ target.addEventListener('click',e=>{if(Date.now()-heldAt<900){e.preventDefault();e.stopImmediatePropagation()}},true);
+ target.addEventListener('keydown',e=>{if(e.target!==target&&!(e.target.closest('.photoGrid button')&&(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))))return;if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();const r=e.target.getBoundingClientRect();open(r.left+12,r.top+12,e.target);foxActionMenu?.querySelector('button')?.focus()}});
 }
 document.addEventListener('pointerdown',e=>{if(foxActionMenu&&!foxActionMenu.contains(e.target))closeFoxActions()},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&foxActionMenu){const owner=foxActionOwner;closeFoxActions();owner?.focus();e.preventDefault();e.stopImmediatePropagation()}},true);
-document.addEventListener('scroll',e=>{if(foxActionMenu&&!foxActionMenu.contains(e.target))closeFoxActions()},true);
+document.getElementById('sharedChatBox').addEventListener('contextmenu',e=>{if(e.target.closest('.chat-bubble'))e.preventDefault();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&foxActionMenu){const owner=foxActionOwner;closeFoxActions();owner?.focus({preventScroll:true});e.preventDefault();e.stopImmediatePropagation()}},true);
+// Browser/keyboard resize and scroll are not an outside click: keep the menu open.
+document.addEventListener('scroll',scheduleFoxActions,true);
+window.visualViewport?.addEventListener('resize',scheduleFoxActions);
+window.visualViewport?.addEventListener('scroll',scheduleFoxActions);
+window.addEventListener('resize',scheduleFoxActions);
+document.addEventListener('fullscreenchange',closeFoxActions);
+for(const section of ['chat','screen'])new MutationObserver(()=>{if(foxActionOwner&&!foxActionOwner.getClientRects().length)closeFoxActions();else scheduleFoxActions()}).observe(document.getElementById(section),{attributes:true,attributeFilter:['class']});
 function chatEl(m){const mine=m.nickname===$('#chatNick').value.trim(),row=el('div','chat-row'+(mine?' mine':'')),b=el('div','chat-bubble');if(!mine)b.append(el('div','chat-name',m.nickname));const caption=galleryFor(b,m);if(caption)b.append(el('div','chat-text',caption));b.append(el('div','chat-time',new Date(m.created_at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})));row.dataset.mid=m.id;
-if(own(m)){
- const tools=[];
- for(const label of ['수정','삭제']){
- const btn=el('button','',label);btn.type='button';btn.onclick=()=>manageMsg(m,label==='삭제');tools.push(btn)}
- bindHoldActions(b,tools)}
+ if(m.id!=null){const paths=unpack(m.content).paths;bindHoldActions(b,source=>{
+  const actions=[],text=unpack(m.content).text;if(text.trim())actions.push({label:'복사',run:()=>foxCopyText(text)});
+  const chosen=source?.closest('.photoGrid button'),index=chosen?Number(chosen.dataset.photoIndex):-1;
+  const photos=index>=0&&paths[index]?[{path:paths[index],i:index}]:paths.map((path,i)=>({path,i}));
+  for(const {path,i} of photos){const suffix=photos.length>1?' '+(i+1):'';actions.push({label:'이미지 저장'+suffix,run:()=>foxSaveChatPhoto(path)});actions.push({label:'이미지 복사'+suffix,run:()=>foxCopyChatPhoto(path)})}
+  if(own(m)){actions.push({label:'수정',run:()=>manageMsg(m,false)},{label:'삭제',run:()=>manageMsg(m,true)})}return actions;
+ });}
  row.append(b);return row}
 function dropMsg(id){
  chatMsgs=chatMsgs.filter(m=>String(m.id)!==String(id));document.querySelector('#chatLog [data-mid="'+CSS.escape(String(id))+'"]')?.remove()
@@ -2129,8 +2174,17 @@ function attach(files){
  if(files.some(f=>!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)||f.size>8388608))return alert('사진은 JPG, PNG, WEBP, GIF 형식으로 장당 8MB까지 가능해요.');
  queue.push(...files.map(file=>({file,url:URL.createObjectURL(file)})));refreshTray()
 }
-$('#addChatPhoto').onclick=()=>chatPicker.click();
-chatPicker.onchange=()=>{attach([...chatPicker.files]);chatPicker.value=''};
+let photoOnly=false,photoFocus=false;
+$('#addChatPhoto').addEventListener('pointerdown',e=>{photoFocus=document.activeElement===draft;if(photoFocus)e.preventDefault()});
+$('#addChatPhoto').onclick=()=>{photoFocus=photoFocus||document.activeElement===draft;chatPicker.click()};
+function restorePhotoFocus(){if(photoFocus&&draft.getClientRects().length){draft.focus({preventScroll:true});}photoFocus=false;}
+chatPicker.addEventListener('cancel',restorePhotoFocus);
+chatPicker.onchange=()=>{
+ const files=[...chatPicker.files];chatPicker.value='';
+ const before=queue.length;attach(files);
+ restorePhotoFocus();
+ if(queue.length>before){photoOnly=true;try{$('#chatForm').requestSubmit()}finally{photoOnly=false}}
+};
 draft.addEventListener('paste',e=>{const files=[...e.clipboardData.files];if(files.length){e.preventDefault();attach(files)}});
 async function showSlide(i){
  const seq=++readSeq;pos=i;const img=$('#bigPhoto');img.removeAttribute('src');img.classList.remove('zoom');img.alt='불러오는 중…';
@@ -2147,20 +2201,20 @@ function galleryFor(b,m){
  if(paths.length){
  const box=el('div','photoGrid'+(paths.length===1?' single':''));b.append(box);
  paths.forEach((path,i)=>{
- const btn=el('button'),img=el('img');btn.type='button';img.alt='사진 '+(i+1);img.loading='lazy';btn.append(img);box.append(btn);
- btn.onclick=()=>{album=paths;viewer.showModal();showSlide(i)};
+ const btn=el('button'),img=el('img');btn.type='button';btn.dataset.photoIndex=String(i);img.draggable=false;img.alt='사진 '+(i+1);img.loading='lazy';btn.append(img);box.append(btn);
+ btn.onclick=()=>{draft.blur();album=paths;viewer.showModal();showSlide(i)};
  if(m.local)img.src=path;else setImageSrc(img,path)
  })
  }
  return parsed.text
 }
 $('#chatForm').onsubmit=async e=>{
- e.preventDefault();const nickname=$('#chatNick').value.trim(),caption=draft.value.trim();
+ e.preventDefault();const onlyPhotos=photoOnly,nickname=$('#chatNick').value.trim(),caption=onlyPhotos?'':draft.value.trim();
  if(sending||!nickname||(!caption&&!queue.length))return;
  if(caption.length>draft.maxLength)return alert('사진 설명을 '+draft.maxLength+'자 이하로 줄여 주세요.');
  if(!$('#chatSearchPanel').hidden)closeChatSearch();
  const batch=queue.slice(),pending=chatEl({nickname,content:caption,local:batch.map(x=>x.url),created_at:Date.now()});
- sending=true;draft.value='';$('#addChatPhoto').disabled=true;$('#sendChat').disabled=true;
+ sending=true;if(!onlyPhotos)draft.value='';$('#addChatPhoto').disabled=true;$('#sendChat').disabled=true;
  pending.style.opacity='.65';const info=pending.querySelector('.chat-time');info.textContent='전송 중';$('#chatLog').append(pending);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;
  try{
  const paths=[];
@@ -2174,7 +2228,7 @@ $('#chatForm').onsubmit=async e=>{
  const rows=await request('/rest/v1/chat_messages',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({nickname,content,media:paths})});
  if(!token)return;
  pending.remove();resetMedia();(rows||[]).forEach(m=>pushChat(m,true))
- }catch(err){if(token){if(!draft.value)draft.value=caption;setChatStatus('전송 실패 · '+err.message,'error')}}
+ }catch(err){if(token){if(!onlyPhotos&&!draft.value)draft.value=caption;setChatStatus('전송 실패 · '+err.message,'error')}}
  finally{pending.remove();sending=false;$('#addChatPhoto').disabled=false;$('#sendChat').disabled=false}
 };
 
@@ -2415,4 +2469,120 @@ for(const id of ['localVideo','scVideo']){
  if(window.ResizeObserver)new ResizeObserver(layout).observe(stage);
  v.addEventListener('loadedmetadata',layout);v.addEventListener('emptied',layout);window.addEventListener('resize',layout);layout();
 }
-})();</script></body></html>
+})();</script><style id="btwn-mobile-keyboard-chat">
+@media(max-width:760px){
+ html.btwn-chat-keyboard,html.btwn-chat-keyboard body{scroll-behavior:auto!important;overscroll-behavior:none;overflow:hidden!important}
+ html.btwn-chat-keyboard #app #chat.section{
+  position:fixed!important;inset:auto!important;top:var(--btwn-kb-top,0px)!important;left:var(--btwn-kb-left,0px)!important;
+  width:var(--btwn-kb-width,100vw)!important;height:min(var(--btwn-kb-height,100dvh),100dvh)!important;
+  min-height:0!important;max-height:none!important;margin:0!important;padding:8px 0 var(--btwn-kb-bottom,8px)!important;
+  display:flex!important;flex-direction:column!important;z-index:100!important;background:#fff!important;overflow:hidden!important;box-sizing:border-box!important;
+ }
+ html.btwn-chat-keyboard #app #chat.section>.wrap{width:100%!important;max-width:none!important;flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;padding:0 16px!important;margin:0!important;gap:8px!important;overflow:hidden!important;transform:none!important;translate:none!important;opacity:1!important;animation:none!important}
+ html.btwn-chat-keyboard #app > #chat.section > .wrap > .section-head.unified-section-head.chat-editorial-head{flex:0 0 auto!important;margin:0!important;gap:0!important;padding:0!important}
+ /* Compact title only while typing, leaving more space for actual conversation. */
+ html.btwn-chat-keyboard #app > #chat.section > .wrap > .unified-section-head.chat-editorial-head>.eyebrow,
+ html.btwn-chat-keyboard #app > #chat.section > .wrap > .unified-section-head.chat-editorial-head>.chat-editorial-notes{display:none!important}
+ html.btwn-chat-keyboard #app #chat #chatSearchPanel:not([hidden]){flex:0 1 auto!important;min-height:0!important;max-height:30%!important;overflow:auto!important;margin:0!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox{position:relative!important;inset:auto!important;flex:1 1 0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .chat-log{flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;padding:10px!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .chat-log>*{flex-shrink:0}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox :is(#chatForm,#chatHistoryBar,#trayInfo){flex:0 0 auto!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox #chatTray{flex:0 1 auto!important;max-height:65px!important;overflow:auto!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox #chatInput{font-size:16px!important}
+ html.btwn-chat-keyboard #app #chat.section>.wrap{justify-content:flex-start!important;max-height:100%!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox #chatForm{position:relative!important;inset:auto!important;flex-shrink:0!important;margin:0!important;z-index:2!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .chat-hold-hint{display:none!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .chat-log[hidden]{display:none!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .chat-log{scrollbar-width:thin}
+ @media(max-height:250px){
+  html.btwn-chat-keyboard #app #chat.section{padding-top:3px!important;}
+  html.btwn-chat-keyboard #app #chat.section>.wrap{gap:3px!important;}
+  html.btwn-chat-keyboard #app #chat .unified-title-row{min-height:25px!important;}
+  html.btwn-chat-keyboard #app #chat .unified-title-row h2{font-size:17px!important;}
+ }
+}
+</style>
+<style id="btwn-chat-menu-and-space">
+#sharedChatBox .chat-bubble[data-hold-actions],#sharedChatBox .chat-bubble[data-hold-actions] *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+#sharedChatBox .photoGrid :is(button,img){-webkit-touch-callout:none!important;-webkit-user-drag:none;touch-action:pan-y}
+.fox-chat-action-menu{min-width:154px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;padding:5px;border-radius:12px}
+.fox-chat-action-menu button{font-size:13px;min-height:42px;padding:11px 14px;border-radius:7px}
+.fox-chat-action-menu button+button{border-top:1px solid #f0f0f0}
+.btwn-hide-keyboard{display:none!important}
+@media(max-width:760px){
+ html.btwn-chat-keyboard #app #chat.section{padding-top:3px!important}
+ html.btwn-chat-keyboard #app #chat.section>.wrap{padding:0 8px!important;gap:4px!important}
+ html.btwn-chat-keyboard #app #chat .chat-title-row{min-height:28px!important;gap:6px!important;flex-wrap:nowrap!important}
+ html.btwn-chat-keyboard #app #chat .chat-title-row h2{font-size:17px!important;line-height:1.2!important;white-space:nowrap!important}
+ html.btwn-chat-keyboard #app #chat .chat-title-row #chatStatus{margin-left:auto!important;font-size:10px!important;white-space:nowrap!important}
+ html.btwn-chat-keyboard #app #chat .btwn-hide-keyboard{display:block!important;flex:0 0 auto!important;min-height:28px!important;padding:4px 7px!important;border:1px solid #ddd!important;border-radius:6px!important;background:#f5f5f5!important;color:#444!important;font-size:10px!important;white-space:nowrap!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .chat-log{padding:6px 8px!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .chat-form{padding:5px 7px!important;gap:5px!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .photoGrid{width:min(66vw,340px);max-width:100%}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .photoGrid.single button{aspect-ratio:4/3}
+}
+</style>
+<style id="btwn-writing-scope-and-chat-final">
+#sharedChatBox .photoGrid img{pointer-events:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none!important;user-select:none!important}
+#sharedChatBox .photoGrid button{touch-action:pan-y;-webkit-touch-callout:none!important}
+@media(max-width:760px){
+ html.btwn-chat-keyboard #app #chat.section>.wrap{padding:0 16px!important;gap:6px!important}
+ html.btwn-chat-keyboard #app #chat .chat-title-row h2{font-size:20px!important}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .photoGrid{width:min(66vw,340px);max-width:100%}
+ html.btwn-chat-keyboard #app #chat #sharedChatBox .photoGrid.single button{aspect-ratio:4/3}
+}
+</style>
+<style id="btwn-composer-visible">
+@media(max-width:750px){
+html:not(.btwn-chat-keyboard) #app:not(.hidden):has(>#chat:not(.hidden)){padding-bottom:0!important}
+html:not(.btwn-chat-keyboard) #app #chat.section:not(.hidden){position:fixed!important;top:var(--btwn-chat-top,56px)!important;bottom:var(--btwn-chat-nav,78px)!important;left:0;right:0;width:100%;min-height:0!important;height:auto!important;padding-bottom:8px!important;overflow:hidden;display:flex;flex-direction:column}
+html:not(.btwn-chat-keyboard) #app #chat.section>.wrap{display:flex;flex-direction:column;flex:1 1 0;min-height:0;width:100%;overflow:hidden}
+html:not(.btwn-chat-keyboard) #app #chat .section-head{flex:none}
+html:not(.btwn-chat-keyboard) #app #chat #chatSearchPanel:not([hidden]){flex:0 1 auto;min-height:0;max-height:30%;overflow:auto}
+html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox{display:flex!important;flex-direction:column;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden}
+html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox .chat-log{flex:1 1 0!important;height:0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain}
+html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox .chat-log>*{flex-shrink:0}
+html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatForm{flex:0 0 auto!important;margin:0!important}
+html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65px;overflow:auto;flex:0 1 auto}
+}
+</style>
+<script id="btwn-mobile-keyboard-controller">
+(()=>{
+ const root=document.documentElement,vv=window.visualViewport,input=document.getElementById('chatInput'),box=document.getElementById('sharedChatBox'),chat=document.getElementById('chat'),app=document.getElementById('app'),log=document.getElementById('chatLog');
+ if(!input||!box||!chat||!app||!log)return;
+ const mobile=matchMedia('(max-width:760px)'),android=/Android/i.test(navigator.userAgent);
+ const visible=()=>!app.classList.contains('hidden')&&!chat.classList.contains('hidden')&&chat.contains(box);
+ // In Android Chrome the layout viewport is resized by interactive-widget=resizes-content.
+ // Use the smaller visible extent if a browser still resizes only the visual viewport.
+ const extent=()=>{const y=Math.max(0,vv?.offsetTop||0),layout=window.innerHeight||root.clientHeight,visual=vv?.height||layout;return {y,x:vv?.offsetLeft||0,w:vv?.width||innerWidth,h:Math.max(0,Math.min(visual,layout-y))};};
+ let resting=extent().h,savedScroll=0,active=false,session=false,frame=0,monitor=0,restoreFrame=0,last='';
+ function anchor(){const l=document.getElementById('chatHistoryLog');const target=l&&!l.hidden?l:log;return {target,bottom:target.scrollHeight-target.clientHeight-target.scrollTop<100,top:target.scrollTop};}
+ function restore(a){if(a.bottom)a.target.scrollTop=a.target.scrollHeight;else a.target.scrollTop=a.top;}
+ function close(){if(!active)return;const a=anchor();active=false;last='';root.classList.remove('btwn-chat-keyboard');for(const key of ['top','left','width','height','bottom'])root.style.removeProperty('--btwn-kb-'+key);restore(a);if(visible()){window.scrollTo({top:savedScroll,behavior:'instant'});cancelAnimationFrame(restoreFrame);restoreFrame=requestAnimationFrame(()=>{if(!active&&visible()){window.scrollTo({top:savedScroll,behavior:'instant'});restore(a);}});}}
+ function stop(){session=false;clearInterval(monitor);monitor=0;}
+ function update(){frame=0;const {h,y,x,w}=extent();if(!mobile.matches||!visible()){close();stop();resting=h;return;}
+  const focused=document.activeElement===input;
+  if(!session&&!focused){close();resting=h;return;}
+  const keyboard=resting-h>90;
+  if(!keyboard){close();if(!focused){stop();resting=h;}return;}
+  if(!session)return;
+  // The viewport already accounts for browser/keyboard accessories when reported.
+  // Only a small safety inset, so photos and messages have more space.
+  const bottom=8;
+  const key=[h,y,x,w,bottom].join('/');if(key===last&&active)return;
+  const a=anchor();last=key;
+  for(const [name,value] of Object.entries({top:y,left:x,width:w,height:h,bottom}))root.style.setProperty('--btwn-kb-'+name,value+'px');
+  if(!active){active=true;root.classList.add('btwn-chat-keyboard');}
+  restore(a);scheduleFoxActions();
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+ function begin(){if(!mobile.matches||!visible())return;if(!session){session=true;savedScroll=window.scrollY;resting=Math.max(resting,extent().h);clearInterval(monitor);monitor=setInterval(schedule,90);}schedule();}
+ input.addEventListener('focus',begin);input.addEventListener('pointerdown',()=>{if(document.activeElement===input)begin();});input.addEventListener('blur',schedule);
+ vv?.addEventListener('resize',schedule);vv?.addEventListener('scroll',schedule);window.addEventListener('resize',schedule);mobile.addEventListener?.('change',schedule);
+ new MutationObserver(schedule).observe(chat,{attributes:true,attributeFilter:['class']});new MutationObserver(schedule).observe(app,{attributes:true,attributeFilter:['class']});
+ document.getElementById('sendChat').addEventListener('pointerdown',e=>{if(active&&document.activeElement===input)e.preventDefault();});
+})();
+</script>
+<script id="btwn-composer-viewport">(()=>{const r=document.documentElement,t=document.querySelector('.top'),n=document.querySelector('#app>.wrap>.section-switch');function fit(){if(t)r.style.setProperty('--btwn-chat-top',Math.max(0,t.getBoundingClientRect().bottom)+'px');if(n&&n.offsetHeight)r.style.setProperty('--btwn-chat-nav',n.offsetHeight+'px');}window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);if(typeof ResizeObserver!=='undefined'){const o=new ResizeObserver(fit);if(t)o.observe(t);if(n)o.observe(n);}fit();})();</script>
+</body></html>
