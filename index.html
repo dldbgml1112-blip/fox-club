@@ -2781,4 +2781,37 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
 @media(max-width:760px) and (orientation:portrait){#app #screen #stageWrap#stageWrap.expanded[data-view=both] #scWorkspace>#pairStage{flex-direction:column!important;}}
 @media(min-width:761px), (min-width:560px) and (orientation:landscape){#app #screen #stageWrap#stageWrap.expanded>#scWorkspace.with-chat{grid-template-columns:minmax(0,1fr) minmax(220px,min(34vw,340px))!important;grid-template-rows:minmax(0,1fr) auto!important;}#app #screen #stageWrap#stageWrap.expanded #scWorkspace.with-chat>#scChatDock{grid-area:1/2/3/3!important;}}
 </style>
+<style id="desktop-screen-chat-right">
+/* Desktop only: retain the camera controls below the video, with chat beside both. */
+@media(min-width:761px){
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(245px,clamp(245px,25vw,340px))!important;
+  grid-template-rows:max(280px,var(--sc-height,65dvh)) auto!important;
+  gap:8px 12px!important;align-items:stretch!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#pairStage{
+  grid-area:1/1/2/2!important;min-width:0!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#camPanel{
+  grid-area:2/1/3/2!important;min-width:0!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock{
+  grid-area:1/2/3/3!important;align-self:stretch!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  min-width:0!important;margin:0!important;overflow:hidden!important;
+  contain:size;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock #sharedChatBox{
+  display:flex!important;flex-direction:column!important;flex:1 1 0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;min-width:0!important;overflow:hidden!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock .chat-log{
+  flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;
+ }
+ #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock #chatForm{
+  flex:0 0 auto!important;min-width:0!important;
+ }
+}
+</style>
 </body></html>
