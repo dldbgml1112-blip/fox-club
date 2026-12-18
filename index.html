@@ -1107,7 +1107,81 @@ body:has(#app:not(.hidden)){background:linear-gradient(135deg,#fff,#f7f7f7)!impo
   }
 }
 </style>
-</head><body>
+<style>#camPanel{margin:8px 0} .cam-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cam-controls button{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 3px;font-size:12px;min-height:34px}#camStatus{font-size:11px;color:var(--muted)}#camStatus:not(:empty){margin:5px 0}#camTiles{display:flex;gap:8px;overflow:auto}#camTiles>div{position:relative;flex:0 0 clamp(100px,20vw,180px);aspect-ratio:4/3;background:#111;border-radius:8px;overflow:hidden}#camTiles video{width:100%;height:100%;object-fit:cover}#camTiles span{position:absolute;bottom:4px;left:5px;background:#000a;color:white;font-size:10px;padding:3px 5px;border-radius:4px}</style><style>#camTiles{display:none!important}#camPanel .cam-controls button{background:#141414;color:white;border:0;border-radius:8px;min-height:48px;font-weight:700}#camPanel .cam-controls button:disabled{opacity:.45}</style><style id="compact-camera-controls">#app #screen #camToggle{--cinema-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2213%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22m16%2010%205-3v10l-5-3%22/%3E%3C/svg%3E")}
+#app #screen #camMic{--cinema-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%223%22/%3E%3Cpath%20d%3D%22M5%2010v2a7%207%200%200%200%2014%200v-2M12%2019v3m-4%200h8%22/%3E%3C/svg%3E")}
+#app #screen #camFlip{--cinema-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%223%22/%3E%3Cpath%20d%3D%22m8%206%202-3h4l2%203M8%2012a4%204%200%200%201%207-2l1%202m0-3v3h-3m3%203a4%204%200%200%201-7%202l-1-2m0%203v-3h3%22/%3E%3C/svg%3E")}
+#app #screen #camRotate{--cinema-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207v5h-5M20%2012a8%208%200%201%200-2%205%22/%3E%3C/svg%3E")}
+
+#app #screen #camPanel{grid-column:1; margin:0!important;min-width:0;align-self:start}
+#app #screen #camPanel .cam-controls{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,4vw,24px);padding:8px 0 2px}
+#app #screen #camPanel .cam-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent!important;color:#333!important;border:0!important;border-radius:0!important;min-height:0!important;padding:0!important;font-size:10px;font-weight:500;white-space:nowrap;box-shadow:none!important}
+#app #screen #camPanel .cam-controls button:before{content:"";display:block;width:36px;height:36px;background:#eee;border-radius:50%;mask:none;-webkit-mask:none;background-image:var(--cinema-icon);background-repeat:no-repeat;background-position:center;background-size:18px}
+#app #screen #camPanel :is(#camMic,#camFlip):disabled{display:flex!important;opacity:.45!important;cursor:default}
+#app #screen #camPanel #camStatus:empty{display:none}
+#app #screen #camPanel #camStatus{overflow-wrap:anywhere;text-align:center}
+#app #screen #scWorkspace>.wsmh-rotation-hint{display:none!important}
+#app #screen #scWorkspace>#pairStage{grid-row:1!important}
+#app #screen #scWorkspace>#camPanel{grid-row:2!important}
+#app #screen #scWorkspace:not(.with-chat)>#scChatDock{grid-row:3!important}
+#app #screen #stageWrap.expanded #scWorkspace{grid-template-rows:minmax(0,1fr) auto!important}
+@media(max-width:760px){#app #screen #scWorkspace.with-chat>#scChatDock{grid-row:3!important}#app #screen #stageWrap.expanded #scWorkspace.with-chat{grid-template-rows:minmax(0,1fr) auto minmax(0,35%)!important}}
+</style><style id="camera-approved-order-fix">
+#app #screen #camPanel .cam-controls button{width:auto!important;flex:0 0 auto!important;min-width:44px!important}
+#app #screen #camPanel .cam-controls{justify-content:center!important;gap:clamp(12px,5vw,28px)!important;padding:0 0 12px!important}
+#app #screen #camPanel .cam-controls button:before{width:38px;height:38px}
+#app #screen .unified-notes .sub:not(#scStatus){display:none!important}
+#app #screen #scWorkspace.with-chat>#scChatDock{grid-column:2;grid-row:1/3}
+@media(max-width:760px){
+#app #screen #stageWrap:not(.expanded) #camPanel{order:5!important;width:100%!important;margin:0!important}
+#app #screen #stageWrap:not(.expanded) #pairStage{margin-bottom:10px!important}
+#app #screen #stageWrap:not(.expanded) #scChatDock{order:6!important}
+#app #screen #scWorkspace.with-chat>#scChatDock{grid-column:1;grid-row:3!important}
+}
+</style><style id="camera-four-fixed">#app #screen #camPanel .cam-controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;width:min(100%,320px)!important;margin:0 auto!important}#app #screen #camPanel .cam-controls button{width:100%!important;min-width:0!important;font-size:11px!important}#app #screen #camPanel .cam-controls button:before{width:38px!important;height:38px!important}</style><style id="camera-fullscreen-isolated">#app #screen #stageWrap.expanded #scWorkspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:8px!important;flex:1 1 0!important;min-height:0!important;height:auto!important;align-content:stretch!important}
+#app #screen #stageWrap.expanded #scWorkspace>#pairStage{grid-row:1!important;grid-column:1!important;height:100%!important;min-height:0!important;max-height:100%!important;aspect-ratio:auto!important;order:0!important;align-self:stretch!important;margin:0!important;grid-auto-rows:minmax(0,1fr)!important}
+#app #screen #stageWrap.expanded #scWorkspace>#camPanel{grid-row:2!important;grid-column:1!important;position:static!important;inset:auto!important;order:0!important;align-self:center!important;min-height:0!important;width:100%!important}
+#app #screen #stageWrap.expanded #camPanel .cam-controls{padding:0!important}
+#app #screen #stageWrap.expanded #camPanel .cam-controls button{color:#eee!important;display:flex!important;visibility:visible!important}
+#app #screen #stageWrap.expanded #scWorkspace.with-chat{grid-template-rows:minmax(0,1fr) auto minmax(0,34%)!important}
+#app #screen #stageWrap.expanded #scWorkspace.with-chat>#scChatDock{grid-row:3!important;grid-column:1!important;min-height:0!important;order:0!important}
+#app #screen #stageWrap.expanded #pairStage .sc-stage{height:100%!important;min-height:0!important;max-height:100%!important;aspect-ratio:auto!important}
+@media(max-width:760px) and (orientation:portrait){#app #screen #stageWrap.expanded[data-view=both] #pairStage{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}#app #screen #stageWrap.expanded #modes{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin-bottom:8px!important}#app #screen #stageWrap.expanded #modes button{min-height:42px!important;height:auto!important;padding:5px!important;font-size:11px!important}#app #screen #stageWrap.expanded #modes #exitStage{grid-column:auto!important}}
+@media(min-width:761px), (min-width:560px) and (orientation:landscape){#app #screen #stageWrap.expanded #scWorkspace.with-chat{grid-template-columns:minmax(0,1fr) minmax(220px,min(34vw,340px))!important;grid-template-rows:minmax(0,1fr) auto!important}#app #screen #stageWrap.expanded #scWorkspace.with-chat>#scChatDock{grid-row:1/3!important;grid-column:2!important}}
+#app #screen #camPanel .cam-controls button{display:flex!important;visibility:visible!important}
+
+#app #screen #stageWrap.expanded #scWorkspace>.wsmh-rotation-hint{display:none!important}
+#app #screen #stageWrap.expanded #scWorkspace>#camPanel{grid-row:2!important;grid-column:1!important;position:relative!important;align-self:stretch!important;z-index:1!important;overflow:visible!important}
+#app #screen #stageWrap.expanded #scWorkspace>#pairStage{grid-row:1!important;grid-column:1!important;position:relative!important;inset:auto!important;overflow:hidden!important}
+#app #screen #stageWrap.expanded #pairStage .sc-stage{position:relative!important;inset:auto!important;width:100%!important;min-width:0!important}
+#app #screen #stageWrap.expanded[data-view=both] #pairStage{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important}
+@media(max-width:760px) and (orientation:portrait){#app #screen #stageWrap.expanded[data-view=both] #pairStage{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}}
+#app #screen #camPanel .cam-controls button{display:flex!important;visibility:visible!important}
+</style><style id="approved-camera-final">
+#app #screen .sc-bar,#app #screen #stageWrap:not(.expanded) #modes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#app #screen .sc-bar button:not([hidden]):not(.hidden),#app #screen #stageWrap:not(.expanded) #modes button:not([hidden]){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:66px!important;min-height:66px!important;border-radius:9px!important;gap:6px!important;font-size:12px!important}
+#app #screen .sc-bar button:not([hidden]):not(.hidden),#app #screen #modes button[aria-pressed=true]{background:#141414!important;color:#fff!important;border:0!important}
+#app #screen #modes button[aria-pressed=false],#app #screen #modes button:not([aria-pressed]){background:#eee!important;color:#222!important;border:0!important}
+#app #screen #camPanel .cam-controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:300px!important;margin:0 auto!important;gap:8px!important;padding:8px 0!important}
+#app #screen #camPanel .cam-controls button{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;min-height:58px!important;height:auto!important;background:transparent!important;color:#444!important;font-size:11px!important;opacity:1!important}
+#app #screen #camPanel .cam-controls button:disabled:before{opacity:.45}
+#app #screen #camPanel .cam-controls button:before{width:38px!important;height:38px!important;background-color:#eee!important;background-size:19px!important}
+#app #screen #stageWrap.expanded #camPanel .cam-controls button{color:#eee!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace>#pairStage{grid-column:1!important;grid-row:1!important;order:0!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace>#camPanel{grid-column:1!important;grid-row:2!important;order:0!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace>#scChatDock{grid-column:1!important;grid-row:3!important;order:0!important}
+</style><style id="camera-order-final-correction">
+@media(max-width:760px){
+#app #screen>.wrap:has(#stageWrap:not(.expanded)){display:flex!important;flex-direction:column!important}
+#app #screen #stageWrap:not(.expanded),#app #screen #stageWrap:not(.expanded) #scWorkspace{display:contents!important}
+#app #screen>.wrap:has(#stageWrap:not(.expanded))>.section-head{order:0!important}
+#app #screen>.wrap:has(#stageWrap:not(.expanded))>.sc-bar{order:1!important}
+#app #screen #stageWrap:not(.expanded)>#modes{order:2!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace>#pairStage{order:3!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace>#camPanel{order:4!important}
+#app #screen #stageWrap:not(.expanded) #scWorkspace>#scChatDock{order:5!important}
+}
+</style></head><body>
 <div id="foxStartup" role="status" aria-label="WSMH 여우회 로딩 중"><div class="startup-brand"><strong>WSMH.</strong><small>PRIVATE MEMBERS CLUB</small><div class="startup-track" aria-hidden="true"></div></div></div>
 <script id="setup" type="text/plain">
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업해 주세요.
@@ -2275,7 +2349,7 @@ $('#cmtForm').onsubmit=async e=>{e.preventDefault();const nickname=$('#cmtNick')
 /* ===== 화면 공유 (WebRTC, 영상은 P2P) ===== */
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]; // TURN을 쓰게 되면 여기에 추가
 let sbS=null,scCh=null,scStream=null,scPeers={},scSharing=false;const scMe=crypto.randomUUID();
-function scStatus(t){$('#scStatus').textContent=t}
+function scStatus(t){$('#scStatus').textContent=t.includes('이 기기/브라우저는')?'화면 공유 시작은 PC에서 가능해요.':t}
 let scRemoteLive=false;
 function scBadge(on){scRemoteLive=on;scBadgeRender()}
 function scBadgeRender(){$('#scTab').classList.toggle('sc-live',scSharing||scRemoteLive)}
@@ -2289,10 +2363,11 @@ function scRelease(id){const p=scPeers[id];if(!p)return;p.hold=false;p.out.forEa
 async function scFlush(p){p.ready=true;for(const c of p.queue){try{await p.pc.addIceCandidate(c)}catch{}}p.queue=[]}
 function clearRemote(){
  Object.keys(scPeers).filter(k=>k.startsWith('in:')).forEach(scClose);
- $('#scVideo').srcObject=null;$('#scVideo').classList.add('sc-no-stream');$('#scEmpty').classList.remove('hidden');scBadge(false)
+ screenRemoteStream=null;camRender();scBadge(false)
 }
 async function scOnSig({payload:m}){
  if(!m||m.from===scMe||(m.to&&m.to!==scMe))return;
+ if(m.type.startsWith('cam-'))return camSignal(m);
  const incoming='in:'+m.from,outgoing='out:'+m.from;
  try{
  if(m.type==='live'){scBadge(true);scSend({type:'watch',to:m.from})}
@@ -2304,7 +2379,7 @@ async function scOnSig({payload:m}){
  scSend({type:'offer',to:m.from,sdp:p.pc.localDescription,sid:p.sid});scRelease(outgoing)}
  if(m.type==='offer'){
  clearRemote();scBadge(true);const p=scPeer(incoming);p.sid=m.sid;
- p.pc.ontrack=e=>{if(scPeers[incoming]!==p)return;const v=$('#scVideo');v.srcObject=e.streams[0];v.classList.remove('sc-no-stream');$('#scEmpty').classList.add('hidden');v.play().catch(()=>scStatus('소리 버튼을 눌러 재생해 주세요'))};
+ p.pc.ontrack=e=>{if(scPeers[incoming]!==p)return;const v=$('#scVideo');screenRemoteStream=e.streams[0];camRender();v.play().catch(()=>scStatus('소리 버튼을 눌러 재생해 주세요'))};
  await p.pc.setRemoteDescription(m.sdp);await scFlush(p);await p.pc.setLocalDescription(await p.pc.createAnswer());
  scSend({type:'answer',to:m.from,sdp:p.pc.localDescription,sid:p.sid});scRelease(incoming)}
  if(m.type==='answer'){const p=scPeers[outgoing];if(p&&p.sid===m.sid){await p.pc.setRemoteDescription(m.sdp);await scFlush(p)}}
@@ -2313,6 +2388,36 @@ async function scOnSig({payload:m}){
  }catch(e){scStatus('연결 오류 · 다시 연결을 눌러 주세요. '+e.message)}
 }
 $('#watchAgain').onclick=()=>{if(scCh?.state==='joined'){scStatus('상대방 화면 확인 중');scSend({type:'watch'})}else{scStatus('신호 연결 재시도 중');const ch=scCh;scCh=null;sbS=null;if(ch)sb?.removeChannel(ch).finally(scJoin);else if(sb)scJoin()}};
+
+const camPeers=new Map(),camRemote=new Map();let camStream=null,camBusy=false,camFacing='user',camEpoch=0;
+const camPanel=document.createElement('div');camPanel.id='camPanel';camPanel.innerHTML=`<div class="cam-controls"><button type="button" id="camToggle">카메라 켜기</button><button type="button" id="camMic" disabled>마이크 끄기</button><button type="button" id="camFlip" disabled>카메라 전환</button><button type="button" id="camAudio">상대 소리 켜기</button></div><div id="camStatus" role="status"></div><div id="camTiles"><div id="camSelf" hidden><video autoplay muted playsinline></video><span>나</span></div></div>`;
+$('#scMute').before(camPanel.querySelector('#camToggle'));camPanel.querySelector('#camAudio').remove();camPanel.querySelector('.cam-controls').append($('#scMute'));$('#pairStage').after(camPanel);const rotateControl=document.createElement('button');rotateControl.type='button';rotateControl.id='camRotate';rotateControl.textContent='회전';rotateControl.onclick=()=>{document.querySelectorAll('#pairStage .sc-stage').forEach(stage=>{if(stage.getClientRects().length){const b=stage.querySelector('.wsmh-rotate');if(b&&!b.disabled)b.click()}})};camPanel.querySelector('.cam-controls').append(rotateControl);const camControls=camPanel.querySelector('.cam-controls');camControls.insertBefore($('#scMute'),$('#camFlip'));
+function camSend(type,extra={}){scSend({type:'cam-'+type,...extra})}
+function camStatus(t){$('#camStatus').textContent=t}
+function camRender(){const local=scSharing?scStream:camStream;const remote=screenRemoteStream||[...camRemote.values()][0]?.querySelector('video').srcObject||null;for(const [id,empty,stream] of [['localVideo','myEmpty',local],['scVideo','scEmpty',remote]]){const v=$('#'+id);if(v.srcObject!==stream)v.srcObject=stream;v.classList.toggle('sc-no-stream',!stream);$('#'+empty).classList.toggle('hidden',!!stream);if(stream)v.play().catch(()=>{})}}
+let screenRemoteStream=null;
+
+function camAnnounce(){if(camStream)camSend('live');camSend('watch')}
+function camClose(key){const p=camPeers.get(key);if(p){p.pc.close();camPeers.delete(key)}}
+function camRemove(id){camClose('in:'+id);camRemote.get(id)?.remove();camRemote.delete(id);camRender()}
+function camClear(){for(const k of [...camPeers.keys()])camClose(k);for(const id of [...camRemote.keys()])camRemove(id)}
+function camPeer(key,sid){camClose(key);const pc=new RTCPeerConnection({iceServers:ICE}),p={pc,sid,queue:[],out:[],ready:false};camPeers.set(key,p);pc.onicecandidate=e=>{if(e.candidate){if(p.ready)camSend('ice',{to:key.slice(key.indexOf(':')+1),sid,candidate:e.candidate});else p.out.push(e.candidate)}};pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed')camStatus('영상 연결 실패 · 네트워크 또는 TURN 서버 확인 필요')};return p}
+function camRelease(p,id){p.ready=true;for(const candidate of p.out)camSend('ice',{to:id,sid:p.sid,candidate});p.out=[]}
+async function camFlush(p){for(const c of p.queue)await p.pc.addIceCandidate(c).catch(()=>{});p.queue=[]}
+async function camSignal(m){const i='in:'+m.from,o='out:'+m.from;try{
+if(m.type==='cam-live'){camSend('watch',{to:m.from});return}
+if(m.type==='cam-stop'){camRemove(m.from);return}
+if(m.type==='cam-watch'&&camStream){const p=camPeer(o,crypto.randomUUID());for(const t of camStream.getTracks())p.pc.addTrack(t,camStream);await p.pc.setLocalDescription(await p.pc.createOffer());if(camPeers.get(o)!==p)return;camSend('offer',{to:m.from,sid:p.sid,sdp:p.pc.localDescription});camRelease(p,m.from);return}
+if(m.type==='cam-offer'){camRemove(m.from);const p=camPeer(i,m.sid);p.pc.ontrack=e=>{if(camPeers.get(i)!==p)return;let tile=camRemote.get(m.from);if(!tile){tile=document.createElement('div');tile.innerHTML='<video autoplay playsinline muted></video><span>상대방</span>';$('#camTiles').append(tile);camRemote.set(m.from,tile)}const v=tile.querySelector('video');v.srcObject=e.streams[0];camRender();};await p.pc.setRemoteDescription(m.sdp);await camFlush(p);await p.pc.setLocalDescription(await p.pc.createAnswer());camSend('answer',{to:m.from,sid:p.sid,sdp:p.pc.localDescription});camRelease(p,m.from);return}
+if(m.type==='cam-answer'){const p=camPeers.get(o);if(p?.sid===m.sid){await p.pc.setRemoteDescription(m.sdp);await camFlush(p)}return}
+if(m.type==='cam-ice'){const p=[camPeers.get(i),camPeers.get(o)].find(x=>x?.sid===m.sid);if(p){if(p.pc.remoteDescription)await p.pc.addIceCandidate(m.candidate);else p.queue.push(m.candidate)}}
+}catch(e){camStatus('영상 연결 오류 · '+e.message)}}
+function camStop(){camEpoch++;if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;camSend('stop')}for(const k of [...camPeers.keys()])if(k.startsWith('out:'))camClose(k);$('#camSelf video').srcObject=null;$('#camSelf').hidden=true;$('#camToggle').textContent='카메라 켜기';$('#camMic').disabled=true;$('#camFlip').disabled=true;camStatus('');camRender()}
+async function camStart(){if(camBusy)return;if(camStream){camStop();return}if(scCh?.state!=='joined')return camStatus('연결 상태를 확인해 주세요.');camBusy=true;const epoch=++camEpoch;try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:true});if(epoch!==camEpoch||!token){stream.getTracks().forEach(t=>t.stop());return}camStream=stream;$('#camSelf video').srcObject=stream;$('#camSelf').hidden=false;$('#camToggle').textContent='카메라 끄기';$('#camMic').disabled=false;$('#camMic').textContent='마이크 끄기';$('#camFlip').disabled=false;stream.getVideoTracks()[0].onended=camStop;camAnnounce();camRender();setView('local');camStatus('카메라 연결 중')}catch(e){camStatus('카메라·마이크 권한 또는 기기를 확인해 주세요. '+e.message)}finally{camBusy=false}}
+$('#camToggle').onclick=camStart;$('#camMic').onclick=()=>{const t=camStream?.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$('#camMic').textContent=t.enabled?'마이크 끄기':'마이크 켜기'}};
+$('#camFlip').onclick=async()=>{if(!camStream||camBusy)return;camBusy=true;const old=camStream,epoch=camEpoch,next=camFacing==='user'?'environment':'user';let track;try{for(const t of old.getVideoTracks()){t.onended=null;old.removeTrack(t);t.stop()}let v;try{v=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:next}},audio:false})}catch(e){v=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:camFacing}},audio:false});camStatus('다른 카메라를 열 수 없어 기존 카메라로 복원했어요.')}track=v.getVideoTracks()[0];if(camStream!==old||epoch!==camEpoch){track.stop();return}old.addTrack(track);for(const [k,p] of camPeers)if(k.startsWith('out:')){const sender=p.pc.getSenders().find(x=>x.track?.kind==='video');if(sender)await sender.replaceTrack(track)}track.onended=camStop;camFacing=track.getSettings().facingMode||camFacing;camRender();$('#localVideo').play().catch(()=>{})}catch(e){if(track)track.stop();if(camStream===old)camStop();camStatus('카메라 전환 불가 · '+e.message)}finally{camBusy=false}};
+
+
 const stageWrap=$('#stageWrap');
 function sizeScreenStage(){if(window.matchMedia('(max-width: 760px)').matches){stageWrap.style.removeProperty('--sc-height');return;}if($('#screen').classList.contains('hidden'))return;const top=$('#scWorkspace').getBoundingClientRect().top;const h=window.innerHeight-Math.max(0,top)-16;stageWrap.style.setProperty('--sc-height',Math.max(280,h,Math.round(window.innerHeight*.55))+'px')}
 window.addEventListener('resize',sizeScreenStage);window.addEventListener('scroll',sizeScreenStage,{passive:true});
@@ -2331,12 +2436,7 @@ function setView(mode){
  for(const v of [$('#localVideo'),$('#scVideo')])if(v.srcObject)v.play().catch(()=>{})
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setView(b.dataset.mode));
-function preview(on){
- $('#localVideo').srcObject=on?scStream:null;
- $('#localVideo').classList.toggle('sc-no-stream',!on);
- $('#myEmpty').classList.toggle('hidden',on);
- if(!on)setView('remote')
-}
+function preview(on){camRender();if(on)setView('local');else if(!camStream)setView('remote')}
 async function scStart(){if(scCh?.state!=="joined")return scStatus("화면 공유 연결 상태를 확인해 주세요.");
  if(!navigator.mediaDevices?.getDisplayMedia){scStatus('이 기기/브라우저는 화면 공유를 시작할 수 없어요. PC의 크롬·엣지·사파리에서 해 주세요. (휴대폰에서도 볼 수 있어요.)');return}
  try{scStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,displaySurface:'browser'},audio:true,selfBrowserSurface:'exclude',preferCurrentTab:false})}catch{return}
@@ -2348,8 +2448,8 @@ function scStop(){if(!scSharing)return;scSharing=false;scBadgeRender();scStream&
 async function scJoin(){
  if(sbS)return;if(!window.supabase||!window.RTCPeerConnection){scStatus('화면 공유를 쓸 수 없어요. 새로고침 해 주세요.');return}
  sbS=sb;
- scCh=sbS.channel('fox-screen',{config:{private:true,broadcast:{self:false}}}).on('broadcast',{event:'sig'},scOnSig).subscribe(s=>{if(s==='SUBSCRIBED'){if(!scSharing)scStatus('상대방이 화면을 공유하면 자동으로 표시돼요.');if(scSharing)scSend({type:'live'});scSend({type:'watch'})}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')scStatus('🔴 연결 오류 · 새로고침 해 주세요')})}
-function scLeave(){Object.keys(scPeers).forEach(scClose);$("#scVideo").srcObject=null;$("#scVideo").classList.add("sc-no-stream");$("#scEmpty").classList.remove("hidden");scStop();if(sbS&&scCh)sbS.removeChannel(scCh);scCh=null;sbS=null;scBadge(false)}
+ scCh=sbS.channel('fox-screen',{config:{private:true,broadcast:{self:false}}}).on('broadcast',{event:'sig'},scOnSig).subscribe(s=>{if(s==='SUBSCRIBED'){if(!scSharing)scStatus('상대방이 화면을 공유하면 자동으로 표시돼요.');if(scSharing)scSend({type:'live'});scSend({type:'watch'});camAnnounce()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')scStatus('🔴 연결 오류 · 새로고침 해 주세요')})}
+function scLeave(){screenRemoteStream=null;camStop();camClear();Object.keys(scPeers).forEach(scClose);$("#scVideo").srcObject=null;$("#scVideo").classList.add("sc-no-stream");$("#scEmpty").classList.remove("hidden");scStop();if(sbS&&scCh)sbS.removeChannel(scCh);scCh=null;sbS=null;scBadge(false)}
 $('#scTab').onclick=()=>switchSection('screen');$('#scStart').onclick=scStart;$('#scStopBtn').onclick=scStop;
 function syncScreenAudioButton(){const v=$('#scVideo'),b=$('#scMute');b.textContent=v.muted?'소리 켜기':'소리 끄기';b.dataset.audioAction=v.muted?'unmute':'mute';b.setAttribute('aria-label',b.textContent)}
 $('#scVideo').addEventListener('volumechange',syncScreenAudioButton);
@@ -2585,4 +2685,18 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
 })();
 </script>
 <script id="btwn-composer-viewport">(()=>{const r=document.documentElement,t=document.querySelector('.top'),n=document.querySelector('#app>.wrap>.section-switch');function fit(){if(t)r.style.setProperty('--btwn-chat-top',Math.max(0,t.getBoundingClientRect().bottom)+'px');if(n&&n.offsetHeight)r.style.setProperty('--btwn-chat-nav',n.offsetHeight+'px');}window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);if(typeof ResizeObserver!=='undefined'){const o=new ResizeObserver(fit);if(t)o.observe(t);if(n)o.observe(n);}fit();})();</script>
+<style id="btwn-fullscreen-video-height-repair">
+#app #screen #stageWrap#stageWrap.expanded{display:flex!important;flex-direction:column!important;align-items:stretch!important;height:100dvh!important;max-height:100dvh!important;}
+#app #screen #stageWrap#stageWrap.expanded>#modes{flex:0 0 auto!important;}
+#app #screen #stageWrap#stageWrap.expanded>#scWorkspace{display:grid!important;flex:1 1 0px!important;min-height:0!important;height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;align-items:stretch!important;}
+#app #screen #stageWrap#stageWrap.expanded>#scWorkspace.with-chat{grid-template-rows:minmax(0,1fr) auto minmax(0,34%)!important;}
+#app #screen #stageWrap#stageWrap.expanded #scWorkspace>#pairStage{display:flex!important;flex-direction:row!important;grid-area:1/1/2/2!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:stretch!important;align-items:stretch!important;gap:8px!important;}
+#app #screen #stageWrap#stageWrap.expanded #pairStage>.sc-stage{flex:1 1 0px!important;height:auto!important;min-height:0!important;max-height:none!important;width:auto!important;min-width:0!important;aspect-ratio:auto!important;position:relative!important;}
+#app #screen #stageWrap#stageWrap.expanded #pairStage>.sc-stage>video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;}
+#app #screen #stageWrap#stageWrap.expanded[data-view=both] #pairStage>.sc-stage{display:block!important;}
+#app #screen #stageWrap#stageWrap.expanded #scWorkspace>#camPanel{grid-area:2/1/3/2!important;}
+#app #screen #stageWrap#stageWrap.expanded #scWorkspace.with-chat>#scChatDock{grid-area:3/1/4/2!important;}
+@media(max-width:760px) and (orientation:portrait){#app #screen #stageWrap#stageWrap.expanded[data-view=both] #scWorkspace>#pairStage{flex-direction:column!important;}}
+@media(min-width:761px), (min-width:560px) and (orientation:landscape){#app #screen #stageWrap#stageWrap.expanded>#scWorkspace.with-chat{grid-template-columns:minmax(0,1fr) minmax(220px,min(34vw,340px))!important;grid-template-rows:minmax(0,1fr) auto!important;}#app #screen #stageWrap#stageWrap.expanded #scWorkspace.with-chat>#scChatDock{grid-area:1/2/3/3!important;}}
+</style>
 </body></html>
