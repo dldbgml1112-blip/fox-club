@@ -2191,7 +2191,8 @@ window.visualViewport?.addEventListener('scroll',scheduleFoxActions);
 window.addEventListener('resize',scheduleFoxActions);
 document.addEventListener('fullscreenchange',closeFoxActions);
 for(const section of ['chat','screen'])new MutationObserver(()=>{if(foxActionOwner&&!foxActionOwner.getClientRects().length)closeFoxActions();else scheduleFoxActions()}).observe(document.getElementById(section),{attributes:true,attributeFilter:['class']});
-function chatEl(m){const mine=m.nickname===$('#chatNick').value.trim(),row=el('div','chat-row'+(mine?' mine':'')),b=el('div','chat-bubble');if(!mine)b.append(el('div','chat-name',m.nickname));const caption=galleryFor(b,m);if(caption)b.append(el('div','chat-text',caption));b.append(el('div','chat-time',new Date(m.created_at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})));row.dataset.mid=m.id;
+function chatProfileColor(key){const colors=['#7793B5','#9A85B5','#719C8B','#B58294','#A38B73','#698E9B','#A08AAB','#89966E','#B18A68','#7886A8','#A17D83','#688F85'];let h=2166136261;for(const c of String(key||'')){h=Math.imul(h^c.codePointAt(0),16777619)}return colors[(h>>>0)%colors.length]}
+function chatEl(m){const mine=m.nickname===$('#chatNick').value.trim(),row=el('div','chat-row'+(mine?' mine':'')),b=el('div','chat-bubble');const stack=el('div','chat-profile-stack');if(!mine){const avatar=el('div','chat-profile-avatar',Array.from((m.nickname||'?').trim()||'?')[0]);avatar.style.backgroundColor=chatProfileColor(m.owner_id||m.nickname);avatar.setAttribute('aria-hidden','true');row.append(avatar);stack.append(el('div','chat-profile-name',m.nickname));}else{stack.append(el('div','chat-profile-name','나'));}const caption=galleryFor(b,m);if(caption)b.append(el('div','chat-text',caption));b.append(el('div','chat-time',new Date(m.created_at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})));row.dataset.mid=m.id;
  if(m.id!=null){const paths=unpack(m.content).paths;bindHoldActions(b,source=>{
   const actions=[],text=unpack(m.content).text;if(text.trim())actions.push({label:'복사',run:()=>foxCopyText(text)});
   const chosen=source?.closest('.photoGrid button'),index=chosen?Number(chosen.dataset.photoIndex):-1;
@@ -2199,7 +2200,7 @@ function chatEl(m){const mine=m.nickname===$('#chatNick').value.trim(),row=el('d
   for(const {path,i} of photos){const suffix=photos.length>1?' '+(i+1):'';actions.push({label:'이미지 저장'+suffix,run:()=>foxSaveChatPhoto(path)});actions.push({label:'이미지 복사'+suffix,run:()=>foxCopyChatPhoto(path)})}
   if(own(m)){actions.push({label:'수정',run:()=>manageMsg(m,false)},{label:'삭제',run:()=>manageMsg(m,true)})}return actions;
  });}
- row.append(b);return row}
+ stack.append(b);row.append(stack);return row}
 function dropMsg(id){
  chatMsgs=chatMsgs.filter(m=>String(m.id)!==String(id));document.querySelector('#chatLog [data-mid="'+CSS.escape(String(id))+'"]')?.remove()
 }
@@ -2948,4 +2949,14 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
  }
 }
 </style>
+<style id="chat-profile-colors">
+#app .chat-row, #chatHistoryLog .chat-row{align-items:flex-start;gap:9px}
+.chat-profile-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;line-height:1}
+.chat-profile-stack{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:calc(100% - 45px);gap:3px}
+.chat-row.mine .chat-profile-stack{align-items:flex-end;max-width:88%}
+.chat-profile-name{font-size:11px;line-height:1.4;color:#777;font-weight:400;padding:0 2px;overflow-wrap:anywhere}
+#app .chat-profile-stack .chat-bubble,#app #screen #scChatDock .chat-profile-stack .chat-bubble,#chatHistoryLog .chat-profile-stack .chat-bubble{max-width:100%;box-sizing:border-box}
+#app .chat-profile-stack .chat-bubble,#chatHistoryLog .chat-profile-stack .chat-bubble{overflow-wrap:anywhere}
+</style>
+
 </body></html>
