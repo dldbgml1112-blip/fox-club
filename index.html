@@ -2976,7 +2976,7 @@ html.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock #chatFor
 html.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock #chatForm :is(button,#chatInput){height:40px!important;min-height:40px!important;max-height:none!important;box-sizing:border-box!important;}
 html.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock #chatTray{max-height:48px!important;overflow:auto!important;}
 </style><script id="fullscreen-keyboard-fit-controller">
-(()=>{if(document.documentElement.classList.contains('club-ios'))return;const r=document.documentElement,v=window.visualViewport,i=document.getElementById('chatInput'),s=document.getElementById('stageWrap'),d=document.getElementById('scChatDock');if(!i||!s||!d)return;let base=v?.height||innerHeight;function fit(){const h=v?.height||innerHeight,focused=document.activeElement===i,eligible=s.classList.contains('expanded')&&d.contains(i)&&!d.hidden&&matchMedia('(pointer:coarse)').matches;if(!focused&&!r.classList.contains('sc-keyboard'))base=h;const on=eligible&&focused&&(base-h>75||innerHeight-h>75);r.classList.toggle('sc-keyboard',on);if(on){r.style.setProperty('--sc-kb-height',h+'px');r.style.setProperty('--sc-kb-top',(v?.offsetTop||0)+'px');}else{r.style.removeProperty('--sc-kb-height');r.style.removeProperty('--sc-kb-top');}}i.addEventListener('focus',fit);i.addEventListener('blur',fit);v?.addEventListener('resize',fit);v?.addEventListener('scroll',fit);window.addEventListener('resize',fit);new MutationObserver(fit).observe(s,{attributes:true,attributeFilter:['class']});new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['hidden']});})();
+(()=>{if(document.documentElement.classList.contains('club-ios')||(/Android/i.test(navigator.userAgent)&&/Mobile/i.test(navigator.userAgent)))return;const r=document.documentElement,v=window.visualViewport,i=document.getElementById('chatInput'),s=document.getElementById('stageWrap'),d=document.getElementById('scChatDock');if(!i||!s||!d)return;let base=v?.height||innerHeight;function fit(){const h=v?.height||innerHeight,focused=document.activeElement===i,eligible=s.classList.contains('expanded')&&d.contains(i)&&!d.hidden&&matchMedia('(pointer:coarse)').matches;if(!focused&&!r.classList.contains('sc-keyboard'))base=h;const on=eligible&&focused&&(base-h>75||innerHeight-h>75);r.classList.toggle('sc-keyboard',on);if(on){r.style.setProperty('--sc-kb-height',h+'px');r.style.setProperty('--sc-kb-top',(v?.offsetTop||0)+'px');}else{r.style.removeProperty('--sc-kb-height');r.style.removeProperty('--sc-kb-top');}}i.addEventListener('focus',fit);i.addEventListener('blur',fit);v?.addEventListener('resize',fit);v?.addEventListener('scroll',fit);window.addEventListener('resize',fit);new MutationObserver(fit).observe(s,{attributes:true,attributeFilter:['class']});new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['hidden']});})();
 </script>
 <style id="club-ios-compatibility">
 /* iOS only: preserve pinch zoom; prevent Safari's small-input focus zoom before focus. */
@@ -3336,6 +3336,128 @@ html.club-ios.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock
   const slot=document.createElement('div');slot.className='club-ios-filter-slot';
   el.parentNode.insertBefore(slot,el);slot.appendChild(el);
  }
+})();
+</script>
+<style id="android-screen-chat-keyboard">
+/* Android phone only, and only while the screen-share chat keyboard is open.
+   Keep the existing shared chat DOM/video streams, and use the visible viewport. */
+html.android-screen-keyboard,html.android-screen-keyboard body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important;}
+html.android-screen-keyboard #app>.wrap>.section-switch{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+html.android-screen-keyboard body>.top{visibility:hidden!important;pointer-events:none!important;}
+html.android-screen-keyboard #app,
+html.android-screen-keyboard #app>.wrap,
+html.android-screen-keyboard #app>#screen.section,
+html.android-screen-keyboard #app>#screen.section>.wrap{transform:none!important;translate:none!important;animation:none!important;opacity:1!important;contain:none!important;filter:none!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap#stageWrap{
+ position:fixed!important;inset:auto!important;top:var(--android-sc-y,0px)!important;left:var(--android-sc-x,0px)!important;
+ width:var(--android-sc-w,100vw)!important;height:var(--android-sc-h,100vh)!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ padding:8px!important;margin:0!important;gap:0!important;box-sizing:border-box!important;overflow:hidden!important;z-index:1000!important;
+ transform:none!important;translate:none!important;animation:none!important;opacity:1!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap:not(.expanded){background:#fff!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap :is(#modes,.screen-secondary,.btl-rotation-hint,.wsmh-rotation-hint,#camPanel){display:none!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap#stageWrap>#scWorkspace.with-chat{
+ display:grid!important;flex:1 1 0!important;width:100%!important;height:0!important;min-width:0!important;min-height:0!important;max-height:none!important;
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:var(--android-sc-video,88px) minmax(0,1fr)!important;
+ grid-auto-rows:0!important;align-items:stretch!important;align-content:stretch!important;
+ padding:0!important;margin:0!important;gap:6px!important;overflow:hidden!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap#stageWrap>#scWorkspace.with-chat>#pairStage{
+ grid-area:1/1/2/2!important;order:0!important;display:flex!important;flex-direction:row!important;align-items:stretch!important;
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ aspect-ratio:auto!important;box-sizing:border-box!important;margin:0!important;padding:0!important;gap:6px!important;overflow:hidden!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap#stageWrap #pairStage>.sc-stage{
+ flex:1 1 0!important;width:auto!important;height:100%!important;min-width:0!important;min-height:0!important;
+ max-height:100%!important;aspect-ratio:auto!important;position:relative!important;inset:auto!important;overflow:hidden!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap#stageWrap #pairStage>.sc-stage>video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap#stageWrap #pairStage .sc-empty{font-size:12px!important;padding:6px!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap#stageWrap>#scWorkspace.with-chat>#scChatDock{
+ grid-area:2/1/3/2!important;order:0!important;position:relative!important;inset:auto!important;
+ width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;max-height:none!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ margin:0!important;padding:6px 8px!important;gap:4px!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock .sc-chat-head{flex:0 0 auto!important;padding:0 0 4px!important;margin:0!important;min-height:0!important;gap:4px!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock .sc-chat-head b{font-size:15px!important;line-height:1.3!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock .sc-chat-head b::before{display:none!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock #scChatClose{min-height:30px!important;height:30px!important;padding:0 12px!important;font-size:12px!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock #sharedChatBox{
+ display:flex!important;flex-direction:column!important;flex:1 1 0!important;height:0!important;min-height:0!important;
+ max-height:none!important;width:100%!important;min-width:0!important;gap:0!important;padding:0!important;margin:0!important;overflow:hidden!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock .chat-hold-hint{display:none!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock .chat-log{
+ flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;padding:4px!important;margin:0!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock .chat-log[hidden]{display:none!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock .chat-log>*{flex-shrink:0!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock #chatForm{
+ position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;min-height:44px!important;height:auto!important;
+ align-items:center!important;gap:6px!important;padding:3px 0 0!important;margin:0!important;overflow:visible!important;box-sizing:border-box!important;
+}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock #chatInput{flex:1 1 0!important;width:0!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:none!important;font-size:16px!important;box-sizing:border-box!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock #chatForm :is(#addChatPhoto,#sendChat){flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;max-height:none!important;margin:0!important;}
+html.android-screen-keyboard #app #screen #stageWrap#stageWrap #scChatDock #chatTray{flex:0 1 auto!important;max-height:48px!important;overflow:auto!important;}
+html.android-screen-keyboard.android-sc-side #app #screen #stageWrap#stageWrap#stageWrap>#scWorkspace.with-chat{grid-template-columns:minmax(0,27%) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;}
+html.android-screen-keyboard.android-sc-side #app #screen #stageWrap#stageWrap#stageWrap>#scWorkspace.with-chat>#scChatDock{grid-area:1/2/2/3!important;}
+</style>
+<script id="android-screen-chat-keyboard-controller">
+(()=>{
+ const root=document.documentElement;
+ if(root.classList.contains('club-ios')||!/Android/i.test(navigator.userAgent)||!/Mobile/i.test(navigator.userAgent))return;
+ const vv=window.visualViewport,app=document.getElementById('app'),screen=document.getElementById('screen'),stage=document.getElementById('stageWrap'),workspace=document.getElementById('scWorkspace'),dock=document.getElementById('scChatDock'),input=document.getElementById('chatInput');
+ if(!app||!screen||!stage||!workspace||!dock||!input)return;
+ const extent=()=>{const layout=window.innerHeight||root.clientHeight,y=Math.max(0,vv?.offsetTop||0);return {h:Math.max(0,Math.round(Math.min(vv?.height||layout,layout-y))),w:Math.round(vv?.width||innerWidth),x:Math.round(vv?.offsetLeft||0),y:Math.round(y),gap:layout-(vv?.height||layout)};};
+ const eligible=()=>!app.classList.contains('hidden')&&!screen.classList.contains('hidden')&&!dock.hidden&&workspace.classList.contains('with-chat')&&dock.contains(input);
+ const focused=()=>document.activeElement===input;
+ const anchor=()=>{const history=document.getElementById('chatHistoryLog'),l=history&&!history.hidden?history:document.getElementById('chatLog');return l?{l,bottom:l.scrollHeight-l.clientHeight-l.scrollTop<100,top:l.scrollTop}:null;};
+ const restore=a=>{if(a)a.l.scrollTop=a.bottom?a.l.scrollHeight:a.top;};
+ let baseline=extent().h,session=false,active=false,expanded=false,savedY=0,frame=0,monitor=0,last='';
+ function stop(){session=false;clearInterval(monitor);monitor=0;}
+ function close(restoreScroll){
+  if(!active)return;
+  const a=anchor();active=false;last='';
+  root.classList.remove('android-screen-keyboard','android-sc-side');
+  for(const k of ['x','y','w','h','video'])root.style.removeProperty('--android-sc-'+k);
+  if(restoreScroll&&eligible()&&!expanded&&!stage.classList.contains('expanded'))window.scrollTo(0,savedY);
+  restore(a);
+ }
+ function begin(){
+  if(!eligible()||!focused())return;
+  if(!session){session=true;baseline=Math.max(baseline,extent().h);expanded=stage.classList.contains('expanded');savedY=window.scrollY;monitor=setInterval(schedule,100);}
+  schedule();
+ }
+ function fit(){
+  frame=0;const v=extent();
+  if(!eligible()){close(false);stop();baseline=v.h;return;}
+  if(vv&&vv.scale>1.01){close(false);return;} // Leave deliberate pinch zoom alone.
+  if(!session){if(!focused()){baseline=v.h;return;}begin();}
+  const keyboard=baseline-v.h>75||v.gap>75;
+  if(!keyboard){close(true);baseline=Math.max(baseline,v.h);if(!focused()){stop();baseline=v.h;}return;}
+  const side=v.w>=560&&v.w>v.h;
+  const video=Math.min(112,Math.max(42,Math.round(v.h*.25)));
+  const key=[v.x,v.y,v.w,v.h,video,side].join('/');
+  if(key===last&&active)return;
+  const a=anchor();last=key;
+  for(const [k,n] of Object.entries({x:v.x,y:v.y,w:v.w,h:v.h,video}))root.style.setProperty('--android-sc-'+k,n+'px');
+  root.classList.toggle('android-sc-side',side);root.classList.add('android-screen-keyboard');active=true;
+  restore(a);requestAnimationFrame(()=>{if(active)restore(a);});
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+ input.addEventListener('focus',begin);
+ input.addEventListener('pointerdown',()=>{if(!session&&eligible())baseline=Math.max(baseline,extent().h);if(focused())begin();});
+ input.addEventListener('blur',schedule);
+ const send=document.getElementById('sendChat');send?.addEventListener('pointerdown',e=>{if(active&&focused())e.preventDefault();});
+ vv?.addEventListener('resize',schedule);vv?.addEventListener('scroll',schedule);window.addEventListener('resize',schedule);
+ window.addEventListener('orientationchange',()=>{close(false);stop();baseline=extent().h;setTimeout(()=>{if(!focused())baseline=extent().h;schedule();},300);});
+ const observer=new MutationObserver(schedule);
+ for(const el of [app,screen,stage,workspace,dock])observer.observe(el,{attributes:true,attributeFilter:['class','hidden','data-view'],childList:el===dock});
+ schedule();
 })();
 </script>
 </body></html>
