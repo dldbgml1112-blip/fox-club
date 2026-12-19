@@ -1181,7 +1181,9 @@ body:has(#app:not(.hidden)){background:linear-gradient(135deg,#fff,#f7f7f7)!impo
 #app #screen #stageWrap:not(.expanded) #scWorkspace>#camPanel{order:4!important}
 #app #screen #stageWrap:not(.expanded) #scWorkspace>#scChatDock{order:5!important}
 }
-</style><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="./icon-192.png"><style id="club-push-ui">#foxAlerts #clubPush{appearance:none;border:0;background:none;color:#777;font:inherit;font-size:11px!important;padding:0;white-space:nowrap;cursor:pointer}#foxAlerts #clubPush[aria-pressed="true"]{color:#222;font-weight:600}#foxAlerts #clubPush:disabled{opacity:.45;cursor:default}#foxAlerts #clubPushHint{padding:9px 16px;border-bottom:1px solid #eee;color:#777;font-size:11px;line-height:1.6;background:#fafafa}#foxAlerts #clubPushHint[hidden]{display:none!important}#foxAlerts .foxNoticeActions{align-items:center}</style></head><body>
+</style><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="./icon-192.png"><style id="club-push-ui">#foxAlerts #clubPush{appearance:none;border:0;background:none;color:#777;font:inherit;font-size:11px!important;padding:0;white-space:nowrap;cursor:pointer}#foxAlerts #clubPush[aria-pressed="true"]{color:#222;font-weight:600}#foxAlerts #clubPush:disabled{opacity:.45;cursor:default}#foxAlerts #clubPushHint{padding:9px 16px;border-bottom:1px solid #eee;color:#777;font-size:11px;line-height:1.6;background:#fafafa}#foxAlerts #clubPushHint[hidden]{display:none!important}#foxAlerts .foxNoticeActions{align-items:center}</style><script id="ios-platform-detection">(function(){var n=navigator; if(/iPad|iPhone|iPod/i.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1))document.documentElement.classList.add('club-ios');})();</script>
+
+</head><body>
 <div id="foxStartup" role="status" aria-label="WSMH 여우회 로딩 중"><div class="startup-brand"><strong>WSMH.</strong><small>PRIVATE MEMBERS CLUB</small><div class="startup-track" aria-hidden="true"></div></div></div>
 <script id="setup" type="text/plain">
 -- WSMH · 기존 여우회 전용. 적용 전 DB와 사진을 백업해 주세요.
@@ -2222,7 +2224,7 @@ async function manageMsg(m,del){
  if(del)dropMsg(m.id);else updateMsg(rows[0]);foxHistoryChange(del?m:rows[0],del)
  }catch(e){alert('처리 실패 · 최신 #setup SQL 적용 여부를 확인해 주세요. '+e.message)}
 }
-function pushChat(m,fresh){if(chatMsgs.some(x=>x.id===m.id))return;chatMsgs.push(m);if(fresh&&!$('#screen').classList.contains('hidden')&&!scChatWanted&&m.nickname!==$('#chatNick').value.trim()){scUnread++;updateScChatButton()}const log=$('#chatLog'),near=log.scrollHeight-log.scrollTop-log.clientHeight<120;log.append(chatEl(m));if(near||(fresh&&m.nickname===$('#chatNick').value.trim()))log.scrollTop=log.scrollHeight}
+function pushChat(m,fresh){if(chatMsgs.some(x=>x.id===m.id))return;chatMsgs.push(m);if(fresh&&!$('#screen').classList.contains('hidden')&&!scChatWanted&&m.nickname!==$('#chatNick').value.trim()){scUnread++;updateScChatButton()}const log=$('#chatLog'),near=log.scrollHeight-log.scrollTop-log.clientHeight<120;const node=chatEl(m);log.append(node);if(near||(fresh&&m.nickname===$('#chatNick').value.trim()))log.scrollTop=log.scrollHeight}
 async function loadChat(){const rows=await request('/rest/v1/chat_messages?select=id,owner_id,nickname,content,created_at&order=created_at.desc&limit=100');chatMsgs=[];$('#chatLog').replaceChildren();rows.reverse().forEach(m=>pushChat(m));$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
 function stopChat(){clearTimeout(chatRetry);chatRetry=null;chatRetryDelay=1500;closeChatSearch();resetMedia();viewer.close();draft.value='';chatMsgs=[];$("#chatLog").replaceChildren();if(sb&&chatCh)sb.removeChannel(chatCh);chatCh=null;sb=null;chatLive=false}
 function setChatStatus(text,state='pending'){const status=$('#chatStatus');status.textContent=state==='connected'?'연결됨':state==='error'?(text.includes('재시도')?'재연결 중':'연결 실패'):'연결 중';status.dataset.state=state;status.title=text;status.setAttribute('aria-label',text);}
@@ -2738,7 +2740,7 @@ html:not(.btwn-chat-keyboard) #app #chat #sharedChatBox #chatTray{max-height:65p
 }
 </style>
 <script id="btwn-mobile-keyboard-controller">
-(()=>{
+(()=>{if(document.documentElement.classList.contains('club-ios'))return;
  const root=document.documentElement,vv=window.visualViewport,input=document.getElementById('chatInput'),box=document.getElementById('sharedChatBox'),chat=document.getElementById('chat'),app=document.getElementById('app'),log=document.getElementById('chatLog');
  if(!input||!box||!chat||!app||!log)return;
  const mobile=matchMedia('(max-width:760px)'),android=/Android/i.test(navigator.userAgent);
@@ -2974,6 +2976,366 @@ html.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock #chatFor
 html.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock #chatForm :is(button,#chatInput){height:40px!important;min-height:40px!important;max-height:none!important;box-sizing:border-box!important;}
 html.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock #chatTray{max-height:48px!important;overflow:auto!important;}
 </style><script id="fullscreen-keyboard-fit-controller">
-(()=>{const r=document.documentElement,v=window.visualViewport,i=document.getElementById('chatInput'),s=document.getElementById('stageWrap'),d=document.getElementById('scChatDock');if(!i||!s||!d)return;let base=v?.height||innerHeight;function fit(){const h=v?.height||innerHeight,focused=document.activeElement===i,eligible=s.classList.contains('expanded')&&d.contains(i)&&!d.hidden&&matchMedia('(pointer:coarse)').matches;if(!focused&&!r.classList.contains('sc-keyboard'))base=h;const on=eligible&&focused&&(base-h>75||innerHeight-h>75);r.classList.toggle('sc-keyboard',on);if(on){r.style.setProperty('--sc-kb-height',h+'px');r.style.setProperty('--sc-kb-top',(v?.offsetTop||0)+'px');}else{r.style.removeProperty('--sc-kb-height');r.style.removeProperty('--sc-kb-top');}}i.addEventListener('focus',fit);i.addEventListener('blur',fit);v?.addEventListener('resize',fit);v?.addEventListener('scroll',fit);window.addEventListener('resize',fit);new MutationObserver(fit).observe(s,{attributes:true,attributeFilter:['class']});new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['hidden']});})();
+(()=>{if(document.documentElement.classList.contains('club-ios'))return;const r=document.documentElement,v=window.visualViewport,i=document.getElementById('chatInput'),s=document.getElementById('stageWrap'),d=document.getElementById('scChatDock');if(!i||!s||!d)return;let base=v?.height||innerHeight;function fit(){const h=v?.height||innerHeight,focused=document.activeElement===i,eligible=s.classList.contains('expanded')&&d.contains(i)&&!d.hidden&&matchMedia('(pointer:coarse)').matches;if(!focused&&!r.classList.contains('sc-keyboard'))base=h;const on=eligible&&focused&&(base-h>75||innerHeight-h>75);r.classList.toggle('sc-keyboard',on);if(on){r.style.setProperty('--sc-kb-height',h+'px');r.style.setProperty('--sc-kb-top',(v?.offsetTop||0)+'px');}else{r.style.removeProperty('--sc-kb-height');r.style.removeProperty('--sc-kb-top');}}i.addEventListener('focus',fit);i.addEventListener('blur',fit);v?.addEventListener('resize',fit);v?.addEventListener('scroll',fit);window.addEventListener('resize',fit);new MutationObserver(fit).observe(s,{attributes:true,attributeFilter:['class']});new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['hidden']});})();
+</script>
+<style id="club-ios-compatibility">
+/* iOS only: preserve pinch zoom; prevent Safari's small-input focus zoom before focus. */
+html.club-ios,html.club-ios body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+html.club-ios body :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]):not([type=color]):not([type=image]),textarea,select,[contenteditable]:not([contenteditable=false])):not(#ios-font-a):not(#ios-font-b):not(#ios-font-c):not(#ios-font-d):not(#ios-font-e):not(#ios-font-f){font-size:16px!important;box-sizing:border-box!important;}
+html.club-ios #app #sharedChatBox #chatInput::placeholder{font-size:16px!important;}
+html.club-ios :is(#overlay,#boardOverlay,#cmtOverlay) :is(input,textarea,select){max-width:100%;min-width:0;}
+@media(max-width:760px){
+ html.club-ios #app #sharedChatBox #chatForm{min-width:0!important;align-items:center!important;flex-shrink:0!important;}
+ html.club-ios #app #sharedChatBox #chatInput{width:0!important;min-width:0!important;flex:1 1 0!important;min-height:40px!important;height:40px!important;}
+ html.club-ios #app #sharedChatBox #chatForm :is(#sendChat,#addChatPhoto){flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;max-height:none!important;}
+ html.club-ios #app #sharedChatBox #chatForm #chatNick{display:none!important;}
+ html.club-ios.btwn-chat-keyboard #app #chat.section{height:var(--btwn-kb-height,100vh)!important;max-height:var(--btwn-kb-height,100vh)!important;z-index:1000!important;}
+ html.club-ios.btwn-chat-keyboard #app #chat.section>.wrap{min-height:0!important;}
+ html.club-ios.btwn-chat-keyboard #app #chat #sharedChatBox #chatForm{min-height:48px!important;overflow:visible!important;}
+ html.club-ios.btwn-chat-keyboard #app #chat #sharedChatBox .chat-log{min-height:0!important;flex:1 1 0!important;}
+ html.club-ios.btwn-chat-keyboard #app #chat #sharedChatBox #chatHistoryLog[hidden],html.club-ios.btwn-chat-keyboard #app #chat #sharedChatBox #chatLog[hidden]{display:none!important;}
+}
+@media(max-width:430px){
+ html.club-ios body:has(#app:not(.hidden))>.top>.wrap{box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:56px!important;min-height:56px!important;padding:0 14px!important;gap:8px!important;flex-wrap:nowrap!important;}
+ html.club-ios body>.top>.wrap>.logo{font-size:15px!important;line-height:1.2!important;white-space:nowrap!important;flex:0 1 auto!important;min-width:0!important;letter-spacing:-.045em!important;}
+ html.club-ios body>.top>.wrap>.top-right{flex:1 1 auto!important;min-width:0!important;justify-content:flex-end!important;gap:7px!important;}
+ html.club-ios body>.top>.wrap>.top-right #foxBell{flex:0 0 26px!important;padding:3px!important;}
+ html.club-ios body>.top>.wrap>.top-right #user{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important;max-width:86px!important;font-size:12px!important;padding:3px 0!important;}
+ html.club-ios body>.top>.wrap>.top-right #logout{white-space:nowrap!important;flex:none!important;font-size:12px!important;padding:3px 0!important;}
+ html.club-ios #app>.wrap>.section-switch{grid-template-columns:repeat(5,minmax(0,1fr))!important;max-width:100%!important;overflow:hidden!important;gap:2px!important;padding-left:4px!important;padding-right:4px!important;}
+ html.club-ios #app>.wrap>.section-switch .switch{min-width:0!important;font-size:10px!important;white-space:nowrap!important;padding-left:0!important;padding-right:0!important;}
+}
+/* Keyboard mode: fixed to the visible viewport, not the full layout viewport. */
+html.club-ios:is(.btwn-chat-keyboard,.sc-keyboard,.ios-screen-typing) #app>.wrap>.section-switch{visibility:hidden!important;pointer-events:none!important;}
+html.club-ios.ios-screen-typing,html.club-ios.ios-screen-typing body{overflow:hidden!important;overscroll-behavior:none;}
+html.club-ios.ios-screen-typing #app #screen>.wrap{transform:none!important;translate:none!important;animation:none!important;}
+html.club-ios.ios-screen-typing #app #screen #stageWrap:not(.expanded) #scWorkspace.with-chat>#scChatDock{position:fixed!important;inset:auto!important;top:var(--ios-dock-top,0px)!important;left:var(--ios-dock-left,0px)!important;width:var(--ios-dock-width,100vw)!important;height:var(--ios-dock-height,100vh)!important;max-height:none!important;min-height:0!important;box-sizing:border-box!important;z-index:1000!important;display:flex!important;flex-direction:column!important;padding:8px!important;gap:4px!important;margin:0!important;overflow:hidden!important;background:#fff!important;}
+html.club-ios.ios-screen-typing #app #screen #stageWrap:not(.expanded) #scChatDock #sharedChatBox{display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important;}
+html.club-ios.ios-screen-typing #app #screen #stageWrap:not(.expanded) #scChatDock .chat-log{height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:auto!important;}
+html.club-ios.ios-screen-typing #app #screen #stageWrap:not(.expanded) #scChatDock #chatForm{flex:0 0 auto!important;min-height:48px!important;overflow:visible!important;margin:0!important;padding:3px 0!important;}
+html.club-ios:is(.ios-screen-typing,.sc-keyboard) #app #screen #scChatDock .chat-hold-hint{display:none!important;}
+html.club-ios:is(.ios-screen-typing,.sc-keyboard) #app #screen #scChatDock .sc-chat-head{flex:0 0 auto!important;padding:0 0 4px!important;margin:0!important;}
+html.club-ios:is(.ios-screen-typing,.sc-keyboard) #app #screen #scChatDock .sc-chat-head b::before{display:none!important;}
+html.club-ios.sc-keyboard #app #screen #stageWrap#stageWrap.expanded{left:var(--ios-vv-left,0px)!important;right:auto!important;width:var(--ios-vv-width,100vw)!important;}
+html.club-ios.sc-keyboard #app #screen #stageWrap#stageWrap.expanded>#scWorkspace.with-chat{grid-template-rows:minmax(0,1fr) minmax(0,3fr)!important;}
+html.club-ios.sc-keyboard.ios-kb-short #app #screen #stageWrap#stageWrap.expanded>#scWorkspace.with-chat{grid-template-rows:0 minmax(0,1fr)!important;gap:0!important;}
+html.club-ios.sc-keyboard.ios-kb-short #app #screen #stageWrap#stageWrap.expanded #pairStage{visibility:hidden!important;}
+html.club-ios.sc-keyboard #app #screen #stageWrap#stageWrap.expanded #scChatDock #chatForm{min-height:48px!important;}
+/* Legacy Safari lacks container query units. Use actual card width, not viewport width. */
+@supports not (font-size:1cqw){
+ html.club-ios #app #home .home-banner .deck,html.club-ios #login .login-brand .deck{zoom:1!important;aspect-ratio:1.59!important;height:var(--ios-card-height,auto)!important;min-height:0!important;max-width:100%!important;}
+ html.club-ios #app #home .home-banner .deck>b,html.club-ios #login .login-brand .deck>b{font:900 calc(var(--ios-card-unit,1.4px)*7.92)/1.1 Arial,sans-serif!important;letter-spacing:-.04em!important;white-space:nowrap!important;}
+ html.club-ios #app #home .home-banner .deck>i,html.club-ios #login .login-brand .deck>i{font:900 calc(var(--ios-card-unit,1.4px)*36.98)/1 Arial,sans-serif!important;letter-spacing:-.09em!important;}
+ html.club-ios #app #home .home-banner .deck>small,html.club-ios #login .login-brand .deck>small{font:700 calc(var(--ios-card-unit,1.4px)*3.4)/1.1 Arial,sans-serif!important;letter-spacing:.07em!important;white-space:nowrap!important;}
+ @media(max-width:760px){html.club-ios #app #home .home-banner .deck{width:clamp(112px,36vw,155px)!important;max-width:100%!important;}}
+ @media(max-width:430px){html.club-ios #app #home .home-banner{gap:10px!important;padding:20px 16px!important;}html.club-ios #app #home .home-banner .deck{margin:4px 8px 4px 0!important;}html.club-ios #app #home .welcome-lead{font-size:clamp(22px,6vw,28px)!important;}html.club-ios #app #home .welcome-brand{font-size:clamp(38px,11vw,48px)!important;}}
+}
+</style>
+<script id="club-ios-viewport-controller">
+(function(){
+ const root=document.documentElement;if(!root.classList.contains('club-ios'))return;
+ const vv=window.visualViewport,app=document.getElementById('app'),chat=document.getElementById('chat'),screen=document.getElementById('screen'),box=document.getElementById('sharedChatBox'),input=document.getElementById('chatInput'),search=document.getElementById('chatSearchInput'),stage=document.getElementById('stageWrap'),dock=document.getElementById('scChatDock');
+ if(!app||!chat||!screen||!box||!input||!stage||!dock)return;
+ const extent=()=>({h:Math.max(0,vv?vv.height:innerHeight),w:vv?vv.width:innerWidth,y:vv?vv.offsetTop:0,x:vv?vv.offsetLeft:0});
+ let baseline=extent().h,session=false,mode='',frame=0,monitor=0,savedY=0,signature='';
+ const shown=e=>!e.classList.contains('hidden');
+ const narrow=()=>matchMedia('(max-width:760px)').matches;
+ const where=()=>shown(app)&&shown(chat)&&chat.contains(box)&&narrow()?'chat':shown(app)&&shown(screen)&&dock.contains(box)&&!dock.hidden?(stage.classList.contains('expanded')?'full':narrow()?'dock':''):'';
+ const focused=()=>document.activeElement===input||(where()==='chat'&&document.activeElement===search);
+ const anchor=()=>{const history=document.getElementById('chatHistoryLog'),l=history&&!history.hidden?history:document.getElementById('chatLog');return l?{l,bottom:l.scrollHeight-l.clientHeight-l.scrollTop<100,top:l.scrollTop}:null;};
+ function restore(a){if(a)a.l.scrollTop=a.bottom?a.l.scrollHeight:a.top;}
+ const put=(k,v)=>root.style.setProperty(k,Math.max(0,v)+'px');
+ function clearMode(){root.classList.remove('btwn-chat-keyboard','sc-keyboard','ios-screen-typing','ios-kb-short');for(const k of ['--btwn-kb-top','--btwn-kb-left','--btwn-kb-width','--btwn-kb-height','--btwn-kb-bottom','--sc-kb-height','--sc-kb-top','--ios-vv-left','--ios-vv-width','--ios-dock-top','--ios-dock-left','--ios-dock-width','--ios-dock-height'])root.style.removeProperty(k);mode='';signature='';}
+ function stop(){const a=anchor(),old=mode;clearMode();session=false;clearInterval(monitor);monitor=0;restore(a);if(old==='chat'&&where()==='chat'){window.scrollTo(0,savedY);requestAnimationFrame(()=>restore(a));}}
+ function fit(){frame=0;const v=extent(),target=where(),isFocused=focused();if(!target){if(session||mode)stop();baseline=v.h;return;}
+  if(!session){if(!isFocused){baseline=v.h;return;}begin();}
+  const keyboard=baseline-v.h>65||innerHeight-v.h>65;
+  if(!keyboard){if(mode){const a=anchor(),old=mode;clearMode();if(old==='chat'&&where()==='chat')window.scrollTo(0,savedY);restore(a);}if(!isFocused){stop();baseline=v.h;}return;}
+  const key=[target,v.h,v.w,v.y,v.x].join('/');if(key===signature&&mode===target)return;
+  const a=anchor();if(mode!==target)clearMode();mode=target;signature=key;
+  if(target==='chat'){put('--btwn-kb-top',v.y);put('--btwn-kb-left',v.x);put('--btwn-kb-width',v.w);put('--btwn-kb-height',v.h);put('--btwn-kb-bottom',8);root.classList.add('btwn-chat-keyboard');}
+  else if(target==='full'){put('--sc-kb-height',v.h);put('--sc-kb-top',v.y);put('--ios-vv-left',v.x);put('--ios-vv-width',v.w);root.classList.add('sc-keyboard');root.classList.toggle('ios-kb-short',v.h<260);}
+  else{const h=Math.min(v.h,Math.max(220,Math.round(v.h*.78)));put('--ios-dock-top',v.y+v.h-h);put('--ios-dock-left',v.x);put('--ios-dock-width',v.w);put('--ios-dock-height',h);root.classList.add('ios-screen-typing');}
+  restore(a);requestAnimationFrame(()=>restore(a));
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+ function begin(){if(!where())return;if(!session){session=true;savedY=window.scrollY;baseline=Math.max(baseline,extent().h);clearInterval(monitor);monitor=setInterval(schedule,100);}schedule();}
+ for(const el of [input,search])if(el){el.addEventListener('focus',begin);el.addEventListener('blur',schedule);el.addEventListener('touchstart',()=>{if(!session)baseline=extent().h;},{passive:true});}
+ if(vv){vv.addEventListener('resize',schedule);vv.addEventListener('scroll',schedule);}window.addEventListener('resize',schedule);window.addEventListener('orientationchange',()=>{stop();baseline=extent().h;setTimeout(()=>{if(!focused())baseline=extent().h;schedule();},300);});
+ const obs=new MutationObserver(schedule);for(const e of [app,chat,screen,stage,dock])obs.observe(e,{attributes:true,attributeFilter:['class','hidden'],childList:e===dock});
+ const send=document.getElementById('sendChat');if(send)send.addEventListener('pointerdown',e=>{if(mode&&document.activeElement===input)e.preventDefault();});
+ // Legacy card text sizing also works after rotation, login, and page switches.
+ if(!window.CSS||!CSS.supports('font-size','1cqw')){const cards=document.querySelectorAll('#home .home-banner .deck,#login .login-brand .deck');function sizeCards(){for(const card of cards){const w=card.clientWidth;if(w>0){card.style.setProperty('--ios-card-unit',(w/100)+'px');card.style.setProperty('--ios-card-height',(w/1.59)+'px');}}}if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(sizeCards);for(const card of cards)ro.observe(card);}window.addEventListener('resize',sizeCards);new MutationObserver(sizeCards).observe(app,{attributes:true,attributeFilter:['class']});new MutationObserver(sizeCards).observe(document.getElementById('login'),{attributes:true,attributeFilter:['class']});sizeCards();}
+})();
+</script>
+<style id="ios-chat-motion-once">
+/* iPhone Safari: the chat viewport is locked; only the conversation scrolls.
+   No :has(), dvh, or transformed scroll container is needed. */
+@media(max-width:760px){
+ html.club-ios.club-chat-locked,html.club-ios.club-chat-locked body{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important;
+ }
+ html.club-ios.club-chat-locked body{position:fixed!important;top:0!important;left:0!important;margin:0!important;}
+ html.club-ios.club-chat-locked body>.foot,html.club-ios.club-chat-locked #app>.hero{display:none!important;}
+ html.club-ios.club-chat-locked #app:not(.hidden){height:100%!important;min-height:0!important;max-height:100%!important;padding-bottom:0!important;overflow:hidden!important;}
+ html.club-ios.club-chat-locked:not(.btwn-chat-keyboard) body>.top{
+  position:fixed!important;top:var(--club-chat-y,0px)!important;bottom:auto!important;left:0!important;right:0!important;
+  z-index:9!important;background:#fff!important;
+ }
+ html.club-ios.club-chat-locked:not(.btwn-chat-keyboard) #app>.wrap>.section-switch{
+  position:fixed!important;top:var(--club-chat-nav-top,auto)!important;bottom:var(--club-chat-nav-bottom,0px)!important;
+  left:0!important;right:0!important;max-height:none!important;z-index:8!important;
+ }
+ html.club-ios.club-chat-locked:not(.btwn-chat-keyboard) #app #chat.section:not(.hidden){
+  position:fixed!important;top:var(--club-chat-top,56px)!important;bottom:auto!important;left:0!important;right:0!important;
+  width:100%!important;height:var(--club-chat-height,calc(100vh - 134px))!important;max-height:none!important;min-height:0!important;
+  margin:0!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;
+ }
+ html.club-ios.club-chat-locked #app #chat.section>.wrap{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;flex:1 1 0!important;
+  height:100%!important;max-height:100%!important;min-height:0!important;width:100%!important;margin:0 auto!important;
+  overflow:hidden!important;justify-content:flex-start!important;transform:none!important;animation:none!important;
+ }
+ html.club-ios.club-chat-locked #app #chat .section-head{flex:0 0 auto!important;}
+ html.club-ios.club-chat-locked #app #chat #chatSearchPanel:not([hidden]){flex:0 1 auto!important;min-height:0!important;max-height:30%!important;overflow:auto!important;}
+ html.club-ios.club-chat-locked #app #chat #sharedChatBox{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;flex:1 1 0!important;
+  height:0!important;min-height:0!important;max-height:none!important;min-width:0!important;overflow:hidden!important;
+ }
+ html.club-ios.club-chat-locked #app #chat #sharedChatBox .chat-log:not([hidden]){
+  box-sizing:border-box!important;display:flex!important;flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;
+  overflow-y:scroll!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  scroll-behavior:auto!important;transform:none!important;animation:none!important;
+ }
+ html.club-ios.club-chat-locked #app #chat #sharedChatBox .chat-log>*{flex:0 0 auto!important;}
+ html.club-ios.club-chat-locked #app #chat #sharedChatBox .chat-log[hidden]{display:none!important;}
+ html.club-ios.club-chat-locked #app #chat #sharedChatBox :is(#chatForm,#chatHistoryBar,#trayInfo){flex:0 0 auto!important;}
+ html.club-ios.club-chat-locked #app #chat #sharedChatBox #chatTray{flex:0 1 auto!important;max-height:65px!important;overflow:auto!important;}
+}
+</style>
+<script id="ios-chat-motion-once-controller">
+(function(){
+ const root=document.documentElement;
+ if(!root.classList.contains('club-ios'))return;
+ const chat=document.getElementById('chat'),box=document.getElementById('sharedChatBox'),app=document.getElementById('app');
+ const top=document.querySelector('body>.top'),nav=document.querySelector('#app>.wrap>.section-switch');
+ if(!chat||!box||!app||!top||!nav)return;
+ const narrow=matchMedia('(max-width:760px)'),vv=window.visualViewport;
+ let locked=false,frame=0,gesture=null,layoutSignature='';
+ const isChat=()=>narrow.matches&&!app.classList.contains('hidden')&&!chat.classList.contains('hidden')&&chat.contains(box);
+ const set=(key,value)=>root.style.setProperty(key,Math.max(0,value)+'px');
+ function currentLog(){const h=document.getElementById('chatHistoryLog');return h&&!h.hidden?h:document.getElementById('chatLog');}
+ function measure(){
+  frame=0;if(!locked)return;
+  if(root.classList.contains('btwn-chat-keyboard')){layoutSignature='';return;}
+  if(vv&&vv.scale>1.01)return; // do not interfere with explicit pinch zoom
+  const y=Math.round(vv?vv.offsetTop:0),h=Math.round(vv?vv.height:window.innerHeight);
+  const th=top.offsetHeight,nh=nav.offsetHeight;
+  if(h<=0||th<=0||nh<=0)return;
+  const sig=[y,h,th,nh].join('/');if(sig===layoutSignature)return;layoutSignature=sig;
+  const log=currentLog(),near=log&&log.scrollHeight-log.clientHeight-log.scrollTop<80,old=log?log.scrollTop:0;
+  set('--club-chat-y',y);set('--club-chat-top',y+th);set('--club-chat-height',h-th-nh);
+  set('--club-chat-nav-top',y+h-nh);root.style.setProperty('--club-chat-nav-bottom','auto');
+  if(log)log.scrollTop=near?log.scrollHeight:old;
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(measure);}
+ function lock(){
+  if(locked)return;locked=true;layoutSignature='';
+  window.scrollTo(0,0);
+  root.classList.add('club-chat-locked');
+  measure();schedule();
+ }
+ function unlock(){
+  if(!locked)return;locked=false;gesture=null;layoutSignature='';
+  root.classList.remove('club-chat-locked');
+  for(const k of ['--club-chat-y','--club-chat-top','--club-chat-height','--club-chat-nav-top','--club-chat-nav-bottom'])root.style.removeProperty(k);
+ }
+ function check(){if(isChat())lock();else unlock();}
+ // Older Safari ignores overscroll-behavior. Confine vertical touch gestures to
+ // a real scrollable child, including search results and an open overlay.
+ function scrollable(start,dy){
+  for(let el=start;el&&el!==document.body&&el!==root;el=el.parentElement){
+   if(el===app||el===chat||el===box)continue;
+   const style=getComputedStyle(el);
+   if(!/^(auto|scroll|overlay)$/.test(style.overflowY)||el.scrollHeight<=el.clientHeight+1)continue;
+   const max=el.scrollHeight-el.clientHeight;
+   if((dy>0&&el.scrollTop>0.5)||(dy<0&&el.scrollTop<max-0.5))return true;
+  }
+  return false;
+ }
+ document.addEventListener('touchstart',e=>{
+  if(!locked||e.touches.length!==1){gesture=null;return;}
+  const t=e.touches[0];gesture={x:t.clientX,y:t.clientY,target:e.target};
+ },{passive:true,capture:true});
+ document.addEventListener('touchmove',e=>{
+  if(!locked||!gesture||e.touches.length!==1||(vv&&vv.scale>1.01))return;
+  const t=e.touches[0],dy=t.clientY-gesture.y,dx=t.clientX-gesture.x;
+  if(Math.abs(dy)<Math.abs(dx)||Math.abs(dy)<1)return;
+  gesture.x=t.clientX;gesture.y=t.clientY;
+  if(!scrollable(gesture.target,dy)&&e.cancelable)e.preventDefault();
+ },{passive:false,capture:true});
+ for(const type of ['touchend','touchcancel'])document.addEventListener(type,()=>{gesture=null;},{passive:true,capture:true});
+ const obs=new MutationObserver(check);obs.observe(app,{attributes:true,attributeFilter:['class']});obs.observe(chat,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class']});
+ if(typeof ResizeObserver!=='undefined'){const sizes=new ResizeObserver(schedule);sizes.observe(top);sizes.observe(nav);}
+ window.addEventListener('resize',()=>{check();schedule();});window.addEventListener('orientationchange',schedule);
+ if(vv){vv.addEventListener('resize',schedule);vv.addEventListener('scroll',schedule);}
+ check();
+})();
+</script>
+
+<style id="ios-compact-writing-chat-polish">
+/* Keep the actual focus font at 16px; compact its visual size to 14px.
+   This is restricted to phone-sized iOS layouts. Do not touch chat motion or scroll logic. */
+@media(max-width:760px){
+ html.club-ios :is(#overlay,#boardOverlay,#cmtOverlay) .modal{overflow-x:hidden!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;}
+ html.club-ios :is(#overlay,#boardOverlay,#cmtOverlay) .modal-head{align-items:flex-start!important;gap:8px!important;}
+ html.club-ios :is(#overlay,#boardOverlay,#cmtOverlay) .modal-head>.close{display:grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;margin:0 0 0 auto!important;padding:0!important;line-height:1!important;font-size:25px!important;color:#777!important;}
+ html.club-ios :is(#overlay #form,#boardOverlay #boardForm,#cmtOverlay #cmtForm) :is(.field input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]),.field select:not(.size-select),.lockOptions input[type=password]){
+  display:block!important;width:114.285714%!important;max-width:none!important;min-width:0!important;height:43.428572px!important;min-height:43.428572px!important;max-height:43.428572px!important;
+  margin:0 -14.285714% -5.428572px 0!important;transform:scale(.875)!important;transform-origin:left top!important;
+  padding:0 12.5714px!important;line-height:normal!important;font-weight:400!important;box-sizing:border-box!important;
+ }
+ html.club-ios :is(#overlay #form,#boardOverlay #boardForm) .field select:not(.size-select){padding:0 34px 0 12.5714px!important;background-size:16px 16px!important;background-position:right 12px center!important;}
+ html.club-ios :is(#overlay #form,#boardOverlay #boardForm,#cmtOverlay #cmtForm) .field textarea{
+  display:block!important;width:114.285714%!important;max-width:none!important;min-width:0!important;
+  transform:scale(.875)!important;transform-origin:left top!important;margin-right:-14.285714%!important;margin-bottom:var(--ios-textarea-trim,-18px)!important;
+  padding:10px 12.5714px!important;line-height:1.55!important;font-weight:400!important;box-sizing:border-box!important;
+ }
+ html.club-ios :is(#overlay #form,#boardOverlay #boardForm,#cmtOverlay #cmtForm) :is(input,textarea)::placeholder{font-family:inherit!important;font-size:16px!important;font-weight:400!important;opacity:1!important;}
+ html.club-ios :is(#overlay #form,#boardOverlay #boardForm,#cmtOverlay #cmtForm) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select):focus,
+ html.club-ios #app #sharedChatBox #chatInput:focus{outline:none!important;outline-offset:0!important;border-color:#888!important;box-shadow:inset 0 0 0 1px #aaa!important;}
+ /* The native font-size selector needs a wider rendered label and arrow. */
+ html.club-ios #overlay #form .field .editor-tools .size-select,
+ html.club-ios #boardOverlay #boardForm .field .editor-tools .size-select{
+  transform:scale(.75)!important;transform-origin:left center!important;
+  height:42.666667px!important;min-height:42.666667px!important;max-height:42.666667px!important;
+  padding:0 21px 0 8px!important;background-size:13px 13px!important;background-position:right 7px center!important;
+  font-weight:500!important;line-height:normal!important;align-self:center!important;
+ }
+ html.club-ios #overlay #form .field .editor-tools{grid-template-columns:30px minmax(74px,1fr) minmax(0,1.2fr) minmax(0,1fr)!important;grid-auto-rows:32px!important;}
+ html.club-ios #overlay #form .field .editor-tools .size-select{width:133.333333%!important;max-width:none!important;min-width:0!important;justify-self:start!important;margin:0!important;}
+ html.club-ios #boardOverlay #boardForm .field .editor-tools .size-select{width:112px!important;min-width:112px!important;max-width:none!important;flex:0 0 112px!important;margin:-5.333333px -28px -5.333333px 0!important;}
+ html.club-ios body>.top>.wrap>.top-right #user{text-decoration:none!important;}
+ /* Only the composer typography and profile proportions; leave its viewport controller alone. */
+ html.club-ios #app #sharedChatBox #chatForm{display:grid!important;grid-template-columns:40px minmax(0,1fr) 40px!important;grid-template-rows:40px!important;align-items:center!important;}
+ html.club-ios #app #sharedChatBox #chatForm #chatInput#chatInput#chatInput#chatInput#chatInput{
+  grid-column:2!important;grid-row:1!important;align-self:center!important;justify-self:start!important;
+  width:114.285714%!important;min-width:0!important;max-width:none!important;
+  height:45.714286px!important;min-height:45.714286px!important;max-height:45.714286px!important;
+  transform:scale(.875)!important;transform-origin:left center!important;margin:0!important;padding:0 11.428571px!important;
+ }
+ html.club-ios #app #sharedChatBox #chatForm #addChatPhoto{grid-column:1!important;grid-row:1!important;}
+ html.club-ios #app #sharedChatBox #chatForm #sendChat{grid-column:3!important;grid-row:1!important;}
+ html.club-ios #app #sharedChatBox #chatForm #chatInput::placeholder{font-size:16px!important;font-family:inherit!important;font-weight:400!important;}
+ html.club-ios #app #sharedChatBox .chat-profile-avatar{width:30px!important;height:30px!important;flex:0 0 30px!important;font-size:12px!important;}
+ html.club-ios #app #sharedChatBox .chat-row{gap:7px!important;}
+ html.club-ios #app #sharedChatBox .chat-profile-stack{max-width:calc(100% - 37px)!important;gap:3px!important;}
+ html.club-ios #app #sharedChatBox .chat-row.mine .chat-profile-stack{max-width:88%!important;}
+ html.club-ios #app #sharedChatBox .chat-profile-name{font-size:11px!important;line-height:1.4!important;}
+ html.club-ios #app #sharedChatBox .chat-text{font-size:13px!important;line-height:1.55!important;}
+ html.club-ios #app #sharedChatBox .chat-time{font-size:10px!important;line-height:1.35!important;}
+ html.club-ios #app #chat .unified-notes.chat-editorial-notes{padding-right:42px!important;min-height:34px!important;gap:3px!important;}
+ html.club-ios #app #chat #chatSearchToggle{width:32px!important;height:32px!important;}
+}
+@media(max-width:350px){
+ html.club-ios #overlay #form .field .editor-tools{grid-template-columns:1fr 1fr!important;}
+}
+</style>
+<script id="ios-compact-textarea-measure">
+(function(){
+ if(!document.documentElement.classList.contains('club-ios')||!window.ResizeObserver)return;
+ var narrow=matchMedia('(max-width:760px)');
+ var roots=['form','boardForm','cmtForm'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+ var observed=new WeakSet();
+ var ro=new ResizeObserver(function(entries){entries.forEach(function(entry){
+  var el=entry.target;if(!el.isConnected){ro.unobserve(el);return;}
+  var trim=narrow.matches?(-el.offsetHeight/8)+'px':'0px';
+  if(el.style.getPropertyValue('--ios-textarea-trim')!==trim)el.style.setProperty('--ios-textarea-trim',trim);
+ });});
+ function scan(){roots.forEach(function(root){root.querySelectorAll('.field textarea').forEach(function(el){if(!observed.has(el)){observed.add(el);ro.observe(el);}});});}
+ var mo=new MutationObserver(function(records){records.forEach(function(r){r.removedNodes.forEach(function(n){if(n.nodeType!==1)return;var nodes=n.matches('textarea')?[n]:Array.from(n.querySelectorAll('textarea'));nodes.forEach(function(el){if(!el.isConnected){ro.unobserve(el);observed.delete(el);}});});});scan();});
+ roots.forEach(function(root){mo.observe(root,{childList:true,subtree:true});});scan();
+})();
+</script>
+
+<style id="ios-chat-rounded-border-fix">
+/* Keep the original 12px outer radius. Clip the animated composer and
+   independently composited scrolling layer to this same rounded boundary. */
+@media(max-width:760px){
+ html.club-ios #app #chat #sharedChatBox{
+  position:relative!important;box-sizing:border-box!important;
+  width:100%!important;max-width:100%!important;
+  border-radius:12px!important;overflow:hidden!important;
+  background-clip:padding-box!important;
+  -webkit-clip-path:inset(0 round 12px);clip-path:inset(0 round 12px);
+ }
+ html.club-ios #app #chat #sharedChatBox .chat-log:not([hidden]){
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  border-radius:11px 11px 0 0!important;
+ }
+ html.club-ios #app #chat #sharedChatBox #chatForm{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;margin:0!important;
+  border-radius:0 0 11px 11px!important;
+  background-clip:padding-box!important;overflow:hidden!important;
+ }
+ /* The bottom navigation's upward shadow was crossing the chat border. */
+ html.club-ios.club-chat-locked:not(.btwn-chat-keyboard) #app>.wrap>.section-switch{
+  box-shadow:none!important;
+ }
+}
+</style>
+
+<style id="ios-filter-font-compact">
+.club-ios-filter-slot{display:contents;}
+@media(max-width:760px){
+ html.club-ios #app .club-ios-filter-slot{
+  position:relative!important;display:block!important;width:100%!important;min-width:0!important;
+  height:var(--ios-filter-height,42px)!important;min-height:var(--ios-filter-height,42px)!important;
+  max-height:var(--ios-filter-height,42px)!important;box-sizing:border-box!important;margin:0!important;
+  overflow:hidden!important;border-radius:8px!important;
+ }
+ html.club-ios #app :is(#reviews,#board,#chat) .club-ios-filter-slot:not(#ios-filter-specificity-a):not(#ios-filter-specificity-b):is(.club-ios-filter-slot) :is(#search,#sort,#genreFilter,#boardSearch,#boardDate,#chatSearchInput){
+  position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+  box-sizing:border-box!important;width:123.076923%!important;max-width:none!important;min-width:0!important;
+  height:calc(var(--ios-filter-height,42px) * 1.23076923)!important;
+  min-height:calc(var(--ios-filter-height,42px) * 1.23076923)!important;
+  max-height:calc(var(--ios-filter-height,42px) * 1.23076923)!important;
+  margin:0!important;transform:scale(.8125)!important;transform-origin:0 0!important;
+  font-family:inherit!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:0!important;
+  padding:0 14.76923px!important;border-radius:9.84615px!important;
+ }
+ html.club-ios #app :is(#reviews,#board,#chat) .club-ios-filter-slot:not(#ios-filter-specificity-a):not(#ios-filter-specificity-b):is(.club-ios-filter-slot) :is(#search,#boardSearch,#chatSearchInput)::placeholder{
+  font-family:inherit!important;font-size:16px!important;font-weight:400!important;line-height:normal!important;letter-spacing:0!important;opacity:1!important;
+ }
+ html.club-ios #app :is(#reviews,#board,#chat) .club-ios-filter-slot:not(#ios-filter-specificity-a):not(#ios-filter-specificity-b):is(.club-ios-filter-slot) :is(#boardDate,#genreFilter){
+  padding-right:41.84615px!important;background-size:19.6923px 19.6923px!important;background-position:right 13.53846px center!important;
+ }
+ html.club-ios #app #board .club-ios-filter-slot:not(#ios-filter-specificity-a):not(#ios-filter-specificity-b) #boardDate::-webkit-date-and-time-value{
+  text-align:left!important;font-size:inherit!important;min-width:0!important;margin:0!important;
+ }
+ html.club-ios #app #board .club-ios-filter-slot:not(#ios-filter-specificity-a):not(#ios-filter-specificity-b) #boardDate::-webkit-calendar-picker-indicator{width:100%!important;height:100%!important;}
+ html.club-ios #app #board #boardFilters #boardDateBtn,
+ html.club-ios #app #board #boardDatePanel #boardDateClear,
+ html.club-ios #app #board #boardDatePanel label{font-size:13px!important;font-weight:400!important;}
+ html.club-ios #app :is(#reviews,#board,#chat) .club-ios-filter-slot:not(#ios-filter-specificity-a):not(#ios-filter-specificity-b):is(.club-ios-filter-slot) :is(#search,#boardSearch,#chatSearchInput,#boardDate,#sort,#genreFilter):focus{
+  outline:none!important;box-shadow:inset 0 0 0 1px #aaa!important;border-color:#888!important;
+ }
+ html.club-ios #app #chatSearchPanel .club-ios-filter-slot{--ios-filter-height:38px;}
+ html.club-ios #app #reviews .club-ios-filter-slot{--ios-filter-height:38px;}
+ html.club-ios #app #reviews .club-ios-filter-slot:not(#ios-filter-specificity-a):not(#ios-filter-specificity-b) #sort{padding:0 8.61538px!important;}
+ }
+</style>
+<script id="ios-filter-font-compact-controller">
+(function(){
+ if(!document.documentElement.classList.contains('club-ios'))return;
+ for(const id of ['search','sort','genreFilter','boardSearch','boardDate','chatSearchInput']){
+  const el=document.getElementById(id);if(!el||!el.parentNode)continue;
+  const slot=document.createElement('div');slot.className='club-ios-filter-slot';
+  el.parentNode.insertBefore(slot,el);slot.appendChild(el);
+ }
+})();
 </script>
 </body></html>
